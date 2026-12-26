@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mes commandes</title>
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icone.png">
+<meta name="apple-mobile-web-app-title" content="Commandes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="claude:search" content="Carnet de commandes pour petit commerce : saisir un téléphone et un montant, voir les totaux du jour, de la semaine et du mois, et garder une sauvegarde.">
+<style>
+:root{color-scheme:light;--bg:#f4f5f4;--card:#fff;--ink:#17211d;--mute:#5c6863;--line:#d7dcda;--green:#2b4c3d;--on:#fff;--warn:#8a4b00;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#111614;--card:#1a211e;--ink:#eef2f0;--mute:#9dabA5;--line:#33403a;--green:#8fd1b0;--on:#0f1a15;--warn:#f0b365}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#111614;--card:#1a211e;--ink:#eef2f0;--mute:#9daba5;--line:#33403a;--green:#8fd1b0;--on:#0f1a15;--warn:#f0b365}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.4 -apple-system,system-ui,sans-serif}
+main{max-width:480px;margin:auto;padding:16px}
+h1{margin:0 0 12px;font-size:30px}h2{font-size:19px;margin:28px 0 8px}
+.row{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 4px;text-align:center;color:var(--mute);font-size:14px}
+.stat b{display:block;color:var(--ink);font-size:22px;font-variant-numeric:tabular-nums}
+label{display:block;font-weight:600;margin:18px 0 6px}
+input,textarea,select,button{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:12px;padding:13px;width:100%}
+button{cursor:pointer}
+.amt[aria-pressed="true"]{border:2px solid var(--green);font-weight:700}
+#save{margin-top:14px;background:var(--green);color:var(--on);border:0;font-weight:700}
+#info{color:var(--green);font-weight:600;margin:6px 0 0}
+#warn,#msg{color:var(--warn);margin:6px 0 0}
+#sugg button{margin-top:6px;text-align:left}
+li{display:flex;gap:8px;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);padding:9px 0;font-variant-numeric:tabular-nums}
+ul{list-style:none;margin:0;padding:0}
+li b{margin-left:auto}
+li button,.small{width:auto;padding:8px 12px;font-size:15px}
+textarea{height:80px;font-size:13px;margin-top:8px}
+</style>
+</head>
+<body>
+<main>
+<h1>Mes commandes</h1>
+<div class="row" id="stats"></div>
+
+<label for="tel">Téléphone du client</label>
+<input id="tel" inputmode="tel" autocomplete="off">
+<div id="sugg"></div>
+<p id="info"></p><p id="warn"></p>
+
+<label for="other">Montant</label>
+<input id="other" inputmode="decimal" placeholder="Autre montant en €">
+<div class="row" style="margin-top:8px" id="amts"></div>
+<button id="save">Enregistrer la commande</button>
+<p id="msg" role="status"></p>
+
+<h2>Commandes par mois</h2>
+<select id="month" aria-label="Choisir un mois"></select>
+<p id="total"></p>
+<ul id="list"></ul>
+
+<h2>Sauvegarde</h2>
+<p>Affiche la sauvegarde, copie-la et colle-la dans Notes. Pour restaurer, colle-la ici puis touche « Restaurer ».</p>
+<button class="small" id="exp">Afficher la sauvegarde</button>
+<button class="small" id="imp">Restaurer</button>
+<textarea id="data" aria-label="Sauvegarde"></textarea>
+</main>
+<script>
+const $=id=>document.getElementById(id),KEY='commandes-v1';
+let orders=[],amount=0,armed=null;
+try{orders=JSON.parse(localStorage.getItem(KEY))||[]}catch(e){}
+const persist=()=>{try{localStorage.setItem(KEY,JSON.stringify(orders));return true}catch(e){return false}};
+const clean=s=>s.replace(/[\s.\-]/g,'');
+const euro=n=>n.toLocaleString('fr-FR')+' €';
+const short=t=>new Date(t).toLocaleDateString('fr-FR',{day:'2-digit',month:'2-digit'});
+const paris=()=>new Date().toLocaleString('fr-FR',{timeZone:'Europe/Paris',day:'2-digit',month:'2-digit'});
+let today=new Date().toDateString();
+setInterval(()=>{if(new Date().toDateString()!==today){today=new Date().toDateString();render()}else $('clock').textContent=paris()},10000);
+const el=(tag,text,fn)=>{const e=document.createElement(tag);e.textContent=text;if(fn)e.onclick=fn;return e};
+
+function render(){
+  const now=new Date(),day=new Date(now.getFullYear(),now.getMonth(),now.getDate());
+  const week=new Date(day);week.setDate(day.getDate()-(day.getDay()+6)%7);
+  const month=new Date(now.getFullYear(),now.getMonth(),1);
+  $('stats').replaceChildren(...[['Aujourd’hui',day],['Semaine',week],['Ce mois',month]].map(([name,from])=>{
+    const o=orders.filter(x=>x.date>=from.getTime()),d=el('div',name);d.className='stat';
+    const end=new Date(week);end.setDate(week.getDate()+6);
+    const sub=el('span',name==='Semaine'?short(week.getTime())+' au '+short(end.getTime()):name==='Ce mois'?now.toLocaleDateString('fr-FR',{month:'long'}):paris());
+    if(from===day)sub.id='clock';
+    d.append(el('b',euro(o.reduce((s,x)=>s+x.amount,0))),sub);return d}));
+  const ym=t=>{const d=new Date(t);return d.getFullYear()+'-'+d.getMonth()};
+  const chosen=$('month').value,first=new Date(Math.min(new Date(now.getFullYear(),0,1).getTime(),...orders.map(o=>o.date))),months=new Map();
+  for(let d=new Date(now.getFullYear(),now.getMonth(),1);d>=new Date(first.getFullYear(),first.getMonth(),1);d.setMonth(d.getMonth()-1))
+    months.set(ym(d.getTime()),d.toLocaleDateString('fr-FR',{month:'long',year:'numeric'}));
+  $('month').replaceChildren(...[...months].map(([v,n])=>new Option(n,v)));
+  $('month').value=months.has(chosen)?chosen:ym(now.getTime());
+  const sel=$('month').value,shown=orders.filter(o=>ym(o.date)===sel).reverse();
+  $('total').textContent='Total du mois : '+euro(shown.reduce((s,o)=>s+o.amount,0))+', '+shown.length+' cmd';
+  $('list').replaceChildren(...shown.flatMap(o=>{
+    const li=document.createElement('li');
+    li.append(el('span',short(o.date)+'\u2003'+o.tel.replace(/(\d{2})(?=\d)/g,'$1 ')),el('b',euro(o.amount)),
+      el('button',armed===o.id?'Confirmer':'Effacer',()=>{
+        if(armed===o.id){orders=orders.filter(x=>x.id!==o.id);armed=null;persist()}else armed=o.id;
+        render()}));
+    return [li]}));
+  if(!shown.length)$('list').append(el('li','Aucune commande ce mois-ci.'));
+  client();
+}
+function client(){
+  const t=clean($('tel').value),tels=[...new Set(orders.map(o=>o.tel))];
+  const mine=orders.filter(o=>o.tel===t),m=new Date();
+  const thisMonth=mine.filter(o=>{const d=new Date(o.date);return d.getMonth()===m.getMonth()&&d.getFullYear()===m.getFullYear()});
+  $('info').textContent=mine.length?`Ce client : ${mine.length} commande(s), dont ${thisMonth.length} ce mois. Commandes du : ${mine.slice().reverse().map(o=>new Date(o.date).toLocaleDateString('fr-FR')+' ('+euro(o.amount)+')').join(', ')}`:'';
+  $('sugg').replaceChildren(...(t.length>=4&&!mine.length?tels.filter(x=>x.startsWith(t)).slice(0,3):[]).map(x=>el('button',x,()=>{$('tel').value=x;client()})));
+  const near=!mine.length&&tels.find(x=>x.length===t.length&&[...x].filter((c,i)=>c!==t[i]).length===1);
+  $('warn').textContent=near?`Attention : presque identique au client ${near}.`:'';
+}
+function pick(n){amount=n;[...$('amts').children].forEach(b=>b.setAttribute('aria-pressed',b.dataset.v==n))}
+[50,100,200].forEach(n=>{const b=el('button',n+' €',()=>{$('other').value='';pick(n)});b.className='amt';b.dataset.v=n;$('amts').append(b)});
+$('other').oninput=()=>pick(0);
+$('tel').oninput=client;
+$('month').onchange=render;
+$('save').onclick=()=>{
+  const tel=clean($('tel').value),v=$('other').value?Number($('other').value.replace(',','.')):amount;
+  if(!/^\+?\d{10,14}$/.test(tel))return $('msg').textContent='Vérifie le numéro : au moins 10 chiffres.';
+  if(!(v>0))return $('msg').textContent='Choisis ou écris un montant.';
+  orders.push({id:Date.now(),date:Date.now(),tel,amount:v});
+  const ok=persist();$('tel').value=$('other').value='';pick(0);render();
+  $('msg').textContent=ok?'Commande enregistrée.':'Impossible d’enregistrer sur cet appareil.';
+};
+$('exp').onclick=()=>{$('data').value=JSON.stringify(orders);$('data').select()};
+$('imp').onclick=()=>{
+  try{
+    const d=JSON.parse($('data').value);
+    if(!Array.isArray(d)||!d.every(o=>Number.isFinite(o.date)&&Number.isFinite(o.amount)&&typeof o.tel==='string'))throw 0;
+    const ids=new Set(orders.map(o=>o.id));
+    orders=orders.concat(d.filter(o=>!ids.has(o.id))).sort((a,b)=>a.date-b.date);
+    persist();render();$('msg').textContent='Sauvegarde restaurée.';
+  }catch(e){$('msg').textContent='Sauvegarde illisible : colle le texte complet.'}
+  $('msg').scrollIntoView({block:'center'});
+};
+render();
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');
+</script>
+</body>
+</html>
