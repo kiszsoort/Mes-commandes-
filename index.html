@@ -249,6 +249,11 @@ body.noS{overflow:hidden}#aide{position:fixed;inset:0;z-index:35;background:rgba
 .lv{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:8px}#crew .lv h2{margin:0}.lv em{font-style:normal;font-size:14px;background:var(--fd);border-radius:10px;padding:4px 10px;white-space:nowrap}.of .big1{font:700 23px/1.25 U,-apple-system,sans-serif;margin:0 0 3px;overflow-wrap:anywhere}.of p{margin:0;font-size:15.5px}#crew .of .but{margin-top:8px}#crew .of .but b{display:inline;font-size:inherit}.of>button{margin-top:12px}#crew .of .tip{margin-top:9px;opacity:.95;font-size:14.5px}#crew .du.one{grid-template-columns:1fr}
 #crew .ms{background:var(--fd);border-radius:18px 18px 18px 6px;padding:13px 15px;font-size:16px;line-height:1.45;margin:10px 0 0;overflow-wrap:anywhere}#crew .tip.mid{text-align:center;margin-top:8px}.o>a.go2{text-decoration:none;display:grid;place-items:center;border-radius:16px}#crew .o .who2 small{font-weight:400;font-size:14.5px;opacity:.94;line-height:1.35}#crew .o .who2{box-shadow:none}
 .ofb{width:100%;text-align:left;border:1.5px dashed var(--ca);background:var(--fd);margin-top:10px;padding:11px 14px;border-radius:18px}.ofb b{display:block;font-size:16px}.ofb small{display:block;font-size:14.5px;opacity:.94;margin-top:2px}#ofZ .note{margin:8px 0 0}
+.obr{display:grid;grid-template-columns:1fr auto;gap:2px 12px;align-items:center;width:100%;text-align:left;color:var(--ink);padding:11px 16px}.obr span{font-weight:700;font-size:17px;min-width:0}.obr small{display:block;font-weight:400;font-size:14.5px;margin-top:1px}.k.obr b{font:700 22px U,-apple-system,sans-serif}.obr u{grid-column:1/-1;display:block;height:7px;border-radius:4px;background:var(--trk);overflow:hidden;margin-top:6px}.obr s{display:block;height:100%;border-radius:4px;background:var(--gr)}
+.obt{margin:12px 0 12px;line-height:1.5}.k .obt b.in{font-size:inherit}.k .obt b{display:inline}#obS .hh strong{font-size:24px}.obf{border:1.5px solid var(--ca);margin-top:12px}.obf .fm{margin:12px 0 8px}.obf .fm input{text-align:center;font-weight:700}#dOz .obf{background:var(--fd)}
+.qty .qt1{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:9px}.qty .qt1 b{margin:0;font-size:17px}.qty .qt1 button{width:auto;border:0;background:none;color:var(--ca);padding:4px 0;min-height:36px;font-size:15px;font-weight:600}.qty .row button small{display:block;font-size:13px;font-weight:400;opacity:.9}.qty .st{align-items:center}.qty .st button{flex:0 0 64px;font-size:26px;font-weight:700;line-height:1;padding:8px 4px;min-height:52px}.qty .st input{flex:1;min-width:0;text-align:center;font:700 22px U,-apple-system,sans-serif;border-color:transparent;background:none}
+#info:not(:empty){background:var(--fd);border-radius:16px;padding:11px 14px;margin:9px 0 0;color:var(--ink)}#info b{display:block;font-size:17.5px}#info span{display:block;font-size:15px;opacity:.94;margin-top:1px}
+.ty{display:grid;gap:8px}.ty button{text-align:left;padding:11px 14px;font-weight:700;font-size:16.5px}.ty button small{display:block;font-weight:400;font-size:14.5px;opacity:.94;margin-top:1px}#crew .ty button[aria-pressed=true]{background:linear-gradient(180deg,rgba(255,255,255,.26),rgba(255,255,255,0)),var(--c);color:var(--ct);border-color:transparent}
 [hidden]{display:none!important}
 </style>
 </head>
@@ -265,11 +270,12 @@ body.noS{overflow:hidden}#aide{position:fixed;inset:0;z-index:35;background:rgba
 <div class="k">Semaine<b id="wSum"></b><small id="wLab"></small></div>
 <div class="k">Ce mois<b id="tSum"></b><small id="tLab"></small></div>
 </div>
+<div id="obH"></div>
 <div id="cjZ"></div>
 <div class="k">
 <p class="note" id="fixT" hidden></p><label for="tel">Téléphone ou prénom du client</label>
 <input id="tel" autocorrect="off" spellcheck="false" autocomplete="off" autocapitalize="words" placeholder="06… ou Karim">
-<div id="sugg"></div><p class="note" id="info"></p><p class="note" id="warn"></p>
+<p class="note" id="info"></p><div id="sugg"></div><p class="note" id="warn"></p>
 <label for="other" style="margin-top:14px">Montant</label>
 <input id="other" inputmode="decimal" placeholder="Autre montant en €">
 <div class="row" id="amts"></div>
@@ -286,7 +292,7 @@ body.noS{overflow:hidden}#aide{position:fixed;inset:0;z-index:35;background:rgba
 <section id="liv" hidden></section>
 
 <section id="stats" hidden>
-<h1>Mes chiffres</h1><div id="stT"></div>
+<h1>Mes chiffres</h1><div id="stT"></div><div id="obS"></div>
 <div class="k big"><span id="mLab"></span><b id="mSum"></b><small id="mNb"></small><small id="cmp"></small><div class="wk" id="wk" role="img"></div>
 </div>
 <details class="k"><summary>Jour par jour</summary>
@@ -351,7 +357,7 @@ body.noS{overflow:hidden}#aide{position:fixed;inset:0;z-index:35;background:rgba
 <p class="note" id="bk" role="status"></p></details>
 <details class="k" id="modD"><summary>Mode modérateur</summary><div id="modZ"></div></details>
 <details class="k" id="lockD"><summary>Code à l’ouverture</summary><div id="lockZ"></div></details>
-<details class="k"><summary>Mode test</summary><label class="sw" for="demo" style="margin-top:14px">Activer<input type="checkbox" role="switch" id="demo"></label><p class="hint" id="demoT"></p><div class="fm2"><label for="dC">Clients</label><input id="dC" inputmode="numeric" autocomplete="off"><label for="dN">Commandes</label><input id="dN" inputmode="numeric" autocomplete="off"><label for="dL">Montant le plus petit</label><input id="dL" inputmode="decimal" autocomplete="off"><label for="dH">Montant le plus grand</label><input id="dH" inputmode="decimal" autocomplete="off"></div><button id="dGo">Créer ces faux chiffres</button><p class="note" id="dM" role="status"></p></details>
+<details class="k"><summary>Mode test</summary><label class="sw" for="demo" style="margin-top:14px">Activer<input type="checkbox" role="switch" id="demo"></label><p class="hint" id="demoT"></p><div class="fm2"><label for="dC">Clients</label><input id="dC" inputmode="numeric" autocomplete="off"><label for="dN">Commandes</label><input id="dN" inputmode="numeric" autocomplete="off"><label for="dL">Montant le plus petit</label><input id="dL" inputmode="decimal" autocomplete="off"><label for="dH">Montant le plus grand</label><input id="dH" inputmode="decimal" autocomplete="off"></div><h4>Produits du test</h4><div class="seg wide" id="dS"><button data-v="mes">Mes produits</button><button data-v="ex">Exemples</button></div><p class="hint" id="dSt"></p><button id="dP">Changer les produits et les prix du test</button><button class="link" id="dPr">Reprendre mes vrais prix</button><button class="main" id="dGo">Créer ces faux chiffres</button><button id="dO" style="margin-top:8px">🎯 En faire mon objectif</button><div id="dOz"></div><p class="note" id="dM" role="status"></p></details>
 </section>
 <button class="k lk2" id="aideB"><i>✨</i><span>Une question ?<small>Calcul, chiffres, aide sur l’appli</small></span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" style="stroke-width:2.6"><path d="m9 6 6 6-6 6"/></svg></button>
 </main>
@@ -407,7 +413,7 @@ const realSet=(k,v)=>{try{localStorage.setItem(k,v);return true}catch(e){return 
 // Mode test : tout vit en mémoire. Les vraies données ne sont ni lues (sauf l'apparence) ni modifiées.
 const DEMO=realGet('demo')==='1',fake=DEMO?makeFake():null;
 const get=k=>!DEMO?realGet(k):k in fake?fake[k]:['look','photo','theme','notif'].includes(k)?realGet(k):null;
-const KEEP=['commandes-v1','contacts','products','equipe-v1','attente','notes','compte','conseils'],rev0=Number(realGet('rev'))||0;
+const KEEP=['commandes-v1','contacts','products','equipe-v1','attente','notes','compte','conseils','objectif'],rev0=Number(realGet('rev'))||0;
 let copyDb=null,copyAsk=false;
 const openCopy=()=>copyDb||(copyDb=new Promise((ok,no)=>{const q=indexedDB.open('copie-secours',1);q.onupgradeneeded=()=>q.result.createObjectStore('c');q.onsuccess=()=>{q.result.onclose=()=>{copyDb=null};ok(q.result)};q.onerror=q.onblocked=()=>{copyDb=null;no()}}));
 function copyOut(retry){
@@ -422,11 +428,38 @@ function copyIn(){
     if((Number(realGet('rev'))||0)===rev0)KEEP.forEach(k=>{if(x.vals[k]!=null)realSet(k,x.vals[k])});
     else try{const a=JSON.parse(realGet(KEY)||'[]'),has=new Set(a.map(o=>o.id));realSet(KEY,JSON.stringify([...JSON.parse(x.vals[KEY]||'[]').filter(o=>!has.has(o.id)),...a]))}catch(e){}
     realSet('rev',x.rev+1);reread();try{const c=JSON.parse(get('contacts'));if(Array.isArray(c))contacts=c;const p=JSON.parse(get('products'));if(Array.isArray(p))products=p}catch(e){}
-    loadW();loadE();loadCp();loadCj();if(NET&&live)push();prodUI();render();show();copyOut();
+    loadW();loadE();loadCp();loadCj();loadOb();if(NET&&live)push();prodUI();render();show();copyOut();
   }}).catch(()=>{});
 }
 const set=(k,v)=>{if(!DEMO){const ok=realSet(k,v);if(ok&&KEEP.includes(k)){realSet('rev',(Number(realGet('rev'))||0)+1);if(window.indexedDB)copyOut()}return ok}fake[k]=String(v);return true};
 function demoCfg(){let c={};try{c=JSON.parse(realGet('essai'))||{}}catch(e){}const n=(v,a,b,d)=>Number.isFinite(v)?Math.min(b,Math.max(a,v)):d,lo=n(c.lo,1,1e5,30),hi=Math.max(lo,n(c.hi,1,1e5,200));return{set:!!realGet('essai'),cl:Math.round(n(c.cl,1,500,500)),nb:Math.round(n(c.nb,1,5000,1000)),lo,hi}}
+// ---- Le test avec tes produits : ceux du test s'ils ont été changés, sinon les vrais. Lecture seule pour les vrais
+function ownCat(){
+  const ok=v=>{if(!v||!Array.isArray(v.items))return null;const items=v.items.filter(i=>i&&i.id&&i.name&&!i.off);return items.some(i=>i.sell>0)?{items,cost:v.cost&&typeof v.cost==='object'?v.cost:{}}:null},rd=k=>{try{return JSON.parse(realGet(k))}catch(e){return null}};
+  return ok(rd('essai-p'))||(realGet('essai-src')==='ex'?null:ok(rd('equipe-v1')));
+}
+function makeOwn(cfg,cat,people,n,R){
+  const C=JSON.parse(JSON.stringify(cat)),L=C.items.filter(i=>i.sell>0),pick=a=>a[Math.floor(R()*a.length)],mc=(q,p)=>Math.round(+(Math.round(q*1000)*Math.round(p*100)/1000).toFixed(6))/100,r3=x=>Math.round(x*1000)/1000,plus=(a,b)=>(Math.round(a*100)+Math.round(b*100))/100;
+  const T0=new Date(n.getFullYear(),n.getMonth(),n.getDate()),at=(d,h,m=0)=>new Date(n.getFullYear(),n.getMonth(),n.getDate()-d,h,m).getTime(),dOf=t=>{const x=new Date(t);return Math.round((T0-new Date(x.getFullYear(),x.getMonth(),x.getDate()))/864e5)},st=i=>i.u==='kg'?.25:1;
+  const ln=(i,q)=>{const x={p:i.id,n:q,l:i.name,...(i.u==='kg'&&{w:1})};if(i.u==='kg'&&i.pw>0&&i.ps>0&&R()<.3){x.q=Math.max(1,Math.min(6,Math.round(q/i.pw)));x.n=r3(x.q*Math.round(i.pw*1000)/1000);x.v=mc(x.q,i.ps)}else x.v=mc(q,i.sell);return x};
+  const sumL=l=>l.reduce((a,x)=>plus(a,x.v),0),use={},eat=(t,l)=>{const w=Math.floor(dOf(t)/7);l.forEach(x=>{const o=use[w]=use[w]||{};o[x.p]=r3((o[x.p]||0)+x.n)})};
+  // une commande : des produits au hasard, au plus près des montants choisis
+  const cmd=()=>{if(!cfg.set){const l=[],k=1+(R()<.35)+(R()<.1);for(let j=0;j<k;j++){const i=pick(L);if(!l.some(x=>x.p===i.id))l.push(ln(i,i.u==='kg'?pick([.25,.5,.5,1,1,1.5,2]):pick([1,1,1,2,2,3])))}return l}
+    let best=null,bd=1/0;for(let t=0;t<14;t++){const goal=cfg.lo+R()*(cfg.hi-cfg.lo),l=[];for(let j=0;j<3;j++){const i=pick(L),rest=goal-sumL(l);if(l.some(x=>x.p===i.id)||rest<=0)continue;const q=r3(Math.max(l.length?0:st(i),Math.floor(rest*(j<2&&R()<.4?.5:1)/i.sell/st(i))*st(i)));if(q>0)l.push(ln(i,q))}const v=sumL(l),d=v<cfg.lo?cfg.lo-v:v>cfg.hi?v-cfg.hi:0;if(d<bd){bd=d;best=l}if(!d)break}return best};
+  const o=[],ev=[],tw=people.reduce((a,p)=>a+p.w+.3,0),nb=cfg.set?cfg.nb:1000;
+  for(let j=0;j<nb;j++){let q=R()*tw,p=people[0];for(const x of people){q-=x.w+.3;p=x;if(q<=0)break}
+    let t=at(Math.floor(R()*R()*365),9+Math.floor(R()*11),Math.floor(R()*60));if(t>n.getTime())t=n.getTime()-Math.floor(R()*36e5)-6e4;const lines=cmd(),pre='t'+j;
+    o.push({id:j+1,date:t,tel:p.tel,...(p.name&&{name:p.name}),amount:sumL(lines),lines,pre});ev.push({id:pre,t,at:t,by:0,k:'order',no:j%30+1,st:'ok',lines:lines.map(x=>({p:x.p,n:x.n,...(x.q&&{q:x.q})}))});eat(t,lines)}
+  // l'équipe, sur 8 jours
+  for(let d=8;d>=(n.getHours()>=13?0:1);d--){const l=[pick(L),pick(L)].filter((x,i,a)=>a.indexOf(x)===i).map(i=>ln(i,i.u==='kg'?pick([1,1.5,2]):pick([3,4,5]))),g=l.map(({p,n})=>({p,n})),s=l.map(({p,n,v,q})=>({p,n,v,...(q&&{q})})),v=sumL(l),x=d===0?.5:1;
+    ev.push({id:'g'+d,t:at(d,8),by:'y',k:'give',to:'s',st:'ok',lines:g},{id:'s'+d,t:at(d,12),by:'s',k:'sale',lines:s});if(d)ev.push({id:'k'+d,t:at(d,18),by:'s',k:'cash',to:'s',rc:'y',v,st:'ok'});if(d>2)ev.push({id:'p'+d,t:at(d,19),by:'y',k:'pay',to:'y',v,st:'ok'});eat(at(d,8),l)}
+  // les achats : chaque semaine, ce qu'il faut, et un peu plus la dernière fois
+  const last=Math.max(...Object.keys(use).map(Number),0);Object.entries(use).forEach(([w,u])=>{const l=Object.entries(u).map(([p,q])=>{const i=C.items.find(x=>x.id===p),s=i.u==='kg'?.5:1;return{p,n:r3(Math.ceil((q*(+w===0?1.5:1)+(+w===last?s:0))/s-1e-9)*s)}});ev.push({id:'a'+w,t:at(+w*7+6,6),by:'y',k:'add',lines:l})});
+  const cl=people.filter(p=>p.tel&&p.name).slice(0,5),W=cl.slice(0,3).map((c,i)=>{const lines=cmd();return{id:'w'+i,t:n.getTime()-(3-i)*6e4,no:31+i,tel:c.tel,name:c.name,amount:sumL(lines),lines}});W.forEach(w=>ev.push({id:w.id,t:w.t,by:0,k:'order',no:w.no,st:'wait',lines:w.lines.map(x=>({p:x.p,n:x.n,...(x.q&&{q:x.q})}))}));
+  o.sort((a,b)=>a.date-b.date);let k=0;for(let i=o.length-1;i>=0&&k<2;i--)if(o[i].name&&o[i].tel){o[i].due=1;k++}
+  const a=L[0],crew=fakePay({id:'essai',jobs:{s:'Stockeur',l:'Livreur'},give:'Je donne',add:'J’ajoute',people:[{id:'y',name:'Yanis',job:'s'},{id:'s',name:'Samir',job:'l'}],cost:C.cost,items:C.items,ev},n);crew.pay.s.rules[0].r={day:20,items:{[a.id]:{v:10,u:'%'}}};
+  return{o,crew,W,notes:cl[0]?{[cl[0].tel]:'Préfère le soir.'}:{},names:C.items.map(i=>i.name)};
+}
 function makeFake(){
   const cfg=demoCfg();
   let s=20261;const R=()=>(s=s*16807%2147483647)/2147483647,pick=a=>a[Math.floor(R()*a.length)];
@@ -441,7 +474,9 @@ function makeFake(){
   }
   // deux doublons, pour essayer « Réunir les deux »
   if(cfg.cl>17){people[0]={name:'Karim Test',tel:'0639989901',w:6};people[17]={name:'Karim Test',tel:'',w:3}}
-  const n=new Date(),o=[],c=[];let id=1;
+  const n=new Date(),o=[],c=[];let id=1;const cat=ownCat();
+  if(cat){const w=makeOwn(cfg,cat,people,n,R),has=new Set(w.o.map(x=>x.tel||x.name));people.forEach(p=>{if(!has.has(p.tel||p.name))c.push({tel:p.tel,...(p.name&&{name:p.name}),t:n.getTime()-Math.floor(R()*60*864e5)-6e4})});
+    return{'commandes-v1':JSON.stringify(w.o),contacts:JSON.stringify(c),products:JSON.stringify(w.names),team:'[]','equipe-v1':JSON.stringify(w.crew),compte:JSON.stringify(fakeCpt(n,w.o)),goal:'90000',attente:JSON.stringify(w.W),notes:JSON.stringify(w.notes),rec:JSON.stringify({name:'TEST (faux chiffres)',fmt:'pdf'}),saved:String(Date.now())}}
   if(cfg.set){
     const step=cfg.hi-cfg.lo>=20?5:.5,tot=people.reduce((a,p)=>a+p.w+.3,0);
     for(let j=0;j<cfg.nb;j++){let q=R()*tot,p=people[0];for(const x of people){q-=x.w+.3;p=x;if(q<=0)break}
@@ -656,7 +691,7 @@ function render(){
   if($('liv').hidden===false)livDraw();
   if(!orders.length)$('last').append(el('li','Aucune commande pour le moment.'));
   $('show').checked=get('list')!=='0';$('last').hidden=!$('show').checked;
-  cjUI();client();if(!$('crew').hidden&&V.v==='compte')show();
+  obUI();cjUI();client();if(!$('crew').hidden&&V.v==='compte')show();
 }
 // Notifications : des bandeaux en verre, en haut de l'écran
 let notQ=[],notM=0;
@@ -917,7 +952,7 @@ function client(){
     else found=[];
   }
   const one=same.length===1?same[0]:null,mine=one?of(one).reverse():[];
-  $('info').textContent=mine.length?`${one.name||'Ce client'}${one.tel?' ('+num(one.tel)+')':''} : ${countText(mine)}. ${mine.slice(0,3).map(o=>new Date(o.date).toLocaleDateString('fr-FR')+' ('+euro(o.amount)+')').join(', ')}${mine.length>3?'…':''}`:'';
+  const owe=one?owe1(mine.filter(o=>o.due)):0;$('info').replaceChildren(...(mine.length?[...(one.name&&plain($('tel').value).includes(plain(one.name))?[]:[el('b',one.name||num(one.tel))]),el('span',plural(mine.length,'commande')+', la dernière '+(dayW(mine[0].date))+' : '+eur(mine[0].amount)),...(owe?[(e=>{e.className='wt';return e})(el('span','Te doit '+eur(owe)))]:[])]:[]));
   const list=same.length===1?[]:found.map(c=>[c,of(c)]).sort((a,b)=>b[1].length-a[1].length).slice(0,4);
   const btns=list.map(([c,l])=>{const b=el('button',[c.name,c.tel&&num(c.tel)].filter(Boolean).join(' · '),()=>{$('tel').value=c.tel?num(c.tel):c.name;client()});b.append(el('small',countText(l)));return b});
   // même prénom, une fois avec numéro et une fois sans : proposer de réunir
@@ -963,7 +998,7 @@ relUI();
 $('goal').oninput=()=>{set('goal',Math.max(0,parseInt(clean($('goal').value),10)||0));render()};
 document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>go(b.dataset.go));
 // Ce qu'il prend : une ligne par produit, et le montant se calcule avec mes prix
-let cart=[],curP=null,autoV='',allP=false,fixing=0;
+let moreP=false,cart=[],curP=null,autoV='',allP=false,fixing=0;
 const cartAuto=()=>cart.length&&cart.every(x=>x.v>0)?r2(cart.reduce((a,x)=>r2(a+x.v),0)):0;
 function putCart(p,n,q){
   const i=item(p),o=cart.find(x=>x.p===p);n=r3(n);
@@ -979,25 +1014,28 @@ function takeUI(){
   let L=items().map((x,i)=>[x,i]).sort((a,b)=>(used.get(b[0].id)||0)-(used.get(a[0].id)||0)||a[1]-b[1]).map(x=>x[0]);const n=L.length;
   if(!allP&&n>6)L=L.filter((x,i)=>i<5||cart.some(c=>c.p===x.id)||x.id===curP);
   $('take').replaceChildren(...L.map(x=>{
-    const c=cart.find(y=>y.p===x.id),b=el('button',x.ic+' '+(c?qtyOf(c)+' ':'')+x.name,()=>{if(x.u!=='kg'&&!c){curP=x.id;return putCart(x.id,1)}curP=curP===x.id?null:x.id;takeUI()});
+    const c=cart.find(y=>y.p===x.id),b=el('button',x.ic+' '+(c?qtyOf(c)+' ':'')+x.name,()=>{moreP=false;if(x.u!=='kg'&&!c){curP=x.id;return putCart(x.id,1)}curP=curP===x.id?null:x.id;takeUI()});
     b.setAttribute('aria-pressed',!!c);if(curP===x.id)b.className='cur';return b}),
     ...(L.length<n?[el('button','Voir tout ('+n+')',()=>{allP=true;takeUI()})]:[]),
     ...(n?[]:[el('button','Ajouter mes produits',()=>{go('crew');ACT.see({v:'prices'})})]));
   const z=$('qtyZ');if(!curP||!items().some(x=>x.id===curP)){curP=null;return z.replaceChildren()}
   const x=item(curP),c=cart.find(y=>y.p===curP),w=x.u==='kg',box=el('div',''),row=(...a)=>{const d=el('div','');d.className='row';d.append(...a);return d};
-  box.className='qty';box.append(el('b',x.ic+' '+x.name+(w?' : quel poids ?':' : combien ?')));
-  const inp=el('input','');inp.inputMode='decimal';inp.autocomplete='off';inp.id='qtyI';inp.placeholder=w?'Autre poids, ex. 750':'Autre nombre';inp.setAttribute('aria-label',w?'Autre poids en grammes ou en kilos':'Autre nombre');
-  const okB=el('button','OK',()=>{const t=inp.value.trim().toLowerCase(),m=t.match(/^([\d.,\s]+)(kg|kilos?|g|grammes?)?$/),v=m?typed(m[1],3):NaN;
-    if(!(v>0))return err.textContent=w?'Écris un poids, par exemple 750 ou 1,5.':'Écris un nombre, par exemple 3.';
-    putCart(x.id,w&&(/^g/.test(m[2]||'')||(!m[2]&&v>=100))?v/1000:v);curP=null;takeUI()});
-  const err=el('p','');err.className='note';err.style.margin='6px 0 0';inp.onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing)okB.click()};okB.style.flex='0 0 64px';
-  if(w){
-    box.append(row(...[[.25,'250 g'],[.5,'500 g'],[1,'1 kg']].map(([n,t])=>{const b=el('button',t,()=>putCart(x.id,n));b.setAttribute('aria-pressed',!!c&&!c.q&&c.n===n);return b})));
-    if(x.pw&&x.ps){const q=c&&c.q||0;box.append(row(el('button',q?'+ 1 part':'Part de '+kg(x.pw),()=>putCart(x.id,mul3(q+1,x.pw),q+1)),...(q?[el('button','− 1 part',()=>putCart(x.id,mul3(q-1,x.pw),q-1))]:[])))}
-  }else if(c){const nn=el('span',nb(c.n));nn.className='n';const a=el('button','−',()=>putCart(x.id,c.n-1)),b=el('button','+',()=>putCart(x.id,c.n+1));a.setAttribute('aria-label','Un de moins');b.setAttribute('aria-label','Un de plus');box.append(row(a,nn,b))}
-  box.append(row(inp,okB));
-  box.append(row(...(c?[el('button','Enlever',()=>{putCart(x.id,0);curP=null;takeUI()})]:[]),el('button','Fermer',()=>{curP=null;takeUI()})));
-  const f=freeOf(x.id);if(f!=null){const t=el('p',f>0?'Encore disponible : '+qt(x.id,f):'Plus rien de disponible en stock');t.className=f>0&&(!c||c.n<=f)?'hint':'note wt';t.style.margin='8px 0 0';if(c&&f>0&&c.n>f)t.textContent='Attention, il n’y a que '+qt(x.id,f)+' de disponible.';box.append(t)}
+  box.className='qty';const top=el('div','');top.className='qt1';top.append(el('b',x.ic+' '+x.name));if(c)top.append(el('button','Enlever',()=>{putCart(x.id,0);curP=null;takeUI()}));box.append(top);
+  const err=el('p','');err.className='note';err.style.margin='6px 0 0';err.setAttribute('role','status');
+  const step=(val,unit,to)=>{const m=el('button','−',()=>to(val-1)),a=el('button','+',()=>to(val+1)),i=el('input','');m.setAttribute('aria-label','Un de moins');a.setAttribute('aria-label','Un de plus');i.id='qtyN';i.inputMode='decimal';i.autocomplete='off';i.value=nb(val)+unit;i.setAttribute('aria-label','Combien');i.onfocus=()=>{i.value='';i.placeholder=nb(val)};
+    i.onchange=()=>{const v=typed(i.value.replace(/[^\d.,]/g,''),3);if(v>0)to(v)};i.onblur=()=>{if(!i.value.trim())i.value=nb(val)+unit};i.onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing)i.blur()};const d=row(m,i,a);d.classList.add('st');return d};
+  // le choix fait, ça se referme ; sauf s'il en manque en stock, pour que l'alerte se voie
+  const done=()=>{const f=freeOf(x.id),k=cart.find(y=>y.p===x.id);moreP=false;if(f==null||!k||k.n<=f)curP=null;takeUI()};
+  if(!w)box.append(step(c?c.n:0,'',v=>putCart(x.id,v)));
+  else if(c&&c.q&&x.pw&&!moreP)box.append(step(c.q,c.q>1?' parts':' part',v=>{v=Math.round(v);putCart(x.id,mul3(v,x.pw),v)}));
+  else{
+    const g=(n,t)=>{const b=el('button',t,()=>{putCart(x.id,n);done()});b.setAttribute('aria-pressed',!!c&&!c.q&&c.n===n);return b},part=x.pw&&x.ps?(()=>{const b=el('button','1 part',()=>{moreP=false;putCart(x.id,mul3(1,x.pw),1)});b.append(el('small',kg(x.pw)));return b})():g(.25,'250 g'),ot=el('button','Autre',()=>{moreP=true;takeUI();$('qtyI').focus()});ot.setAttribute('aria-pressed',moreP);
+    box.append(row(part,g(.5,'500 g'),g(1,'1 kg'),ot));
+    if(moreP){const inp=el('input','');inp.inputMode='decimal';inp.autocomplete='off';inp.id='qtyI';inp.placeholder='Exemple : 750';inp.setAttribute('aria-label','Poids en grammes ou en kilos');
+      const okB=el('button','OK',()=>{const m=inp.value.trim().toLowerCase().match(/^([\d.,\s]+)(kg|kilos?|g|grammes?)?$/),v=m?typed(m[1],3):NaN;if(!(v>0))return err.textContent='Écris un poids, par exemple 750 ou 1,5.';putCart(x.id,/^g/.test(m[2]||'')||(!m[2]&&v>=100)?v/1000:v);done()});okB.className='main';
+      inp.onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing)okB.click()};okB.style.flex='0 0 72px';box.append(row(inp,okB))}
+  }
+  const f=freeOf(x.id);if(f!=null&&(f<=0||c&&c.n>f)){const t=el('p',f>0?'Attention, il n’en reste que '+qSS(x.id,f)+'.':'Il n’y en a plus en stock.');t.className='note wt';t.style.margin='8px 0 0';box.append(t)}
   box.append(err);z.replaceChildren(box);
 }
 // null si ce produit n'a jamais été compté ni ajouté
@@ -1007,7 +1045,7 @@ const shorts=()=>[...new Set(E.ev.filter(e=>e.k==='order'&&e.st==='wait'&&!e.del
 const shortT=()=>{const l=shorts();return l.length?'Pas assez en stock : il manque '+l.map(([p,n])=>qt(p,-n)+' '+item(p).name).join(', ')+'.':''};
 const mul3=(q,w)=>r3(q*Math.round(w*1000)/1000);
 const freshCart=l=>(l||[]).filter(x=>items().some(i=>i.id===x.p)).map(x=>{const i=item(x.p),q=x.q&&i.pw?x.q:0,y={p:x.p,n:q?mul3(q,i.pw):x.n,...(q&&{q}),l:i.name,...(i.u==='kg'&&{w:1})};y.v=auto(y);return y});
-function clearForm(){$('tel').value=$('other').value='';pick(0);cart=[];curP=null;autoV='';allP=false;ofOn='';fixUI(0);ofUI()}
+function clearForm(){moreP=false;$('tel').value=$('other').value='';pick(0);cart=[];curP=null;autoV='';allP=false;ofOn='';fixUI(0);ofUI()}
 function fixUI(id){fixing=id;$('later').hidden=!!id;$('save').textContent=id?'Enregistrer la correction':'Enregistrer, c’est livré';$('tel').disabled=!!id;$('fixT').hidden=!id;$('fixT').replaceChildren(...(id?['Tu corriges sa commande du '+dayName(orders.find(o=>o.id===id).date)+'.',(b=>{b.className='undo';return b})(el('button','Laisser comme avant',()=>{clearForm();render()}))]:[]))}
 function saveFix(f){
   const id=fixing,o=orders.find(x=>x.id===id);if(!o){clearForm();render();return $('msg').textContent='Cette commande n’existe plus.'}
@@ -1096,7 +1134,7 @@ let livO='',dueO='';
 const owed=()=>orders.filter(o=>o.due),left=o=>Math.max(0,plus(o.amount,-(o.got||0))),owe1=l=>l.reduce((a,o)=>plus(a,left(o)),0);
 function livUI(){
   const n=waitL.length,d=owe1(owed());$('livN').textContent='À livrer : '+n;$('livD').textContent=d?'On te doit : '+money(d):n?'Personne ne te doit d’argent':'Rien en attente';
-  if(document.activeElement!==$('qtyI'))takeUI();
+  if(!document.activeElement||!['qtyI','qtyN'].includes(document.activeElement.id))takeUI();
 }
 $('livB').onclick=()=>go('liv');
 const intl=t=>t.startsWith('+')?t.slice(1):t.startsWith('00')?t.slice(2):t.startsWith('0')?'33'+t.slice(1):t;
@@ -1155,7 +1193,7 @@ $('exp').onclick=async()=>{
   const text=['SAUVEGARDE DU '+full(Date.now()),'Pour tout remettre : Réglages, Sauvegarde, Restaurer une sauvegarde.','',
     'MES CLIENTS ('+cl.length+')',...cl.map(([c,[n,e]])=>'- '+[c.name,c.tel&&num(c.tel)].filter(Boolean).join(', ')+' : '+plural(n,'commande')+', '+euro(e)),'',
     'MES COMMANDES ('+orders.length+')',...orders.slice().reverse().map(o=>'- '+full(o.date)+' : '+who(o)+(inOf(o)?', '+inOf(o):'')+', '+euro(o.amount)+(o.due?' (pas payé)':'')),'',
-    MARK,JSON.stringify({equipe:E,orders,contacts,team,products,relance,goal:Number(get('goal'))||0,shop:rec.name,look,attente:waitL,notes,compte:cp,conseils:cj})].join('\n');
+    MARK,JSON.stringify({equipe:E,orders,contacts,team,products,relance,goal:Number(get('goal'))||0,shop:rec.name,look,attente:waitL,notes,compte:cp,conseils:cj,objectif:ob})].join('\n');
   const file=new File(['\ufeff'+text],'commandes-'+new Date().toLocaleDateString('fr-CA')+'.txt',{type:'text/plain'});
   $('bk').textContent='';
   if(await sendFile(file,$('bk'))){set('saved',Date.now());saveUI();$('bk').textContent='Sauvegarde faite.'}
@@ -1166,7 +1204,7 @@ $('file').onchange=async()=>{
   try{
     const raw=await $('file').files[0].text(),at=raw.lastIndexOf(MARK),f=JSON.parse(at<0?raw:raw.slice(at+MARK.length)),d=Array.isArray(f)?f:f.orders;
     if(!Array.isArray(d)||!d.every(o=>Number.isFinite(o.date)&&Number.isFinite(o.amount)&&typeof o.tel==='string'))throw 0;
-    reread();const back0=JSON.stringify({orders,contacts,products,E,waitL,notes,cp,cj});const ids=new Map(orders.map(o=>[o.id,o])),more=[];
+    reread();const back0=JSON.stringify({orders,contacts,products,E,waitL,notes,cp,cj,ob});const ids=new Map(orders.map(o=>[o.id,o])),more=[];
     d.forEach(o=>{if(o.id==null)o.id=noId(o);let x=ids.get(o.id);if(false){o.id=noId(o);x=ids.get(o.id)}if(!x){ids.set(o.id,o);more.push(o)}});
     orders=orders.concat(more).sort((a,b)=>a.date-b.date);
     if(Array.isArray(f.products)){products=[...new Set([...products,...f.products.filter(p=>typeof p==='string')])];saveProds()}
@@ -1180,9 +1218,10 @@ $('file').onchange=async()=>{
     if(f.notes&&typeof f.notes==='object')for(const k of Object.keys(f.notes))if(!notes[k]&&typeof f.notes[k]==='string')notes[k]=f.notes[k].slice(0,500);saveN();
     if(f.look&&typeof f.look==='object'&&!get('look')){look=cleanLook(f.look);set('look',JSON.stringify(look));applyLook();lookUI()}
     if(f.conseils){const c=cleanCj(f.conseils),h=new Set(cj.ops.map(x=>x.id));cj.ops.push(...c.ops.filter(x=>!h.has(x.id)));cj.ops.sort((a,b)=>a.t-b.t);cj.off={...c.off,...cj.off};for(const k of ['stop','nod'])cj[k]=[...new Set([...cj[k],...c[k]])];saveCj()}
+    if(f.objectif&&!ob){ob=cleanOb(f.objectif);if(ob)saveOb()}
     if(f.compte){const c=cleanCp(f.compte),h=new Set(cp.mv.map(x=>x.id));cp.mv.push(...c.mv.filter(x=>!h.has(x.id)));if(!cp.start&&c.start)cp.start=c.start;saveCp()}
     if(typeof f.shop==='string'&&!rec.name){rec.name=f.shop.slice(0,40);$('recName').value=rec.name;saveRec()}
-    const ok=persist();settle(!NET||cmdOk);render();if(ok)offer('Sauvegarde restaurée.',()=>{const b=JSON.parse(back0);orders=b.orders;waitL=b.waitL;notes=b.notes;cp=cleanCp(b.cp);saveCp();cj=cleanCj(b.cj);saveCj();saveW();saveN();contacts=b.contacts;products=b.products;persist();saveContacts();saveProds();if(NET)E.cost=b.E.cost;else E=b.E;keepLocal();render();$('bk').textContent='Restauration annulée.'});$('bk').textContent=ok?'Sauvegarde restaurée.':'Impossible d’enregistrer sur cet appareil.';
+    const ok=persist();settle(!NET||cmdOk);render();if(ok)offer('Sauvegarde restaurée.',()=>{const b=JSON.parse(back0);orders=b.orders;waitL=b.waitL;notes=b.notes;cp=cleanCp(b.cp);saveCp();cj=cleanCj(b.cj);saveCj();ob=cleanOb(b.ob);saveOb();saveW();saveN();contacts=b.contacts;products=b.products;persist();saveContacts();saveProds();if(NET)E.cost=b.E.cost;else E=b.E;keepLocal();render();$('bk').textContent='Restauration annulée.'});$('bk').textContent=ok?'Sauvegarde restaurée.':'Impossible d’enregistrer sur cet appareil.';
   }catch(e){$('bk').textContent='Ce fichier n’est pas une sauvegarde valide.'}
   $('file').value='';
 };
@@ -1192,7 +1231,7 @@ if(!DEMO)addEventListener('storage',e=>{
   if(e.key===KEY&&reread())render();
   if(e.key==='contacts')try{const v=JSON.parse(get('contacts'));if(Array.isArray(v)){contacts=v;render()}}catch(x){}
   if(e.key==='attente'||e.key==='notes'){loadW();render()}
-  if(e.key===EKEY)otherE();if(e.key==='compte'){loadCp();render()}if(e.key==='conseils'){loadCj();render()}
+  if(e.key===EKEY)otherE();if(e.key==='compte'){loadCp();render()}if(e.key==='conseils'){loadCj();render()}if(e.key==='objectif'){loadOb();render()}
 });
 setInterval(()=>{const t=dayOf(Date.now()),a=document.activeElement;if(t===shownDay||(a&&a.matches('#hist input,#hist textarea,#qtyI')))return;shownDay=t;render();if(!$('crew').hidden)show()},20000);
 // un appui double ne compte qu'une fois
@@ -1413,7 +1452,7 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const nb=n=>n.toLocaleString('fr-FR',{maximumFractionDigits:2});
 const r2=n=>c100(n)/100,r3=n=>Math.sign(n)*Math.round(+(Math.abs(n)*1000).toFixed(4))/1000||0;
 // quantité × prix, arrondi au centime (calcul en grammes et en centimes entiers)
-const mul=(n,p)=>{const v=Math.round(+(Math.round(Math.abs(n)*1000)*c100(Math.abs(p))/1000).toFixed(6))/100;return v&&(n<0)!==(p<0)?-v:v};
+const mul=(n,p)=>{const v=Math.round(+(Math.round(Math.abs(n)*1000)*+(Math.abs(p)*100).toFixed(4)/1000).toFixed(6))/100;return v&&(n<0)!==(p<0)?-v:v};
 // Quantités : à la pièce, ou en kilos (n est toujours en kilos ; q = nombre de parts)
 const eur=n=>r2(n).toLocaleString('fr-FR',{minimumFractionDigits:Number.isInteger(r2(n))?0:2,maximumFractionDigits:2})+' €';
 const kg=n=>Math.abs(n)<1&&n?nb(Math.round(n*1000))+' g':n.toLocaleString('fr-FR',{maximumFractionDigits:3})+' kg';
@@ -1430,7 +1469,10 @@ if(!okCrew(E))E=crew0();
 const fixE=()=>{E.cost=E.cost||{};E.pay=E.pay||{};E.led=E.led||[];E.items.forEach(i=>{if(i.buy&&!E.cost[i.id])E.cost[i.id]=[{t:0,b:i.buy}];delete i.buy})};fixE();
 const buyAt=(id,t)=>{const l=E.cost[id]||[];let b=l.length?l[0].b:0;l.forEach(x=>{if(x.t<=t)b=x.b});return b};
 const buy=id=>buyAt(id,Infinity);
-const saveE=()=>{const ok=set(EKEY,JSON.stringify(E));if(!ok)loadE();else if(!quiet)push();return ok};
+// dans le mode test, les produits et les prix changés sont gardés à part, pour le test seulement
+const catNow=()=>JSON.stringify({items:E.items,cost:E.cost});let cat0=DEMO?catNow():'';
+const keepCat=()=>{const j=catNow();if(j!==cat0&&realSet('essai-p',j)){cat0=j;if(typeof testUI==='function')testUI()}};
+const saveE=()=>{if(DEMO)keepCat();const ok=set(EKEY,JSON.stringify(E));if(!ok)loadE();else if(!quiet)push();return ok};
 const loadE=()=>{try{const v=JSON.parse(get(EKEY));if(okCrew(v)){E=v;fixE()}}catch(e){}};
 // une autre fenêtre a enregistré : en ligne, chacune reçoit déjà les changements, sauf les prix d'achat
 function otherE(){if(NET){try{const v=JSON.parse(get(EKEY));if(okCrew(v)&&v.cost)E.cost=v.cost}catch(e){}}else loadE();show()}
@@ -1483,7 +1525,7 @@ const SKIP=new Set('de du des d et le la les l en tout a pour'.split(' '));
 const FREE=/^(offerte?s?|gratuite?s?|cadeaux?|donnee?s?)$/,LOST=/^(perdue?s?|abimee?s?|cassee?s?|jetee?s?|pertes?)$/;
 const UN={g:'g',gr:'g',gramme:'g',grammes:'g',kg:'kg',kgs:'kg',kilo:'kg',kilos:'kg',part:'q',parts:'q',morceau:'q',morceaux:'q',piece:'q',pieces:'q'};
 const near=(a,b)=>{let p=[...Array(b.length+1).keys()];for(let i=1;i<=a.length;i++){const c=[i];for(let j=1;j<=b.length;j++)c[j]=Math.min(p[j]+1,c[j-1]+1,p[j-1]+(a[i-1]!==b[j-1]));p=c}return p[b.length]};
-function readLine(text,zero){
+function readLine(text,zero,k0){
   let t=plain(text).replace(/\s+/g,' ');const L=items();
   L.map((x,i)=>[plain(x.name),i]).sort((a,b)=>b[0].length-a[0].length).forEach(([n,i])=>{
     const w=n.split(/\s+/).map(y=>{const z=y.length>3?y.replace(/[sx]$/,''):y;return z.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'[sx]?'}).join('\\s+');
@@ -1491,6 +1533,8 @@ function readLine(text,zero){
   const tk=t.match(/[\uE000-\uF8FF]|\d+(?:[.,]\d+)?\s*(?:€|euros?(?!\p{L}))|\d+(?:[.,]\d+)?|\p{L}+|[,;+]/gu)||[];
   const out=[];let c={},bad='',word='';const val=x=>r3(parseFloat(x.replace(',','.')));
   const fit=x=>{const i=item(x.p),w=x.u;delete x.u;
+    if(i.kp&&(w==='g'||w==='kg')){if(x.n==null)x.n=1;x.n=Math.max(1,Math.round((w==='g'?x.n/1000:x.n)*i.kp));return x}
+    if(i.kp&&k0==='add'&&!w&&!x.m)bad=bad||i.name+' : écris les kilos, par exemple « 10 kg '+i.name+' », ou « 10 pièces '+i.name+' ».';
     if(i.u!=='kg'){if(w==='g'||w==='kg')bad=bad||i.name+' se compte à la pièce.';if(x.n==null)x.n=1;return x}
     if(w==='q'){if(!i.pw)bad=bad||i.name+' n’a pas de prix pour une part. Écris le poids.';else{x.q=x.n==null?1:x.n;x.n=r3(x.q*i.pw)}}
     else if(x.n==null){bad=bad||'Écris le poids de '+i.name+', par exemple 500.';x.n=0}
@@ -1525,7 +1569,7 @@ function price(k,lines){
 }
 const say=l=>l.map(qn).join(', ');
 // Le texte qui, relu, redonne exactement les mêmes lignes
-const back2=e=>e.lines.map(x=>qt(x.p,x.n,x.q).replace(/\s/g,m=>m===' '?m:'')+' '+item(x.p).name+(x.m==='free'?' offert':x.m?' perdu':e.k==='sale'&&x.v!==auto(x)?' '+nb(x.v).replace(/\s/g,'')+'€':'')).join(', ');
+const back2=e=>e.lines.map(x=>qt(x.p,x.n,x.q).replace(/\s/g,m=>m===' '?m:'')+(e.k==='add'&&item(x.p).kp&&!x.m?' pièces':'')+' '+item(x.p).name+(x.m==='free'?' offert':x.m?' perdu':e.k==='sale'&&x.v!==auto(x)?' '+nb(x.v).replace(/\s/g,'')+'€':'')).join(', ');
 
 const K={give:'Donné',add:'Ajouté',sale:'Vendu',count:'Compté',cash:'Argent',pay:'Argent'};
 const evName=e=>e.lines&&e.k!=='count'&&e.lines.every(x=>x.m)?e.lines.every(x=>x.m==='free')?'Offert':'Perdu':K[e.k];
@@ -1564,6 +1608,8 @@ const bar=(ph,btn,act,has)=>{const left1=i=>has?'reste '+qt(i.id,Math.max(0,has[
 <div class="pp${items().length>6?' p3':''}">${items().map(i=>`<button data-a="tap" data-id="${i.id}">${esc(i.ic)} ${esc(i.name)}${sm(i.u==='kg'?'au poids':'',left1(i))}</button>${i.u==='kg'&&i.pw&&act==='save'&&V.m!=='add'?`<button data-a="tap" data-id="${i.id}" data-q="1">${esc(i.ic)} ${esc(i.name)}<small>part de ${kg(i.pw)}</small></button>`:''}`).join('')}</div>
 <div class="tt" id="eqPv"></div><button class="main" data-a="${act}">${CHK}${btn}</button><div id="eqMsg" class="note" role="status"></div>`};
 
+// une alerte peut se compter en parts. Elle est gardée en kilos, donc tout le reste marche pareil
+const inQ=i=>!!i.mq&&i.u==='kg'&&i.pw>0,qOf=(i,n)=>Math.floor(n/i.pw+1e-6),qS=(id,n)=>{const i=item(id);return inQ(i)?plural(qOf(i,n),'part'):qt(id,n)},qSS=(id,n)=>{const i=item(id);return inQ(i)?plural(qOf(i,n),'part')+' ('+kg(n)+')':qt(id,n)};
 const per1=i=>i.u==='kg'?' le kilo':' pièce',n1=(v,e)=>v?String(v).replace('.',',')+(e?' €':''):'';
 // ce qui cloche : produits qui manquent, argent à récupérer
 function checks(C){
@@ -1665,7 +1711,7 @@ function pace(){
 }
 function stockState(C){
   const P=pace();return items().map(i=>{const n=C.s[i.id]||0,d=n>0?P(i.id,n):0,low=n<=0||(i.min&&n<=i.min)||(d!=null&&d<=2);
-    return{i,n,d,low,t:n<=0?'Vide : à racheter':d==null?i.min&&n<=i.min?'Bientôt vide : à racheter':'':(d<1?'Fini aujourd’hui ou demain':'Encore '+plural(d,'jour')+' environ')+(d<=2?' : à racheter':low?', sous ton alerte de '+qt(i.id,i.min):'')}})
+    return{i,n,d,low,t:n<=0?'Vide : à racheter':d==null?i.min&&n<=i.min?'Bientôt vide : à racheter':'':(d<1?'Fini aujourd’hui ou demain':'Encore '+plural(d,'jour')+' environ')+(d<=2?' : à racheter':low?', sous ton alerte de '+qS(i.id,i.min):'')}})
     .sort((a,b)=>b.low-a.low||(a.d==null?1e6:a.d)-(b.d==null?1e6:b.d)||a.i.name.localeCompare(b.i.name,'fr'));
 }
 // L'argent : le livreur le donne au stockeur, le stockeur à Tama
@@ -1738,23 +1784,24 @@ stock(C){
 },
 item(C){
   const i=item(V.id),p=i.id,s=C.s[p]||0,at=r3(E.people.reduce((a,x)=>a+(C.l[x.id][p]||0),0)),l=newest(e=>e.lines&&e.k!=='sale'&&e.lines.some(x=>x.p===p));
-  return ttl(i.ic+' '+i.name,'<button data-a="see" data-v="form" data-id="'+p+'">Modifier</button>',1)+`<div class="k hero"><b>${qt(p,s)}</b><small>en stock</small></div>
+  return ttl(i.ic+' '+i.name,'<button data-a="see" data-v="form" data-id="'+p+'">Modifier</button>',1)+`<div class="k hero"><b>${qt(p,s)}</b><small>en stock${i.u==='kg'&&i.pw&&s>0?', soit '+plural(qOf(i,s),'part'):''}</small></div>
 ${tiles([['Ajoutés',qt(p,C.add[p]||0)],['Donnés',qt(p,C.give[p]||0)],['Perdus',qt(p,C.lost[p]||0)]])}
-<ul class="k">${role?'':li('Sur les livreurs',qt(p,at))}${C.out[p]?li('Partis en commandes',qt(p,C.out[p])):''}${C.miss[p]>0?li('Manque après comptage',qt(p,C.miss[p]),'no'):''}${role?'':li('Prix d’achat',buy(p)?eur(buy(p))+per1(i):'À remplir')}${li('Prix de vente',i.sell?eur(i.sell)+per1(i):'À remplir')}${i.u==='kg'&&i.pw?li('La part de '+kg(i.pw),i.ps?eur(i.ps):'—'):''}${role?'':li('Valeur de mon stock',buy(p)?eur(mul(s,buy(p))):'—')}${li('M’alerter quand il reste',i.min?qt(p,i.min):'—')}</ul>
+<ul class="k">${role?'':li('Sur les livreurs',qt(p,at))}${C.out[p]?li('Partis en commandes',qt(p,C.out[p])):''}${C.miss[p]>0?li('Manque après comptage',qt(p,C.miss[p]),'no'):''}${role?'':li('Prix d’achat',buy(p)?i.kp?eur(r2(buy(p)*i.kp))+' le kilo':eur(buy(p))+per1(i):'À remplir')+(i.kp?li('Dans un kilo',nb(i.kp)):'')}${li('Prix de vente',i.sell?eur(i.sell)+per1(i):'À remplir')}${i.u==='kg'&&i.pw?li('La part de '+kg(i.pw),i.ps?eur(i.ps):'—'):''}${role?'':li('Valeur de mon stock',buy(p)?eur(mul(s,buy(p))):'—')}${li('M’alerter quand il reste',i.min?qSS(p,i.min):'—')}</ul>
 <h2 class="ov">Tout sur ${esc(i.name)}</h2>`+byDay(l,C,1);
 },
 form(){
-  const i=V.id?item(V.id):{name:'',ic:'📦',sell:0,min:0},d=V.fd=V.fd||{ic:i.ic,name:i.name,u:i.u||'p',buy:n1(buy(V.id),1),sell:n1(i.sell,1),pw:i.pw?String(Math.round(i.pw*1000)):'',ps:n1(i.ps,1),min:n1(i.min),col:i.col||''};
-  const f=(id,k,t,ph,o='inputmode="decimal"')=>`<label for="${id}">${t}</label><input id="${id}" data-k="${k}" value="${esc(d[k])}" placeholder="${ph}" autocomplete="off" ${o}>`,w=d.u==='kg',one=w?'€ le kilo':'€ la pièce',used=V.id&&E.ev.some(e=>e.lines&&e.lines.some(x=>x.p===V.id));
+  const i=V.id?item(V.id):{name:'',ic:'📦',sell:0,min:0},d=V.fd=V.fd||{ic:i.ic,name:i.name,u:i.kp?'kp':i.u||'p',kp:n1(i.kp),buy:n1(i.kp?r2(buy(V.id)*i.kp):buy(V.id),1),sell:n1(i.sell,1),pw:i.pw?String(Math.round(i.pw*1000)):'',ps:n1(i.ps,1),mq:inQ(i)||!V.id||!i.min&&i.ps>0&&!i.sell?inQ(i)||!!(V.id&&i.pw):false,min:n1(inQ(i)?Math.round(i.min/i.pw*100)/100:i.min),col:i.col||''};
+  const f=(id,k,t,ph,o='inputmode="decimal"')=>`<label for="${id}">${t}</label><input id="${id}" data-k="${k}" value="${esc(d[k])}" placeholder="${ph}" autocomplete="off" ${o}>`,w=d.u==='kg',kp=d.u==='kp',one=w?'€ le kilo':'€ la pièce',used=V.id&&E.ev.some(e=>e.lines&&e.lines.some(x=>x.p===V.id));
   return ttl('Produit',`<em class="who">${esc(V.id?i.name:'Nouveau')}</em>`,1)+`<div class="k"><h2>Son image</h2><div class="ico"><input id="fI" value="${esc(d.ic)}" autocomplete="off" aria-label="Smiley du produit"><p>Touche la case et choisis <b>n’importe quel smiley</b> de ton clavier</p></div><div class="eg">${EMO.map(x=>`<button data-a="emo" data-v="${x}" aria-pressed="${x===d.ic}">${x}</button>`).join('')}</div>${role?'':`<h2 style="margin-top:16px">Sa couleur</h2><div class="dots">${PAL.map(c=>`<button data-a="col" data-v="${c}" style="background:${c}" aria-label="Couleur" aria-pressed="${(d.col||(V.id?colors()[V.id]:''))===c}"></button>`).join('')}</div>`}</div>
-<div class="k fm">${f('fN','name','Nom','Exemple : Comté','autocapitalize="sentences" maxlength="40"')}<div class="fw">${segs([['kg','Au kilo'],['p','À la pièce']],d.u,'unit')}${used?'<p class="hint">Déjà utilisé : le kilo ou la pièce ne peut plus changer.</p>':''}</div>${role?'':f('fB','buy','Achat',one)+f('fS','sell','Vente',one)}${f('fM','min','Alerte à',w?'kilos':'Exemple : 15')}<div class="fw tt" id="fG1"></div></div>
-${role||!w?'':`<div class="k fm"><h2>Au détail : la part</h2>${f('fW','pw','Son poids','grammes, ex. 250')}${f('fP','ps','Son prix','€ la part')}<div class="fw tt" id="fG2"></div></div>`}
+<div class="k fm">${f('fN','name','Nom','Exemple : Comté','autocapitalize="sentences" maxlength="40"')}<div class="fw ty">${[['kg','Au kilo','J’achète et je vends au kilo'],['p','À la pièce','J’achète et je vends à la pièce'],['kp','Acheté au kilo, vendu à la pièce','Exemple : des pommes, des citrons']].filter(x=>!used||x[0]===d.u||!role&&i.u==='kg').filter(x=>!used||x[0]!=='p'||d.u==='p').map(([v,t,z])=>`<button data-a="unit" data-v="${v}" aria-pressed="${v===d.u}">${t}<small>${z}</small></button>`).join('')}${used&&kp&&i.u==='kg'?'<p class="hint">Tes anciens kilos seront comptés en pièces. L’argent ne change pas.</p>':''}</div>${role?!V.id&&kp?f('fK','kp','Dans un kilo','Combien ? ex. 7'):'':kp?f('fB','buy','Prix du kilo','€ à l’achat')+f('fK','kp','Dans un kilo','Combien ? ex. 7')+f('fS','sell','Prix d’une','€ à la vente'):f('fB','buy','Achat',one)+f('fS','sell','Vente',one)}${w&&!role?'':f('fM','min',w&&inQ(i)?'Alerte (parts)':'Alerte à',w?inQ(i)?'parts':'kilos':kp?'Pièces, ex. 10':'Exemple : 15')}<div class="fw tt" id="fG1"></div></div>
+${role||!w?'':`<div class="k fm"><h2>Au détail : la part</h2>${f('fW','pw','Son poids','grammes, ex. 250')}${f('fP','ps','Son prix','€ la part')}<div class="fw tt" id="fG2"></div></div>
+<div class="k"><h2>Me prévenir quand il reste</h2>${segs([['k','En kilos'],['q','En parts']],d.mq?'q':'k','mq')}<input id="fM" data-k="min" value="${esc(d.min)}" inputmode="decimal" autocomplete="off" aria-label="Me prévenir quand il reste" placeholder="${d.mq?'Nombre de parts, ex. 10':'Kilos, ex. 2'}"><p class="tip" id="fQ"></p></div>`}
 ${!role&&used&&buy(V.id)?`<div class="k"><h2>Si tu changes l’achat</h2>${segs([['now','À partir de maintenant'],['all','Depuis le début']],V.from||'now','from')}</div>`:''}
 <p class="note ovn" id="fMsg" role="status"></p><button class="main" data-a="keep">${CHK}Enregistrer</button>${V.id?`<button class="gh" data-a="rm">${V.arm==='rm'?'Touche encore pour enlever':'Enlever ce produit'}</button>`:''}`;
 },
 prices(){
   const L=items().slice().sort((a,b)=>a.name.localeCompare(b.name,'fr'));
-  return ttl('Mes prix',tagOf(me()),1)+`<div class="k">${L.map(i=>{const b=buy(i.id),u=per1(i);return `<button class="it" data-a="see" data-v="form" data-id="${i.id}"><i>${esc(i.ic)}</i><span>${esc(i.name)}<small>${b?'Achat '+eur(b)+u:'<em class="wt">Achat à remplir</em>'}</small><small>${i.sell?'Vente '+eur(i.sell)+u:'<em class="wt">Vente à remplir</em>'}</small>${i.u==='kg'&&i.pw&&i.ps?`<small>Part de ${kg(i.pw)} : ${eur(i.ps)}</small>`:''}</span><strong class="${b&&i.sell?i.sell>b?'yes':'no':''}">${b&&i.sell?pct(i.sell-b,i.sell):'—'}<small>marge</small></strong><em>${GO}</em></button>`}).join('')||'<p class="hint">Ajoute ton premier produit : son image, son nom et ses prix.</p>'}<button class="link md" data-a="new">Ajouter un produit ›</button></div><p class="soon">Toi seul vois tes prix d’achat et ta marge.</p>`;
+  return ttl('Mes prix',tagOf(me()),1)+`<div class="k">${L.map(i=>{const b=buy(i.id),u=per1(i);return `<button class="it" data-a="see" data-v="form" data-id="${i.id}"><i>${esc(i.ic)}</i><span>${esc(i.name)}<small>${b?i.kp?'Achat '+eur(r2(b*i.kp))+' le kilo, '+kpT(i):'Achat '+eur(b)+u:'<em class="wt">Achat à remplir</em>'}</small><small>${i.sell?'Vente '+eur(i.sell)+u:'<em class="wt">Vente à remplir</em>'}</small>${i.u==='kg'&&i.pw&&i.ps?`<small>Part de ${kg(i.pw)} : ${eur(i.ps)}</small>`:''}</span><strong class="${b&&i.sell?i.sell>b?'yes':'no':''}">${b&&i.sell?pct(i.sell-b,i.sell):'—'}<small>marge</small></strong><em>${GO}</em></button>`}).join('')||'<p class="hint">Ajoute ton premier produit : son image, son nom et ses prix.</p>'}<button class="link md" data-a="new">Ajouter un produit ›</button></div><p class="soon">Toi seul vois tes prix d’achat et ta marge.</p>`;
 },
 gain(){
   const p=V.p||'a',n=new Date(),from=p==='w'?new Date(n.getFullYear(),n.getMonth(),n.getDate()-(n.getDay()+6)%7).getTime():p==='m'?new Date(n.getFullYear(),n.getMonth(),1).getTime():0,g=gain(from);
@@ -1870,7 +1917,7 @@ function lists(C=calc()){
   }
   if(role){
     const L=stockState(C).filter(x=>plain(x.i.name).includes(q));
-    return box.innerHTML=`<div class="k"><h2>Le plus urgent en premier</h2>${L.map(({i,n,d,low,t})=>`<button class="it" data-a="see" data-v="item" data-id="${i.id}"><i>${esc(i.ic)}</i><span>${esc(i.name)}${t?`<small class="${n<=0?'no':low?'wt':''}">${t}</small>`:''}${d!=null?`<u><s class="${low?'l':''}" style="width:${Math.min(100,d/14*100).toFixed(1)}%"></s></u>`:''}</span><strong>${qt(i.id,n)}</strong><em>${GO}</em></button>`).join('')||'<p class="hint">Aucun produit trouvé.</p>'}<button class="link md" data-a="new">Ajouter un produit ›</button></div>${L.length&&L.every(x=>x.d==null||x.n<=0)?'<p class="soon">Dans quelques jours, tu verras ici combien de temps ton stock va durer.</p>':''}`;
+    return box.innerHTML=`<div class="k"><h2>Le plus urgent en premier</h2>${L.map(({i,n,d,low,t})=>`<button class="it" data-a="see" data-v="item" data-id="${i.id}"><i>${esc(i.ic)}</i><span>${esc(i.name)}${inQ(i)&&n>0?`<small>${plural(qOf(i,n),'part')} de ${kg(i.pw)}</small>`:''}${t?`<small class="${n<=0?'no':low?'wt':''}">${t}</small>`:''}${d!=null?`<u><s class="${low?'l':''}" style="width:${Math.min(100,d/14*100).toFixed(1)}%"></s></u>`:''}</span><strong>${qt(i.id,n)}</strong><em>${GO}</em></button>`).join('')||'<p class="hint">Aucun produit trouvé.</p>'}<button class="link md" data-a="new">Ajouter un produit ›</button></div>${L.length&&L.every(x=>x.d==null||x.n<=0)?'<p class="soon">Dans quelques jours, tu verras ici combien de temps ton stock va durer.</p>':''}`;
   }
   const S=[['Du plus au moins',(a,b)=>(C.s[b.id]||0)-(C.s[a.id]||0)],['Du moins au plus',(a,b)=>(C.s[a.id]||0)-(C.s[b.id]||0)],['De A à Z',(a,b)=>a.name.localeCompare(b.name,'fr')]],o=S[V.o||0];
   const L=items().filter(i=>plain(i.name).includes(q)).sort(o[1]),top=u=>Math.max(.001,...items().filter(i=>(i.u==='kg')===(u==='kg')).map(i=>C.s[i.id]||0)),at=k=>r3(E.people.reduce((a,x)=>a+(C.l[x.id][k]||0),0));
@@ -1895,14 +1942,15 @@ function navUI(p){
 function crewGo(id){V={v:!role?id==='stats'?'compte':'over':id==='crew'?'cpt':id==='home'?'rec':id==='hist'?me().job==='l'?'sur':'stock':'moi'};trail=[];draw(1)}
 const kind=()=>me().job==='l'?'sale':V.m||'give';
 function preview(){
-  const b=$('eqPv');if(!b)return;const k=kind(),r=readLine($('eqIn').value),l=r.lines.filter(x=>x.n),w=l.some(x=>item(x.p).u==='kg');let t='';
+  const b=$('eqPv');if(!b)return;const k=kind(),r=readLine($('eqIn').value),l=r.lines.filter(x=>x.n),w=l.some(x=>item(x.p).u==='kg'||k==='add'&&item(x.p).kp);let t='';
   if(l.length&&k==='sale'&&!price(k,l))t=`<span>${w?esc(say(l)):'Total'}</span><b>${eur(tot(l.map(x=>x.v||0)))}</b>`;
-  else if(l.length&&w)t=`<span>${esc(say(l))}</span>`;
+  else if(l.length&&w)t=`<span>${l.some(x=>k==='add'&&item(x.p).kp)?'Ça fait environ ':''}${esc(say(l))}</span>`;
   b.innerHTML=t;
 }
 const amt=(v,d=2)=>String(v||'').trim()?typed(v,d):0;
 function margins(){
-  const a=$('fG1'),c=$('fG2'),d=V.fd;if(!a||role)return;const b=amt(d.buy),s=amt(d.sell),w=amt(d.pw)/1000,p=amt(d.ps),t=(g,v,u)=>`<span>Tu gagnes</span><b class="${g>0?'yes':'no'}">${eur(r2(g))}${u} · ${pct(g,v)}</b>`;
+  const q=$('fQ');if(q){const d=V.fd,w=amt(d.pw),m=amt(d.min);q.textContent=d.mq?!(w>0)?'Écris d’abord le poids de la part, juste au-dessus.':m>0?plural(m,'part')+' de '+kg(w/1000)+', ça fait '+kg(r3(m*w/1000))+'. Le stock reste compté en kilos, l’appli fait la conversion.':'Tu achètes au kilo, tu vends à la part : l’appli fait la conversion.':w>0&&m>0?'Ça fait '+plural(Math.floor(m*1000/w+1e-6),'part')+' de '+kg(w/1000)+'.':''}
+  const a=$('fG1'),c=$('fG2'),d=V.fd;if(!a||role)return;const K=d.u==='kp'?amt(d.kp,3):1,b=K>0?amt(d.buy)/K:0,s=amt(d.sell),w=amt(d.pw)/1000,p=amt(d.ps),t=(g,v,u)=>`<span>Tu gagnes</span><b class="${g>0?'yes':'no'}">${eur(r2(g))}${u} · ${pct(g,v)}</b>`;
   a.innerHTML=b>0&&s>0?t(s-b,s,d.u==='kg'?' le kilo':' pièce'):'';if(c)c.innerHTML=b>0&&w>0&&p>0?t(p-mul(w,b),p,' la part'):'';
 }
 function tell(id,r,k){
@@ -1915,7 +1963,7 @@ function counted(i,x){
   if(i.u!=='kg')return m[2]?null:r3(n);return r3(m[2]&&m[2][0]==='g'||!m[2]&&n>=100?n/1000:n);
 }
 function check(text,k){
-  const r=readLine(text,k==='count');if(!r.bad&&!r.lines.length)r.bad='Écris un nombre, puis touche un produit.';
+  const r=readLine(text,k==='count',k);if(!r.bad&&!r.lines.length)r.bad='Écris un nombre, puis touche un produit.';
   if(!r.bad&&k==='count'){r.lines.forEach(x=>{delete x.m;delete x.v});const s=new Set(r.lines.map(x=>x.p));if(s.size<r.lines.length)r.bad='Écris chaque produit une seule fois.'}
   else if(!r.bad)r.bad=price(k,r.lines);
   return r;
@@ -1944,7 +1992,7 @@ const ACT={
   tab(d){V={v:'stock',tab:d.v};draw(1)},filt(d){V.f=d.v;V.max=0;draw()},sort(){V.o=((V.o||0)+1)%3;lists()},more(){V.max=(V.max||(V.v==='over'?7:30))+30;const y=scrollY;draw();scrollTo(0,y)},
   kb(){kb=kb==='123'?'abc':'123';set('clavier',kb);V.d=$('eqIn').value;draw();$('eqIn').focus()},
   tap(d){
-    const f=$('eqIn'),i=item(d.id),n=i.name,v=f.value,w=i.u==='kg',set=x=>{f.value=x;V.d=x;$('eqMsg').textContent='';f.scrollLeft=f.scrollWidth;preview()};
+    const f=$('eqIn'),i=item(d.id),n=i.name,v=f.value,w=i.u==='kg'||!!i.kp&&kind()==='add',set=x=>{f.value=x;V.d=x;$('eqMsg').textContent='';f.scrollLeft=f.scrollWidth;preview()};
     const num=v.match(/(^|[^\p{L}\d.,]|,\s*|[^\d][.,])(\d+(?:[.,]\d+)?)\s*$/u),all=v.match(/^(.*,\s*|)(\d+(?:[.,]\d+)?)\s+(parts?\s+)?([^,]+),\s*$/s);
     if(/\d\s*(g|kg|grammes?|kilos?|parts?)\s*(de\s*)?$/i.test(v))return set(v.trimEnd()+' '+n+', ');
     if(num){const x=Number(num[2].replace(',','.'));return set(v.trimEnd()+(d.q?x>1?' parts':' part':w?x>=100?' g':' kg':'')+' '+n+', ')}
@@ -1993,7 +2041,7 @@ const ACT={
     const a=V.acc,text='Ton accès à l’application\n\n1. Ouvre ce lien dans Safari : '+location.href.split(/[?#]/)[0]+'\n2. Touche Partager, puis « Sur l’écran d’accueil »\n3. Ouvre l’application et touche « Je fais partie d’une équipe »\n\nIdentifiant : '+a.login+'\nCode : '+a.code;
     try{if(navigator.share)await navigator.share({text});else{await navigator.clipboard.writeText(text);$('fMsg').textContent='Copié.'}}catch(e){if(e.name!=='AbortError')$('fMsg').textContent='Note l’identifiant et le code à la main.'}
   },
-  emo(d){$('fI').value=V.fd.ic=d.v;emoOn()},unit(d){if(V.id&&E.ev.some(e=>e.lines&&e.lines.some(x=>x.p===V.id)))return;V.fd.u=d.v;draw()},from(d){V.from=d.v;draw()},per(d){V.p=d.v;V.max=0;draw()},top(d){V={v:d.v};draw(1)},
+  emo(d){$('fI').value=V.fd.ic=d.v;emoOn()},unit(d){const old=V.id&&item(V.id),u0=V.id&&E.ev.some(e=>e.lines&&e.lines.some(x=>x.p===V.id)),f=V.fd;if(d.v===f.u||u0&&!(old.u==='kg'&&!role&&(d.v==='kp'||d.v==='kg')))return;if(d.v==='kp'&&u0){f.ks=[f.sell,f.min];f.sell=f.ps;const w=amt(f.pw);if(w>0&&!f.kp)f.kp=String(Math.round(1e4/w)/10).replace('.',',');const m=amt(f.min,3),k=amt(f.kp,3);f.min=m>0&&k>0?String(Math.round(f.mq?m:m*k)):''}else if(f.ks){[f.sell,f.min]=f.ks;f.ks=null}f.u=d.v;const y=scrollY;draw();scrollTo(0,y)},mq(d){const q=d.v==='q',f=V.fd,w=amt(f.pw),m=amt(f.min,3);if(q===!!f.mq)return;if(m>0&&w>0){const x=q?Math.round(m*1000/w*100)/100:r3(m*w/1000);f.min=String(x).replace('.',',')}else f.min='';f.mq=q;const y=scrollY;draw();scrollTo(0,y)},from(d){V.from=d.v;draw()},per(d){V.p=d.v;V.max=0;draw()},top(d){V={v:d.v};draw(1)},
   who(d){if($('jS')&&!names())return;trail.push(V);V={v:'pers',id:d.id};draw(1)},
   names(){if(names())$('fMsg').textContent='Enregistré.'},
   job(d){if(V.id&&E.ev.some(e=>e.by===V.id||e.to===V.id))return;V.pn=$('pN').value;if($('pG'))V.pg=$('pG').value;V.job=d.v;draw()},
@@ -2006,15 +2054,17 @@ const ACT={
   },
   fire(){if(V.arm!=='rm'){V.arm='rm';V.pn=$('pN').value;if($('pG'))V.pg=$('pG').value;return draw()}const p0=V.id;per(p0).off=true;offer('Personne enlevée.',()=>{const x=per(p0);if(x){delete x.off;saveE();draw()}});if(NET)cutAccess(V.id).catch(()=>{});saveE();ACT.back()},
   keep(){
-    const d=V.fd,n=d.name.replace(/\s+/g,' ').replace(/[,;+]/g,' ').trim(),w=d.u==='kg',old=V.id?item(V.id):{},o={name:n,ic:lastEmo(d.ic)||'📦',u:d.u,min:amt(d.min,3),sell:old.sell||0,pw:old.pw||0,ps:old.ps||0},b=amt(d.buy),no=t=>{$('fMsg').textContent=t};
-    if(!role){o.sell=amt(d.sell);o.pw=w?r3(amt(d.pw)/1000):0;o.ps=w?amt(d.ps):0;if(d.col)o.col=d.col}
+    const d=V.fd,n=d.name.replace(/\s+/g,' ').replace(/[,;+]/g,' ').trim(),w=d.u==='kg',kp=d.u==='kp',old=V.id?item(V.id):{},K=kp?role&&V.id?old.kp:amt(d.kp,3):0,o={name:n,ic:lastEmo(d.ic)||'📦',u:kp?'p':d.u,...(kp&&{kp:K}),min:amt(d.min,3),sell:old.sell||0,pw:old.pw||0,ps:old.ps||0},no=t=>{$('fMsg').textContent=t};let b=amt(d.buy);if(kp&&!(K>=1&&K<=1000))return no('Écris combien il y en a dans un kilo, par exemple 7.');if(kp&&b>0)b=+(b/K).toFixed(6);const turn=kp&&V.id&&old.u==='kg'&&!role;
+    if(!role){o.sell=amt(d.sell);o.pw=w?r3(amt(d.pw)/1000):0;o.ps=w?amt(d.ps):0;if(w&&d.mq&&o.min>0&&!(o.pw>0))return no('Pour une alerte en parts, écris le poids de la part.');if(d.col)o.col=d.col}
     if(!/\p{L}/u.test(n))return no('Écris le nom du produit.');
     if(E.items.some(i=>!i.off&&i.id!==V.id&&plain(i.name)===plain(n)))return no('Ce produit existe déjà.');
     if(![o.min,o.sell,o.pw,o.ps,b].every(x=>x>=0))return no('Vérifie les chiffres.');
     if(!!o.pw!==!!o.ps)return no('Pour la part, écris son poids et son prix.');
-    const id=V.id||uid();if(V.id)Object.assign(item(id),o);else E.items.push({id,...o});
-    if(!role&&b!==buy(id)){const l=E.cost[id]||[];E.cost[id]=!b?[]:!l.length||V.from==='all'?[{t:0,b}]:[...l,{t:Date.now(),b}]}
+    if(o.min>0&&w&&(role?inQ(old):d.mq))o.min=r3(o.min*o.pw);
+    const id=V.id||uid();if(turn&&perKilo(id).length)return no('Sa paie est au kilo pour '+perKilo(id).join(', ')+'. Change d’abord ce réglage dans Paie de l’équipe.');const it9=JSON.stringify(item(id));if(!role)delete item(id).mq;if(!role&&w&&d.mq&&o.pw>0)o.mq=1;let back0=null;if(turn){back0=JSON.stringify({it:JSON.parse(it9),cost:E.cost[id],ev:E.ev.filter(e=>(e.lines||[]).some(x=>x.p===id)).map(e=>[e.id,e.lines]),o:orders.filter(x=>(x.lines||[]).some(y=>y.p===id)).map(x=>[x.id,x.lines]),w:waitL.filter(x=>(x.lines||[]).some(y=>y.p===id)).map(x=>[x.id,x.lines]),cj});toPiece(id,K,old.pw);persist();saveW();saveCj()}if(!role&&!kp)delete item(id).kp;if(V.id)Object.assign(item(id),o);else E.items.push({id,...o});
+    if(!role&&Math.abs(b-buy(id))>(kp?1e-6:0)){const l=E.cost[id]||[];E.cost[id]=!b?[]:!l.length||V.from==='all'?[{t:0,b}]:[...l,{t:Date.now(),b}]}
     if(!saveE())return no('Impossible d’enregistrer sur cet appareil.');ACT.back();
+    if(back0)offer(n+' se compte maintenant en pièces.',()=>{const z=JSON.parse(back0),i=E.items.findIndex(x=>x.id===id);E.items[i]=z.it;if(z.cost)E.cost[id]=z.cost;const put=(L,M)=>{const m=new Map(M);L.forEach(x=>{if(m.has(x.id))x.lines=m.get(x.id)})};put(E.ev,z.ev);reread();put(orders,z.o);put(waitL,z.w);cj=cleanCj(z.cj);persist();saveW();saveCj();saveE();render();show(1)});
   },
   rm(){if(V.arm!=='rm'){V.arm='rm';return draw()}const it0=item(V.id);it0.off=true;saveE();offer('Produit enlevé.',()=>{const x=E.items.find(q=>q.id===it0.id);if(x){delete x.off;saveE();show(1)}});trail=trail.filter(x=>x.v!=='item');ACT.back()},
   as(d){role=d.id;go('home')}
@@ -2029,7 +2079,7 @@ function keepIn(s=1){const f=$('eqIn'),y=scrollY;if(f)V.d=f.value;const bad=s&&!
 const alertSave=()=>{const p=el('p','Impossible d’enregistrer sur cet appareil.');p.className='note ovn';$('crew').prepend(p)};
 $('crew').onclick=e=>{const b=e.target.closest('[data-a]');if(b)ACT[b.dataset.a](b.dataset)};
 $('crew').onmousedown=e=>{if(e.target.closest('[data-a=tap]'))e.preventDefault()};
-$('crew').oninput=e=>{const t=e.target;if(t.id==='eqIn'){V.d=t.value;$('eqMsg').textContent='';preview()}else if(t.id==='eqQ'){V.q=t.value;V.max=0;lists()}else if(t.id==='fI'&&!e.isComposing){t.value=V.fd.ic=lastEmo(t.value);emoOn()}else if(t.dataset.ct){V.ct=V.ct||{};V.ct[t.dataset.ct]=t.value;$('ctM').textContent=''}else if(t.dataset.k){V.fd[t.dataset.k]=t.value;margins()}};
+$('crew').oninput=e=>{const t=e.target;if(t.id==='eqIn'){V.d=t.value;$('eqMsg').textContent='';preview()}else if(t.id==='eqQ'){V.q=t.value;V.max=0;lists()}else if(t.id==='fI'&&!e.isComposing){t.value=V.fd.ic=lastEmo(t.value);emoOn()}else if(t.dataset.ct){V.ct=V.ct||{};V.ct[t.dataset.ct]=t.value;$('ctM').textContent=''}else if(t.dataset.k){V.fd[t.dataset.k]=t.value;if($('fMsg'))$('fMsg').textContent='';margins()}};
 $('crew').addEventListener('input',e=>{if(e.target.id==='jQ'){V.jq=e.target.value;journal(calc());$('jList').innerHTML=journal.list()}});
 $('crew').addEventListener('change',e=>{if(e.target.id==='histSw'){set('hist',e.target.checked?'1':'0');const y=scrollY;draw();scrollTo(0,y)}if(e.target.dataset.by){V.by=e.target.checked?e.target.dataset.by:'d';const y=scrollY;draw();scrollTo(0,y)}if(e.target.id==='eqD'){set('auj',e.target.checked?'1':'0');const f=$('eqIn'),y=scrollY;if(f)V.d=f.value;draw();scrollTo(0,y)}});
 $('crew').onkeydown=e=>{if(e.key!=='Enter'||e.isComposing)return;if(e.target.dataset.ct){const L=[...$('crew').querySelectorAll('[data-ct]')],n=L[L.indexOf(e.target)+1];return n?n.focus():e.target.blur()}const b={eqIn:'[data-a=save]',eqFix:'[data-a=fix]',eqM:'[data-a=cash]'}[e.target.id];if(b)$('crew').querySelector(b).click();else if(e.target.id==='eqQ')e.target.blur()};
@@ -2476,6 +2526,7 @@ const HOW=[
 ['habitude meme refaire recommencer commande','Refaire la même commande','Clients, touche son nom, puis « Comme d’habitude ».',()=>go('hist'),'b'],
 ['produit nouveau ajouter creer article','Ajouter un produit','Équipe, « Mes prix », « Ajouter un produit » : son image, son nom, au kilo ou à la pièce, et ses prix.',()=>{go('crew');ACT.see({v:'prices'})},'b'],
 ['prix changer modifier vente achat produit tarif augmenter baisser mettre','Changer un prix','Équipe, « Mes prix », touche le produit. Un nouveau prix d’achat compte à partir de maintenant, ou depuis le début : tu choisis.',()=>{go('crew');ACT.see({v:'prices'})},'b'],
+['alerte prevenir prevenu stock vide bientot reste seuil parts minimum','Être prévenu quand il en reste peu','Dans la fiche du produit, « Me prévenir quand il reste » : en kilos, ou en parts si tu vends au détail.',()=>{go('crew');ACT.see({v:'prices'})},'b'],
 ['part morceau detail portion decoupe couper vendre poids','Vendre à la part','Dans la fiche d’un produit au kilo, remplis « Au détail : la part » : son poids et son prix.',()=>{go('crew');ACT.see({v:'prices'})},'b'],
 ['couleur smiley image photo produit emoji icone','Changer l’image ou la couleur d’un produit','Équipe, « Mes prix », touche le produit : la case du haut prend n’importe quel smiley.',()=>{go('crew');ACT.see({v:'prices'})},'b'],
 ['enlever supprimer produit retirer','Enlever un produit','Dans la fiche du produit, tout en bas. L’historique reste.',()=>{go('crew');ACT.see({v:'prices'})},'b'],
@@ -2496,9 +2547,9 @@ const HOW=[
 ['sauvegarde sauvegarder garder copie fichier perdre','Faire une sauvegarde','Réglages, « Sauvegarde », « Enregistrer ma sauvegarde », puis range le fichier dans Fichiers. Garde-le pour toi : il contient tes clients.',()=>openD('saveB'),'b'],
 ['restaurer telephone nouveau changer recuperer remettre perdu casse iphone','Changer de téléphone','Fais une sauvegarde sur l’ancien. Sur le nouveau, ouvre l’appli puis Réglages, « Sauvegarde », « Restaurer une sauvegarde ».',()=>openD('saveB'),'b'],
 ['recapitulatif bilan pdf envoyer comptable export excel tableau imprimer transferer','Envoyer un bilan','Réglages, « Récapitulatif » : choisis la période et le format (PDF, image, message ou tableau), puis « Transférer ».',()=>openD('recMode'),'b'],
-['objectif mois fixer but','Fixer un objectif','Chiffres, « Mois par mois », touche l’objectif.',()=>{set('cptT','0');go('stats')},'b'],
+['objectif mois fixer but clients commandes','Fixer un objectif','Réglages, « Mode test » : règle les clients, les commandes et les montants, puis « En faire mon objectif ». L’accueil te dit ensuite où tu en es.',()=>openD('dO'),'b'],
 ['objectif livreur jour employe fixer','Fixer l’objectif d’un livreur','Réglages, « Mon équipe », la personne, « Son objectif par jour ».',()=>$('equipe').click(),'b'],
-['mode test essayer faux entrainer demo','Essayer sans risque','Réglages, « Mode test » : tout est faux, et tes vraies données ne bougent pas.',()=>openD('demo'),'b'],
+['mode test essayer faux entrainer demo','Essayer sans risque','Réglages, « Mode test » : les clients et les ventes sont inventés, avec tes produits et tes prix si tu veux. Tes vraies données ne bougent pas.',()=>openD('demo'),'b'],
 ['mots changer texte renommer moderateur mot ecrire','Changer les mots de l’appli','Réglages, « Mode modérateur », puis touche un mot.',()=>openD('modZ'),'b'],
 ['code ouverture verrouiller proteger verrou bloquer appli','Mettre un code à l’ouverture','Réglages, « Code à l’ouverture » : 4 chiffres. Il arrête les curieux ; le vrai verrou reste celui de ton iPhone.',()=>openD('lockZ'),'b'],
 ['cacher montants semaine mois discret chiffres masquer','Cacher tes chiffres','En bas de l’accueil : « Cacher semaine et mois ».',()=>go('home'),'b'],
@@ -2943,6 +2994,71 @@ PART.push({re:/\b(clientele|offres?|promos?|promotions?|conseils?)\b/,t:'Conseil
 HOW.push({k:'promo promotion offre lancer faire remise conseil client nouveau clientele augmenter attirer trouver'.split(' '),t:'Lancer une offre',a:'Clients, « Ma clientèle » : l’offre de la semaine est prête. Choisis Efficace, Fort ou Osé, puis « Partager à tout le monde ».',f:()=>ACT.cjg(),w:'b'});
 RULES.unshift(['b',x=>/\bnouveaux? clients?\b|\bclientele\b/.test(x.s)&&!/^comment/.test(x.s)&&/\b(combien|clientele|nouveaux?)\b/.test(x.s)&&!/\b(ajouter|creer|avoir|trouver|attirer|faire|augmenter|gagner|note)\b/.test(x.s),x=>{const S=stat(),w=x.w||whenOf('ce mois'),L=[...S.C.values()].filter(c=>c.first>=w.a&&c.first<w.b);return cardA(nb(L.length),(L.length>1?'nouveaux clients ':'nouveau client ')+w.t,[['En tout',plural(S.C.size,'client')],['Déjà revenus',L.filter(c=>c.days.size>1).length+' sur '+L.length]],[goB('Ma clientèle',()=>ACT.cjg())])}],
 ['b',x=>/\b(promos?|promotions?|offres?|conseils?|conseille)\b/.test(x.s)&&!/%|\d€|\d/.test(x.s)&&!/\boffert/.test(x.s)||/\b(plus de clients|nouveaux clients|attirer|augmenter ma clientele|agrandir)\b/.test(x.s)&&/\b(avoir|trouver|attirer|faire|augmenter|gagner|plus)\b/.test(x.s),()=>{const S=stat(),A=advices(S).slice(0,3),o=live1(z=>z.sh||z.sent.length)[0];return{t:'<b class="at">'+(A.length?'Voilà ce que je te conseille':'Le mieux en ce moment : parler à tout le monde')+'</b>'+(A.length?A.map(a=>'<p>• '+esc(a.t)+'. '+esc(a.s)+'.</p>').join(''):'Ton offre de la semaine est prête, il reste à la partager.')+(o?'<p>Une offre est déjà en cours : '+esc(o.of.t)+'.</p>':''),b:[...A.map(a=>[a.t.split(' : ')[0],()=>{aideOff();go('home');ACT.cja({id:a.id})}]),goB('Ma clientèle',()=>ACT.cjg())]}}]);
+// ======== Mon objectif : des clients, des commandes et des ventes, comparés aux vraies commandes ========
+const PER={w:['semaine','cette semaine','par semaine'],m:['mois','ce mois-ci','par mois'],y:['année','cette année','par an']};
+const cleanOb=v=>v&&typeof v==='object'&&PER[v.per]&&[v.c,v.n,v.v].every(x=>Number.isFinite(x)&&x>=0)&&(v.c||v.n||v.v)?{per:v.per,c:Math.round(v.c),n:Math.round(v.n),v:r2(v.v),t:Number.isFinite(v.t)?v.t:Date.now(),say:v.say&&typeof v.say==='object'?{k:v.say.k,m:Array.isArray(v.say.m)?v.say.m:[],w:v.say.w}:{m:[]}}:null;
+let ob=null;function loadOb(){try{ob=cleanOb(JSON.parse(realGet('objectif')))}catch(e){ob=null}}loadOb();
+// il vit dans les vraies données, même si on l'enregistre depuis le mode test
+const saveOb=()=>{if(!ob)try{localStorage.removeItem('objectif');return true}catch(e){return false}return DEMO?realSet('objectif',JSON.stringify(ob)):set('objectif',JSON.stringify(ob))};
+const obSpan=(per,t=Date.now())=>{const d=new Date(t);return per==='w'?[startOf(t,'week'),plusD(startOf(t,'week'),7)]:per==='m'?[startOf(t,'month'),new Date(d.getFullYear(),d.getMonth()+1,1).getTime()]:[new Date(d.getFullYear(),0,1).getTime(),new Date(d.getFullYear()+1,0,1).getTime()]};
+const obSum=(a,b)=>{const L=orders.filter(o=>o.date>=a&&o.date<b);return{c:new Set(L.map(key)).size,n:L.length,v:sum(L)}};
+function obNow(){
+  const [a,b]=obSpan(ob.per),N=obSum(a,b),T=dayOf(Date.now()),all=gapD(a,b),past_=gapD(a,T),left_=gapD(T,b),main=ob.v?'v':ob.n?'n':'c',goal=ob[main],now=N[main],rest=main==='v'?Math.max(0,plus(goal,-now)):Math.max(0,goal-now),due=goal*past_/all;
+  return{a,b,N,all,left:left_,main,goal,now,rest,pc:Math.floor(+(now/goal*100).toFixed(6)),late:past_>0&&now<due?main==='v'?r2(due-now):Math.ceil(due-now-1e-9):0,day:main==='v'?r2(rest/left_):rest/left_,past:past_};
+}
+const obU=(k,n)=>k==='v'?eur(n):k==='n'?plural(Math.ceil(n),'commande'):plural(Math.ceil(n),'client');
+const obBar=(t,k,x)=>ob[k]?`<div class="gz"><div><span>${t}</span><strong>${k==='v'?eur(x.N[k]):nb(x.N[k])} sur ${k==='v'?eur(ob[k]):nb(ob[k])}</strong></div><u><s style="width:${Math.min(100,x.N[k]/ob[k]*100).toFixed(1)}%"></s></u></div>`:'';
+function obTell(x){return x.rest<=0?'<b class="in yes">Objectif atteint, bravo !</b>':`Il te manque <b class="in">${obU(x.main,x.rest)}</b>. Il reste ${plural(x.left,'jour')}, donc environ <b class="in">${x.main==='v'?eur(Math.ceil(x.day)):nb(Math.ceil(x.day*10)/10)+(x.main==='n'?' commandes':' clients')}</b> par jour.<br>${x.late?`<span class="wt">Tu as ${obU(x.main,x.late)} de retard sur le rythme.</span>`:x.past?'<span class="yes">Tu es dans les temps.</span>':'C’est le premier jour.'}`}
+let obE=false;
+function obUI(){
+  const H=$('obH'),S=$('obS');if(role||LOCK()||DEMO){H.innerHTML=S.innerHTML='';return}
+  if(ob&&ob.per==='m'){const g=Number(get('goal'))||0;if(g&&ob.v&&g!==Math.round(ob.v)){ob.v=g;saveOb()}}
+  if(!ob){H.innerHTML='';if(!obE)S.innerHTML='';return}
+  const x=obNow(),hid=get('hide')==='1';
+  H.innerHTML=`<button class="k obr"><span>🎯 Objectif ${hid?'':x.rest>0?'<small>Encore '+obU(x.main,x.rest)+', '+plural(x.left,'jour')+'</small>':'<small class="yes">Atteint, bravo !</small>'}</span><b class="${x.late&&x.rest>0?'wt':'yes'}">${Math.min(999,x.pc)} %</b><u><s style="width:${Math.min(100,x.pc)}%"></s></u></button>`;
+  if(!obE)S.innerHTML=`<div class="k"><div class="hh"><h2>Mon objectif</h2><strong>${Math.min(999,x.pc)} %</strong></div><p class="hint">${cap(PER[ob.per][1])}, jusqu’au ${dayName(x.b-1)}</p>${obBar('Ventes','v',x)}${obBar('Commandes','n',x)}${obBar('Clients','c',x)}<p class="obt">${obTell(x)}</p><div class="g"><button data-o="ed">Changer</button><button data-o="rm">Enlever</button></div></div>`;
+  obNews(x);
+}
+// prévient à 50 %, 80 % et 100 %, et une fois par semaine en cas de retard
+function obNews(x){
+  const s=ob.say,W=startOf(Date.now(),'week');let ch=false;if(s.k!==x.a){ob.say={k:x.a,m:[],w:s.w};ch=true}
+  const m=[50,80,100].filter(p=>x.pc>=p&&!ob.say.m.includes(p)),open_=()=>{set('cptT','0');go('stats')};
+  if(m.length){const p=m[m.length-1];ob.say.m.push(...m);ch=true;p===100?notify('🎯','Objectif atteint, bravo !',obU(x.main,x.now)+' '+PER[ob.per][1]+'.',open_):notify('🎯',x.pc+' % de ton objectif','Encore '+obU(x.main,x.rest)+'.',open_)}
+  else if(x.late>x.goal*.08&&x.past>=3&&ob.say.w!==W&&x.rest>0){ob.say.w=W;ch=true;notify('🎯','Objectif : encore '+obU(x.main,x.rest),'Tu as '+obU(x.main,x.late)+' de retard. Il reste '+plural(x.left,'jour')+'.',open_)}
+  if(ch)saveOb();
+}
+// le même formulaire sert dans le mode test et dans Chiffres
+function obForm(box,v,done){
+  let per=v.per||'m';const f=(id,t,x,m)=>`<label for="${id}">${t}</label><input id="${id}" inputmode="${m}" autocomplete="off" value="${esc(x?String(x).replace('.',','):'')}" placeholder="—">`;
+  box.innerHTML=`<div class="k obf"><h2>Mon objectif</h2><div class="seg wide">${Object.keys(PER).map(k=>`<button type="button" data-p="${k}">${cap(PER[k][2])}</button>`).join('')}</div><div class="fm">${f('oV','Ventes en €',v.v,'decimal')}${f('oN','Commandes',v.n,'numeric')}${f('oC','Clients',v.c,'numeric')}</div><p class="hint" id="oT"></p><p class="note" id="oM" role="status"></p><div class="g"><button class="main" data-o="ok">Enregistrer</button><button data-o="no">Annuler</button></div></div>`;
+  const R=k=>{const t=box.querySelector('#'+k).value.trim();return t?typed(t):0},tip=()=>{
+    box.querySelectorAll('[data-p]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.p===per));const x=R('oV'),z=R('oN');let t=x>0&&z>0?'Ça fait '+eur(r2(x/z))+' par commande en moyenne.':'';
+    if(!DEMO&&x>0&&orders.length){const m=new Map();orders.forEach(o=>{const k=obSpan(per,o.date)[0];m.set(k,plus(m.get(k)||0,o.amount))});const b=Math.max(...m.values());if(b>0&&x>b*3)t+=' C’est haut : ton meilleur total '+PER[per][2]+' est '+eur(b)+'. Un premier palier à '+eur(round1(b*1.3))+' serait plus facile à tenir.'}
+    box.querySelector('#oT').textContent=t};
+  tip();box.oninput=tip;box.onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.p){per=b.dataset.p;return tip()}if(b.dataset.o==='no')return done(false);if(b.dataset.o!=='ok')return;
+    const x=R('oV'),n=R('oN'),c=R('oC'),m=box.querySelector('#oM');if(![x,n,c].every(k=>k>=0)||n%1||c%1)return m.textContent='Vérifie les nombres.';if(!(x||n||c))return m.textContent='Écris au moins un objectif.';if(per==='m'&&x)box.querySelector('#oV').value=String(Math.round(x));
+    const was=ob&&JSON.stringify(ob),g=realGet('goal');ob=cleanOb({per,c,n,v:per==='m'?Math.round(x):x,t:Date.now()});
+    if(!DEMO){const y=obNow();ob.say={k:y.a,m:[50,80,100].filter(p=>y.pc>=p),w:startOf(Date.now(),'week')}}
+    if(!saveOb()){loadOb();return m.textContent='Impossible d’enregistrer sur cet appareil.'}if(per==='m'&&ob.v){DEMO?realSet('goal',ob.v):set('goal',ob.v)}
+    done(true);offer('Objectif enregistré.',()=>{ob=was?cleanOb(JSON.parse(was)):null;saveOb();if(per==='m')DEMO?realSet('goal',g||0):set('goal',g||0);render()})};
+}
+$('obH').onclick=()=>{set('cptT','0');go('stats')};
+$('obS').addEventListener('click',e=>{const b=e.target.closest('[data-o]');if(!b||obE)return;e.stopPropagation();if(b.dataset.o==='ed'){obE=true;obForm($('obS'),ob,()=>{obE=false;$('obS').onclick=$('obS').oninput=null;render()})}else if(b.dataset.o==='rm'){const was=JSON.stringify(ob);ob=null;saveOb();render();offer('Objectif enlevé.',()=>{ob=cleanOb(JSON.parse(was));saveOb();render()})}},true);
+$('dO').onclick=()=>{
+  const c=typed($('dC').value),n=typed($('dN').value),lo=typed($('dL').value),hi=typed($('dH').value);if(![c,n,lo,hi].every(x=>x>=0))return $('dM').textContent='Vérifie les nombres.';$('dM').textContent='';
+  const z=$('dOz');obForm(z,{per:'m',c:Math.round(c),n:Math.round(n),v:Math.round(n*(lo+hi)/2)},ok=>{z.innerHTML='';z.onclick=z.oninput=null;if(ok){$('dM').textContent=DEMO?'Enregistré. Quitte le mode test : l’accueil te dira où tu en es avec tes vraies commandes.':'Enregistré. L’accueil te dit où tu en es.';render()}});z.scrollIntoView({block:'center',behavior:'smooth'});
+};
+RULES.unshift(['b',x=>!!ob&&!DEMO&&/\b(objectifs?|but)\b/.test(x.s)&&!/^comment|\b(changer|mettre|fixer|enlever|livreur)\b/.test(x.s),()=>{const x=obNow(),r=[['v','Ventes'],['n','Commandes'],['c','Clients']].filter(k=>ob[k[0]]).map(([k,t])=>[t,(k==='v'?eur(x.N[k]):nb(x.N[k]))+' sur '+(k==='v'?eur(ob[k]):nb(ob[k]))]);if(x.rest>0)r.push(['Par jour, il faut',x.main==='v'?eur(Math.ceil(x.day)):nb(Math.ceil(x.day*10)/10)]);if(x.late&&x.rest>0)r.push(['Retard sur le rythme',obU(x.main,x.late)]);return cardA(x.rest>0?obU(x.main,x.rest):'Atteint !',x.rest>0?'encore, il reste '+plural(x.left,'jour'):PER[ob.per][1],r,[goB('Mon objectif',()=>{set('cptT','0');go('stats')})])}]);
+// ---- Acheté au kilo, vendu à la pièce : tout se compte en pièces, sauf l'achat
+const kpT=i=>i.kp?'≈ '+nb(i.kp)+' dans un kilo':'';
+// un produit déjà utilisé au kilo passe à la pièce : l'argent ne bouge pas, les kilos deviennent des pièces
+function toPiece(id,kp,pw){
+  const near1=n=>{const r=Math.round(n);return Math.abs(n-r)<.1?r:r2(n)},cv=x=>{if(x.p!==id)return;x.n=x.q&&pw&&Math.abs(pw*kp-1)<.15?x.q:near1(x.n*kp);delete x.q;delete x.w};
+  E.ev.forEach(e=>(e.lines||[]).forEach(cv));orders.forEach(o=>(o.lines||[]).forEach(cv));waitL.forEach(o=>(o.lines||[]).forEach(cv));
+  E.cost[id]=(E.cost[id]||[]).map(x=>({t:x.t,b:+(x.b/kp).toFixed(6)}));cj.ops.forEach(o=>{if(o.of.p===id&&o.of.q)o.of.q=near1(o.of.q*kp)});
+}
+const perKilo=id=>Object.entries(E.pay).filter(([k,P])=>P.rules.some(x=>{const c=x.r.items&&x.r.items[id]||x.r.rest;return c&&c.u==='u'&&c.v>0})).map(([k])=>pname(k));
+HOW.push({k:'acheter kilo vendre piece unite pomme fruit une par une detail achete vend'.split(' '),t:'Acheter au kilo, vendre à la pièce',a:'Dans la fiche du produit, choisis « Acheté au kilo, vendu à la pièce ». Écris le prix du kilo, combien il y en a dans un kilo, et le prix d’une pièce. L’appli compte tout en pièces.',f:()=>{go('crew');ACT.see({v:'prices'})},w:'b'});
 // Mes mots à moi : remplace les textes de l'application, jamais les données
 const cleanM=m=>{const o={};if(m&&typeof m==='object'&&!Array.isArray(m))Object.keys(m).slice(0,300).forEach(k=>{if(k.length<161&&typeof m[k]==='string'&&m[k].trim())o[k]=m[k].trim().slice(0,90)});return o};
 const TW=new WeakMap(),PW=new WeakMap();let mod=false,wLast='{}',wObs=null,dataN=new Set();
@@ -3030,7 +3146,7 @@ function safe(p,o){
   if(a==='paie'){if(!ID.test(b)||!['day','adj','paid'].includes(o.k)||o.k==='day'&&!DAY.test(o.d))return null;return{id,p:b,k:o.k,t:N(o.t),v:r2(N(o.v)),...(o.k==='day'&&{d:o.d,c:r2(N(o.c))}),...(o.n&&{n:txt(o.n,80)}),...(o.k==='paid'&&{st:['ok','no'].includes(o.st)?o.st:'wait'}),...(Number.isFinite(o.at)&&{at:o.at}),...(Number.isFinite(o.del)&&{del:o.del})}}
   if(a==='conf')return{id:txt(o.id,40),jobs:{s:txt(o.jobs&&o.jobs.s,20)||'Stockeur',l:txt(o.jobs&&o.jobs.l,20)||'Livreur'},give:txt(o.give,16)||'Je donne',add:txt(o.add,16)||'J’ajoute',chef:txt(o.chef,20)||'Tama',...(m=>Object.keys(m).length&&{mots:m})(cleanM(o.mots))};
   if(a==='people')return{id,name:txt(o.name,30)||'?',job:o.job==='s'?'s':'l',...(N(o.goal)>0&&{goal:r2(o.goal)}),...(o.off&&{off:true})};
-  if(a==='items')return{id,name:txt(o.name,40)||'?',ic:txt(o.ic,20)||'📦',...(o.u&&{u:o.u==='kg'?'kg':'p'}),sell:N(o.sell),min:N(o.min),pw:N(o.pw),ps:N(o.ps),...(/^#[0-9a-f]{6}$/i.test(o.col)&&{col:o.col}),...(o.off&&{off:true})};
+  if(a==='items')return{id,name:txt(o.name,40)||'?',ic:txt(o.ic,20)||'📦',...(o.u&&{u:o.u==='kg'?'kg':'p'}),sell:N(o.sell),min:N(o.min),pw:N(o.pw),ps:N(o.ps),...(o.mq===1&&{mq:1}),...(N(o.kp)>0&&{kp:o.kp}),...(/^#[0-9a-f]{6}$/i.test(o.col)&&{col:o.col}),...(o.off&&{off:true})};
   if(!['add','give','sale','count','cash','pay','order'].includes(o.k)||(o.by!==0&&!ID.test(o.by))||(o.to!=null&&!ID.test(o.to))||(o.rc!=null&&!ID.test(o.rc))||(o.k==='pay'&&o.to==null))return null;
   const e={id,t:N(o.t),by:o.by,k:o.k};
   if(o.k==='cash'||o.k==='pay'){e.v=N(o.v);if(o.rc!=null&&o.k==='cash')e.rc=o.rc}else{
@@ -3129,7 +3245,7 @@ let lowWas=null;
 function lowNews(){
   if(LOCK()&&NET.job!=='s'){lowWas=null;return}
   const C=calc(),now=new Set(items().filter(i=>i.min&&(C.s[i.id]||0)<=i.min).map(i=>i.id));
-  if(lowWas)now.forEach(k=>{if(!lowWas.has(k))notify('📉',item(k).name+' : bientôt fini','Il en reste '+qt(k,Math.max(0,C.s[k]||0)),()=>go(LOCK()||role?'hist':'crew'))});lowWas=now;
+  if(lowWas)now.forEach(k=>{if(!lowWas.has(k))notify('📉',item(k).name+' : bientôt fini','Il en reste '+qSS(k,Math.max(0,C.s[k]||0)),()=>go(LOCK()||role?'hist':'crew'))});lowWas=now;
 }
 function hear(p,since){
   if(heard.has(p))return;heard.add(p);let first=true;const known=since&&(E.cur||{})[p]>0,isE=/^(stock|commandes|boxes)/.test(p)||p.endsWith('/l'),evAt=id=>p.endsWith('/l')?ledOf(p.split('/')[1],id):E.ev.find(x=>x.id===id);
@@ -3338,13 +3454,21 @@ for(const [i,b] of [['nName','nSave'],['nTel','nSave'],['newProd','addProd']])$(
 // Mode test : changer de mode recharge l'application, pour ne jamais mélanger vrai et faux
 const setDemo=on=>{if(!realSet('demo',on?'1':'0')){$('demo').checked=DEMO;return $('demoT').textContent='Impossible sur cet appareil.'}location.reload()};
 $('demoBar').hidden=!DEMO;$('demo').checked=DEMO;
-$('demoT').textContent=DEMO?'Tout ce que tu vois est faux. Tes vrais clients sont à l’abri et reviennent quand tu éteins. Ce que tu changes ici est oublié à la fermeture.':'Choisis les chiffres, l’application invente les prénoms, les numéros et les dates. Tes vrais clients ne sont pas touchés.';
+$('demoT').textContent=DEMO?'Tout ce que tu vois est faux. Tes vrais clients sont à l’abri et reviennent quand tu éteins. Ici, seuls les produits et les prix que tu changes sont gardés pour le test. Le reste est oublié à la fermeture.':'Choisis les chiffres, l’application invente les prénoms, les numéros et les dates. Tes vrais clients ne sont pas touchés.';
 {const c=demoCfg();$('dC').value=c.cl;$('dN').value=c.nb;$('dL').value=String(c.lo).replace('.',',');$('dH').value=String(c.hi).replace('.',',')}
 $('dGo').onclick=()=>{
   const cl=Math.round(typed($('dC').value)),nb=Math.round(typed($('dN').value)),lo=typed($('dL').value),hi=typed($('dH').value);
   if(!(cl>=1&&cl<=500))return $('dM').textContent='Clients : entre 1 et 500.';if(!(nb>=1&&nb<=5000))return $('dM').textContent='Commandes : entre 1 et 5000.';if(!(lo>0&&hi>=lo&&hi<=1e5))return $('dM').textContent='Vérifie les deux montants.';
   if(realSet('essai',JSON.stringify({cl,nb,lo,hi})))setDemo(true);
 };
+function testUI(){
+  const own=realGet('essai-p'),ex=realGet('essai-src')==='ex',real=(()=>{try{return JSON.parse(realGet('equipe-v1')).items.filter(i=>!i.off&&i.sell>0)}catch(e){return[]}})();
+  $('dS').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',(b.dataset.v==='ex')===(ex||!real.length&&!own)));$('dP').hidden=!DEMO;$('dPr').hidden=!own;$('dPr').textContent=ex||!real.length?'Remettre les exemples du début':'Reprendre mes vrais prix';
+  $('dSt').textContent=own?'Tu as changé des produits dans le test. Le test les garde, tes vrais prix n’ont pas bougé.':ex?'Comté, Brie, Miel et Pain, avec des prix inventés.':real.length?(real.length>1?'Tes '+real.length+' produits, avec leurs':'Ton produit, avec ses')+' vrais prix, poids et parts. Seuls les clients et les ventes sont inventés.':'Tu n’as pas encore de produit avec un prix de vente : le test prend des exemples.';
+}
+const testGo=()=>{const go1=DEMO;if(go1)location.reload();else testUI()};
+$('dS').onclick=e=>{const b=e.target.closest('button');if(!b)return;try{localStorage.removeItem('essai-p')}catch(x){}realSet('essai-src',b.dataset.v);testGo()};
+$('dPr').onclick=()=>{try{localStorage.removeItem('essai-p')}catch(x){}testGo()};$('dP').onclick=()=>{go('crew');ACT.see({v:'prices'})};testUI();
 $('demo').onchange=()=>setDemo($('demo').checked);$('demoOff').onclick=()=>setDemo(false);
 $('photoDel').onclick=()=>{
   if(!get('photo'))return;
