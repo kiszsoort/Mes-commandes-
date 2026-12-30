@@ -2162,11 +2162,11 @@ function gone(from){
   return R;
 }
 const perT=p=>p==='m'?startOf(Date.now(),'month'):p==='a'?0:dayOf(Date.now());
-// Ce que chacun a fait, jour par jour. Une commande compte pour le stockeur si elle est passée par « À livrer »
-const sent=e=>e.k==='order'&&!e.del&&e.st==='ok'&&e.at>e.t;
+// Ce que chacun a fait, jour par jour. Toute commande livrée compte pour le stockeur, préparée ou notée directement
+const sent=e=>e.k==='order'&&!e.del&&e.st==='ok',atK=e=>e.at>e.t?e.at:e.t;
 function work(p){
   const D=new Map(),l=p.job==='l';let n=0;
-  E.ev.forEach(e=>{let v=0,t=e.t;if(e.del)return;if(l){if(e.k!=='sale'||e.by!==p.id)return;v=tot(e.lines.map(x=>x.m?0:x.v||0))}else{if(!sent(e))return;v=1;t=e.at}const d=dayOf(t);D.set(d,r2((D.get(d)||0)+v))});
+  E.ev.forEach(e=>{let v=0,t=e.t;if(e.del)return;if(l){if(e.k!=='sale'||e.by!==p.id)return;v=tot(e.lines.map(x=>x.m?0:x.v||0))}else{if(!sent(e))return;v=1;t=atK(e)}const d=dayOf(t);D.set(d,r2((D.get(d)||0)+v))});
   const T=dayOf(Date.now()),best=(m,from,k)=>{const G=new Map();D.forEach((v,d)=>{const g=m==='d'?d:startOf(d,m==='w'?'week':'month');G.set(g,r2((G.get(g)||0)+v))});let b=[0,0];G.forEach((v,g)=>{if((k||g<from)&&(v>b[1]||(v===b[1]&&v&&g>b[0])))b=[g,v]});return{now:G.get(from)||0,at:b[0],v:b[1]}};
   const from=m=>m==='d'?T:startOf(Date.now(),m==='w'?'week':'month'),w=new Date(T);
   const old=[...D].filter(([d,v])=>v>0&&d<T&&d>=new Date(w.getFullYear(),w.getMonth(),w.getDate()-30).getTime()).map(x=>x[1]);
@@ -2188,7 +2188,7 @@ function colors(){
 function chart(W,p){
   const l=W.l,g=V.g||'w',now=new Date(),Y=now.getFullYear(),Mo=now.getMonth(),Da=now.getDate(),D=(y,m,d)=>new Date(y,m,d).getTime(),B=[],data=[];
   E.ev.forEach(e=>{if(e.del)return;if(l){if(e.k==='sale'&&e.by===p.id)e.lines.forEach(x=>{if(!x.m)data.push([e.t,x.p,x.v||0,x.n,0])})}
-    else if(sent(e)){const P=[...new Set(e.lines.map(x=>x.p))];data.push([e.at,null,0,0,1]);if(!P.length)data.push([e.at,'',1,0,0]);P.forEach(q=>data.push([e.at,q,1/P.length,r3(e.lines.reduce((a,x)=>a+(x.p===q?x.n:0),0)),0]))}});
+    else if(sent(e)){const P=[...new Set(e.lines.map(x=>x.p))];data.push([atK(e),null,0,0,1]);if(!P.length)data.push([atK(e),'',1,0,0]);P.forEach(q=>data.push([atK(e),q,1/P.length,r3(e.lines.reduce((a,x)=>a+(x.p===q?x.n:0),0)),0]))}});
   if(g==='w')for(let i=6;i>=0;i--){const t=D(Y,Mo,Da-i);B.push([t,D(Y,Mo,Da-i+1),i?cap(new Date(t).toLocaleDateString('fr-FR',{weekday:'short'}).slice(0,3)):'Auj.',cap(dayW(t))])}
   else if(g==='m'){let a=D(Y,Mo,1);const z=D(Y,Mo+1,1);while(a<z){const q=new Date(a),b=Math.min(z,D(Y,Mo,q.getDate()+7-(q.getDay()+6)%7)),e=new Date(b-36e5*12).getDate(),f=q.getDate();B.push([a,b,f===e?String(f):f+'-'+e,f===e?'Le '+nth(q)+' '+q.toLocaleDateString('fr-FR',{month:'long'}):'Du '+nth(q)+' au '+e+' '+q.toLocaleDateString('fr-FR',{month:'long'})]);a=b}}
   else{const f=new Date(data.reduce((a,x)=>Math.min(a,x[0]),now.getTime())),n=(Y-f.getFullYear())*12+Mo-f.getMonth()+1;
@@ -2300,7 +2300,7 @@ rec(C){
       +(dn.length?`<div class="k"><h2>Livrées aujourd’hui : ${dn.length}</h2>${dk.map(e=>`<div class="o ok"><span>${cn(e)}<small>${[wh(e),hour(e.at)].filter(x=>x).join(' · ')}</small></span><button class="go2" data-a="cBack" data-id="${e.id}">Corriger</button></div>`).join('')}${dn.length>3?`<button class="link md" data-a="all" data-v="ad">${V.ad?'Voir moins':'Voir tout : '+dn.length}</button>`:''}</div>`:'');
     return head+heroC(aim?ring(n/aim,Math.floor(n/aim*100)+' %'):'','Vendu aujourd’hui',eur(n),aim?n>=aim?p.goal?'Objectif atteint, bravo !':'Au-dessus de ta moyenne, bravo !':'Encore '+eur(r2(aim-n))+(p.goal?' pour ton objectif':' pour ta moyenne'):nbS?plural(nbS,'vente'):'Note ta première vente')+cheer(W)+asks+mine+note;
   }
-  const O=E.ev.filter(e=>e.k==='order'&&!e.del),cmd=O.filter(e=>e.st==='wait').sort((a,b)=>a.t-b.t),rd=O.filter(e=>e.st==='road').sort((a,b)=>a.out-b.out),ok=O.filter(e=>sent(e)&&dayOf(e.at)===today).sort((a,b)=>b.at-a.at),n=ok.length,all=n+cmd.length+rd.length,Dr=drivers(),lowS=items().length?stockState(C).filter(x=>x.low):[];
+  const O=E.ev.filter(e=>e.k==='order'&&!e.del),cmd=O.filter(e=>e.st==='wait').sort((a,b)=>a.t-b.t),rd=O.filter(e=>e.st==='road').sort((a,b)=>a.out-b.out),ok=O.filter(e=>sent(e)&&dayOf(atK(e))===today).sort((a,b)=>atK(b)-atK(a)),n=ok.length,all=n+cmd.length+rd.length,Dr=drivers(),lowS=items().length?stockState(C).filter(x=>x.low):[];
   const giv=newest(e=>e.k==='give'&&e.by===p.id&&!e.del&&(e.st==='no'||e.st==='wait')&&dayOf(e.t)===today&&e.lines.some(x=>!x.m)).sort((a,b)=>(b.st==='no')-(a.st==='no'));
   const cut=(L,k)=>V[k]?L:L.slice(0,3),more=(L,k)=>L.length>3?`<button class="link md" data-a="all" data-v="${k}">${V[k]?'Voir moins':'Voir tout : '+L.length}</button>`:'',what=e=>e.lines.length?esc(say(e.lines)):'';
   const mny=E.ev.filter(e=>e.k==='cash'&&e.rc===p.id&&e.st==='wait'&&!e.del).map(askM).join(''),hold=holds(C,p);
@@ -2847,7 +2847,7 @@ function acts(p,sh){
   const D=new Map(),l=p.job==='l',day=t=>{const k=dkey(t);if(!D.has(k))D.set(k,{any:false,n:0,v:0,P:{}});return D.get(k)};
   const eat=(d,lines)=>{const seen_=new Set();lines.forEach(x=>{if(x.m)return;const i=d.P[x.p]=d.P[x.p]||{n:0,v:0,c:0};i.n=r3(i.n+x.n);i.v=r2(i.v+(x.v||0));if(!seen_.has(x.p)){seen_.add(x.p);i.c++}d.v=r2(d.v+(x.v||0))})};
   E.ev.forEach(e=>{if(e.del)return;if(e.by===p.id&&!(e.boss&&isM(e)))day(e.t).any=true;
-    if(l?e.k==='sale'&&e.by===p.id&&e.lines.some(x=>!x.m):sent(e)){const d=day(l?e.t:e.at);d.any=true;d.n++;eat(d,e.lines)}});
+    if(l?e.k==='sale'&&e.by===p.id&&e.lines.some(x=>!x.m):sent(e)&&e.at>e.t){const d=day(l?e.t:e.at);d.any=true;d.n++;eat(d,e.lines)}});
   if(sh&&!role)partOf(p).forEach((S,k)=>{if(!D.has(k))D.set(k,{any:false,n:0,v:0,P:{}});D.get(k).S=S});
   return D;
 }
@@ -3347,7 +3347,7 @@ const RULES=[
   return cardA(L.length?'':'Rien',l?'Sur toi :':'En stock :',L.map(([i,n])=>[esc(i.ic+' '+i.name),qt(i.id,n)]))}],
 // ---- commandes à faire
 ['bs',x=>/\b(a livrer|a preparer|preparer|en attente|commandes? (en cours|a faire|du jour)|reste.*commandes?|combien de commandes)\b/.test(x.s)&&!/^comment/.test(x.s)&&!x.w,()=>{if(aRole()==='b')return cardA(nb(waitL.length),waitL.length>1?'commandes à livrer':'commande à livrer',waitL.slice(0,8).map(o=>[esc(who(o))+(o.lines.length?'<small>'+esc(inOf(o))+'</small>':''),eur(o.amount)]),[goB('Ouvrir',()=>go('liv'))]);const L=E.ev.filter(e=>e.k==='order'&&!e.del&&e.st==='wait').sort((a,b)=>a.t-b.t);return cardA(nb(L.length),L.length>1?'commandes à préparer':'commande à préparer',L.slice(0,8).map(e=>['Commande '+(e.no||''),esc(e.lines.length?say(e.lines):'à préciser')]))}],
-['s',x=>/\b(livre|livree|livrees|livraisons|commandes?)\b/.test(x.s)&&/\bcombien\b/.test(x.s),x=>{const w=x.w||TODAY(),L=E.ev.filter(e=>sent(e)&&e.at>=w.a&&e.at<w.b),o={};L.forEach(e=>e.lines.forEach(y=>o[y.p]=r3((o[y.p]||0)+y.n)));return cardA(nb(L.length),(L.length>1?'commandes livrées ':'commande livrée ')+w.t,Object.entries(o).map(([k,n])=>[esc(item(k).ic+' '+item(k).name),qt(k,n)]))}],
+['s',x=>/\b(livre|livree|livrees|livraisons|commandes?)\b/.test(x.s)&&/\bcombien\b/.test(x.s),x=>{const w=x.w||TODAY(),L=E.ev.filter(e=>sent(e)&&atK(e)>=w.a&&atK(e)<w.b),o={};L.forEach(e=>e.lines.forEach(y=>o[y.p]=r3((o[y.p]||0)+y.n)));return cardA(nb(L.length),(L.length>1?'commandes livrées ':'commande livrée ')+w.t,Object.entries(o).map(([k,n])=>[esc(item(k).ic+' '+item(k).name),qt(k,n)]))}],
 // ---- prix
 ['b',x=>/\b(marge|marges)\b/.test(x.s)&&!x.p.length&&!/^comment/.test(x.s),()=>{const L=items().filter(i=>i.sell&&buy(i.id)).map(i=>[i,i.sell-buy(i.id)]).sort((a,b)=>b[1]/b[0].sell-a[1]/a[0].sell);return L.length?cardA('','Tes marges, de la meilleure à la plus petite :',L.map(([i,g])=>[esc(i.ic+' '+i.name)+'<small>'+eur(r2(g))+pq(i)+'</small>',pct(g,i.sell)])):{t:'Il me faut tes prix d’achat et de vente.',b:[goB('Mes prix',()=>{go('crew');ACT.see({v:'prices'})})]}}],
 ['bl',x=>x.p.length&&/\d/.test(x.s)&&!/\b(vendu|gagne|hier|semaine|mois|stock|reste)\b/.test(x.s)&&!euros(x.s).length&&!/\bpour\b/.test(x.s),x=>{const t=pTxt(x),r=readLine(t);if(!r.lines.length||r.bad)return r.lines.length?{t:esc(r.bad)}:null;const e=price('sale',r.lines);if(e)return{t:esc(e)};const v=tot(r.lines.map(y=>y.v||0)),b=aRole()==='b'&&r.lines.every(y=>buy(y.p))?r2(v-tot(r.lines.map(y=>mul(y.n,buy(y.p))))):null;return cardA(eur(v),esc(say(r.lines)),[...(r.lines.length>1?r.lines.map(y=>[esc(qn(y)),eur(y.v||0)]):[]),...(b!=null?[['Tu gagnes',eur(b)]]:[])])}],
