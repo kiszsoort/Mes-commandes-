@@ -4644,7 +4644,7 @@ function push(){
     if(!was||E.un[p]==='n'){E.un[p]='n';job=CLOUD.set(p,o,stamp)}
     else{const a=JSON.parse(was),ch={},gone=Object.keys(a).filter(k=>!(k in o));Object.keys(o).forEach(k=>{if(canon(o[k])!==canon(a[k]))ch[k]=o[k]});E.un[p]='c';job=CLOUD.patch(p,ch,gone,stamp)}
     todo++;netUI();
-    job.then(()=>{if(E.un)delete E.un[p]},e=>{if(/^(commandes|paie)\//.test(p)&&NET&&NET.kind==='b'&&/permission/.test(String(e&&e.code))){const bad=()=>{if(p[0]==='c')noCmd=true;else noPay=true;last.delete(p);if(E.un)E.un[p]='n'};return p[0]==='c'?CLOUD.get(p).then(d=>{if(!d)return bad();if(E.un)delete E.un[p];take(p,d);keepLocal();settle();told1('Déjà changé sur un autre téléphone.')},bad):bad()}if(E.un)delete E.un[p];return again(p,true)}).then(()=>{todo--;keepLocal();netUI();if(noCmd&&!$('liv').hidden)livDraw()});
+    job.then(()=>{if(E.un)delete E.un[p]},e=>{if(/^(commandes|paie)\//.test(p)&&NET&&NET.kind==='b'&&/permission/.test(String(e&&e.code))){const bad=()=>{if(p[0]==='c'){noCmd=true;netSay='Commande refusée par Firebase : envoie une capture';netUI()}else noPay=true;last.delete(p);if(E.un)E.un[p]='n'};return p[0]==='c'?CLOUD.get(p).then(d=>{if(!d)return bad();if(E.un)delete E.un[p];take(p,d);keepLocal();settle();told1('Déjà changé sur un autre téléphone.')},bad):bad()}if(E.un)delete E.un[p];return again(p,true)}).then(()=>{todo--;keepLocal();netUI();if(noCmd&&!$('liv').hidden)livDraw()});
   }));
   keepLocal();
 }
@@ -4769,7 +4769,7 @@ function listen(){
 }
 let asked=0,holdT=0;const HOLD=new Map();
 // une commande en cours qui n'est jamais arrivée en ligne repart toute seule
-function reSend(){if(!NET||NET.kind!=='b'||!live||!CLOUD||role)return;loadW();waitL.forEach(o=>{if(!evOf(o.id)&&o.lines)addEv(o.id,o.lines,o.t,'wait',o.no)});clFix();const L=E.ev.filter(e=>e.k==='order'&&!e.del&&(e.st==='wait'||e.st==='road')).slice(-60);Promise.all(L.map(e=>CLOUD.get('commandes/'+e.id).then(d=>{if(d)return 0;const p='commandes/'+e.id;last.delete(p);if(E.un)delete E.un[p];return 1},()=>0))).then(r=>{if(r.some(x=>x))noCmd=false;saveE();show()})}
+function reSend(){if(!NET||NET.kind!=='b'||!live||!CLOUD||role)return;loadW();waitL.forEach(o=>{if(!evOf(o.id)&&o.lines)addEv(o.id,o.lines,o.t,'wait',o.no)});clFix();const L=E.ev.filter(e=>e.k==='order'&&!e.del&&(e.st==='wait'||e.st==='road')).slice(-60);Promise.all(L.map(e=>CLOUD.get('commandes/'+e.id).then(d=>{if(d)return 0;const p='commandes/'+e.id;last.delete(p);if(E.un)delete E.un[p];return 1},e=>{netSay='Envoi des commandes refusé ('+String(e&&e.code||'réseau').slice(0,30)+')';return 0}))).then(r=>{if(r.some(x=>x))noCmd=false;saveE();show()})}
 function check1(){if(!LOCK()||asked)return;asked=1;CLOUD.get('members/'+NET.uid).then(d=>{asked=0;if(!d||!d.on)kicked()},()=>{asked=0})}
 function forget(){aWho=null;setTimeout(wSync);subs.forEach(f=>f());subs=[];noteS.forEach(f=>f());noteS.clear();DR={e:null,r:{},n:{}};saveDR();FI={};saveFI();TI={};saveTI();live=false;last.clear();NET=null;netSay='';set('reseau','');role=null;E=crew0();E.people=[];E.items=[];fixE();keepLocal();CLOUD.signOut().catch(()=>{})}
 function kicked(){const n=chefN();forget();go('join');joinForm();$('jM').textContent='Ton accès a été coupé. Demande à '+n+'.'}
@@ -5247,9 +5247,12 @@ function eqStock(C){
 }
 // ---- les commandes en cours, avec ce que chacun a le droit de voir
 const isL=()=>!!role&&me().job==='l',isS=()=>!!role&&me().job==='s';
+// les commandes annoncées dans la liste commune que ce téléphone n'a pas encore reçues
+const missW=()=>LOCK()&&NET.job==='s'&&DR.e?DR.e.W.filter(w=>!E.ev.some(e=>e.id===w.id)):[];let geT9=0,said9='';
+function getMiss(){if(!live||!CLOUD||Date.now()-geT9<5000)return;const L=missW().slice(0,20);if(!L.length)return;geT9=Date.now();Promise.all(L.map(w=>CLOUD.get('commandes/'+w.id).then(d=>{if(d){take('commandes/'+w.id,d);return''}return'Commande '+w.no+' : pas encore envoyée par '+chefN()+'. Il doit ouvrir son application.'},e=>'Commande '+w.no+' : refusée ('+String(e&&e.code||'réseau').slice(0,30)+')'))).then(r=>{const m=r.find(x=>x);if(m)netSay=m;keepLocal();show();if(m&&m!==said9){said9=m;notify('⚠️','Commande pas reçue',m,null)}})}
 function dirO(){
   const L=E.ev.filter(e=>e.k==='order'&&!e.del&&(e.st==='wait'||e.st==='road')).map(e=>({id:e.id,no:e.no||0,nm:nmC(e),st:e.st,to:e.to||'',o:e.out||0,t:e.t,l:e.lines||[],e}));
-  let R=L;if(isL()){const m=L.filter(x=>x.st==='road'&&x.to===role);R=[...m,...(LOCK()?(DR.e?DR.e.W:[]).filter(w=>!m.some(x=>x.id===w.id)).map(w=>({...w,nm:w.nm||'Commande '+w.no,st:'wait',to:'',o:0,l:[]})):L.filter(x=>x.st==='wait'))]}
+  let R=L;{const M=missW();if(M.length){R=[...L,...M.map(w=>({...w,nm:w.nm||'Commande '+w.no,st:'wait',to:'',o:0,l:[]}))];setTimeout(getMiss,300)}}if(isL()){const m=L.filter(x=>x.st==='road'&&x.to===role);R=[...m,...(LOCK()?(DR.e?DR.e.W:[]).filter(w=>!m.some(x=>x.id===w.id)).map(w=>({...w,nm:w.nm||'Commande '+w.no,st:'wait',to:'',o:0,l:[]})):L.filter(x=>x.st==='wait'))]}
   const run=x=>{const r=x.st==='road'&&x.to&&DR.r[x.to];return r&&r.id===x.id?r:null};R.forEach(x=>x.r=run(x));
   R.sort((a,b)=>(a.st==='road'?0:1)-(b.st==='road'?0:1)||(a.r?0:1)-(b.r?0:1)||(a.o||a.t)-(b.o||b.t));
   let k=0;R.forEach(x=>x.k=x.st==='road'?++k:0);const U={};R.slice(0,9).sort((a,b)=>a.no-b.no||(a.id<b.id?-1:1)).forEach(x=>{let j=(Math.round(x.no)%9+9)%9;while(U[j])j=(j+1)%9;U[j]=1;x.b=B9[j]});return R;
@@ -5262,7 +5265,7 @@ const minL=r=>r&&r.m?Math.max(0,Math.ceil((r.t+r.m*6e4-Date.now())/6e4)):null,mi
 let pubT=0,pubW='';
 const pctE=C=>{const S=eqStock(C),P=eqLocal(C).P.map(x=>({p:x.p,l:x.b>0?Math.round(Math.min(1,x.l/x.b)*100)/100:0,b:1}));if(S)P.push({p:'_',l:Math.round(S.left*100)/100,b:1});return{P,D:null}};
 function pubDir(){clearTimeout(pubT);pubT=setTimeout(()=>{
-  if(!NET||!live||noDir||!CLOUD||NET.kind==='m'&&NET.job!=='s')return;const e=pctE(calc()),W=E.ev.filter(x=>x.k==='order'&&!x.del&&x.st==='wait').sort((a,b)=>a.t-b.t).slice(0,60).map(x=>({id:x.id,no:x.no||0,nm:x.cl||'',t:x.t})),k=canon({P:e.P,W});
+  if(!NET||!live||noDir||!CLOUD||NET.kind==='m'&&NET.job!=='s')return;const e=pctE(calc()),W=E.ev.filter(x=>x.k==='order'&&!x.del&&x.st==='wait').sort((a,b)=>a.t-b.t).slice(0,60).map(x=>({id:x.id,no:x.no||0,nm:x.cl||'',t:x.t}));if(NET.kind==='m')missW().forEach(w=>W.push(w));const k=canon({P:e.P,W});
   if(k===pubW||DR.e&&canon({P:DR.e.P,W:DR.e.W})===k)return;pubW=k;CLOUD.set('direct/etat',{P:e.P,W,D:e.D},true).catch(x=>{pubW='';if(x&&x.code==='permission-denied')noDir=true});
 },1500)}
 // ce que le livreur reçoit : l'adresse, et les dernières remarques du client
