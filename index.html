@@ -4591,7 +4591,7 @@ const LOCK=()=>!!NET&&NET.kind==='m';
 const last=new Map();let cmdOk=false,subs=[],heard=new Set(),members={},live=false,quiet=false,late=false;
 const canon=o=>JSON.stringify(o,(k,v)=>v&&typeof v==='object'&&!Array.isArray(v)?Object.fromEntries(Object.keys(v).sort().map(x=>[x,v[x]])):v);
 const evPath=e=>e.k==='pay'?'stock/'+e.id:e.k==='order'?'commandes/'+e.id:e.k==='sale'?`boxes/${e.by}/sale/${e.id}`:e.k==='cash'?`boxes/${e.to}/sale/${e.id}`:e.k==='give'&&e.to?`boxes/${e.to}/give/${e.id}`:'stock/'+e.id;
-const bare=({id,...o})=>JSON.parse(JSON.stringify(o));
+const bare=({id,...o})=>{const q=JSON.parse(JSON.stringify(o));if(Array.isArray(q.lines))q.lines.forEach(l=>{if(l&&Array.isArray(l.x))l.x=l.x.map(y=>Array.isArray(y)?{k:y[0],t:y[1]||'',n:y[2]}:y)});return q};
 const ledPath=x=>`paie/${x.p}/l/${x.id}`,isLed=p=>p.startsWith('paie/')&&p.split('/').length===4,DAY=/^\d{4}-\d\d-\d\d$/;
 function docs(){
   const m=new Map();
@@ -4616,7 +4616,7 @@ function safe(p,o){
   if(!['add','give','sale','count','cash','pay','order'].includes(o.k)||(o.by!==0&&!ID.test(o.by))||(o.to!=null&&!ID.test(o.to))||(o.rc!=null&&!ID.test(o.rc))||(o.k==='pay'&&o.to==null))return null;
   const e={id,t:N(o.t),by:o.by,k:o.k};
   if(o.k==='cash'||o.k==='pay'){e.v=N(o.v);if(o.rc!=null&&o.k==='cash')e.rc=o.rc}else{
-    e.lines=(Array.isArray(o.lines)?o.lines:[]).filter(x=>x&&ID.test(x.p)&&Number.isFinite(x.n)).slice(0,60).map(x=>({p:x.p,n:x.n,...(Number.isFinite(x.q)&&{q:x.q}),...(Number.isFinite(x.v)&&{v:x.v}),...(['free','lost'].includes(x.m)&&{m:x.m}),...(Array.isArray(x.x)&&{x:x.x.filter(y=>Array.isArray(y)&&y[0]>0&&y[2]>0).slice(0,12).map(y=>[N(y[0]),txt(y[1],30),N(y[2])])})}));
+    e.lines=(Array.isArray(o.lines)?o.lines:[]).filter(x=>x&&ID.test(x.p)&&Number.isFinite(x.n)).slice(0,60).map(x=>({p:x.p,n:x.n,...(Number.isFinite(x.q)&&{q:x.q}),...(Number.isFinite(x.v)&&{v:x.v}),...(['free','lost'].includes(x.m)&&{m:x.m}),...(Array.isArray(x.x)&&{x:x.x.map(y=>y&&!Array.isArray(y)&&typeof y==='object'?[y.k,y.t,y.n]:y).filter(y=>Array.isArray(y)&&y[0]>0&&y[2]>0).slice(0,12).map(y=>[N(y[0]),txt(y[1],30),N(y[2])])})}));
     if(!e.lines.length&&o.k!=='order')return null}
   if(o.to!=null)e.to=o.to;if(['wait','ok','no'].includes(o.st)||o.k==='order'&&o.st==='road')e.st=o.st;
   if(o.boss===1)e.boss=1;for(const k of ['at','del','n','no'])if(Number.isFinite(o[k]))e[k]=o[k];
@@ -4764,12 +4764,12 @@ function listen(){
   else{subs.push(CLOUD.doc('members/'+NET.uid,(d,c)=>{if(d?!d.on:!c)kicked()},()=>{}));hear(`paie/${NET.pid}/l`,1);
     subs.push(CLOUD.doc('paie/'+NET.pid,(d,c)=>{const was=E.pay[NET.pid];if(!d&&c)return;take('paie/'+NET.pid,d);const now=E.pay[NET.pid];keepLocal();navUI(me());show();if(!c&&now&&pyK(was)!==pyK(now)&&(now.rules.length||now.lots))notify('💼',was&&(was.rules.length||was.lots)?'Ta paie a changé':'Ta paie est réglée','Touche pour voir comment tu es payé',()=>{go('crew');V.how=true;draw()})},()=>{}));
     if(NET.job==='s'){hear('stock',1);hear('commandes',1)}else{hear(`boxes/${NET.pid}/give`,1);hear(`boxes/${NET.pid}/sale`,1);hear('commandes')}}
-  boxes();tr9(dirHear);tr9(fiHear);if(NET.kind==='b')setTimeout(reSend,4000);Object.keys(E.un||{}).forEach(p=>{if(E.un[p]==='n')CLOUD.get(p).then(d=>{if(d){delete E.un[p];take(p,d);keepLocal()}else push()},()=>{if(/^(commandes|paie)\//.test(p)&&live)push()});else delete E.un[p]});
+  boxes();tr9(dirHear);tr9(fiHear);setTimeout(reSend,4000);Object.keys(E.un||{}).forEach(p=>{if(E.un[p]==='n')CLOUD.get(p).then(d=>{if(d){delete E.un[p];take(p,d);keepLocal()}else push()},()=>{if(/^(commandes|paie)\//.test(p)&&live)push()});else delete E.un[p]});
   netUI();
 }
 let asked=0,holdT=0;const HOLD=new Map();
 // une commande en cours qui n'est jamais arrivée en ligne repart toute seule
-function reSend(){if(!NET||NET.kind!=='b'||!live||!CLOUD||role)return;loadW();waitL.forEach(o=>{if(!evOf(o.id)&&o.lines)addEv(o.id,o.lines,o.t,'wait',o.no)});clFix();const L=E.ev.filter(e=>e.k==='order'&&!e.del&&(e.st==='wait'||e.st==='road')).slice(-60);Promise.all(L.map(e=>CLOUD.get('commandes/'+e.id).then(d=>{if(d)return 0;const p='commandes/'+e.id;last.delete(p);if(E.un)delete E.un[p];return 1},e=>{netSay='Envoi des commandes refusé ('+String(e&&e.code||'réseau').slice(0,30)+')';return 0}))).then(r=>{if(r.some(x=>x))noCmd=false;saveE();show()})}
+function reSend(){if(!NET||!live||!CLOUD||NET.kind==='b'&&role)return;const B=NET.kind==='b';if(B){loadW();waitL.forEach(o=>{if(!evOf(o.id)&&o.lines)addEv(o.id,o.lines,o.t,'wait',o.no)});tr9(clFix)}const L=E.ev.filter(e=>(B||e.by===NET.pid)&&(B&&e.k==='order'&&!e.del&&(e.st==='wait'||e.st==='road')||(e.lines||[]).some(x=>x.x))).slice(-250);Promise.all(L.map(e=>CLOUD.get(evPath(e)).then(d=>{const p=evPath(e);if(d){if((e.k!=='order'||d.st==='wait')&&(e.lines||[]).some(x=>x.x)&&!(d.lines||[]).some(x=>x&&x.x)){const o=safe(p,d);if(o){last.set(p,canon(bare(o)));if(E.un)delete E.un[p];return 1}}return 0}last.delete(p);if(E.un)delete E.un[p];return 1},e=>{netSay='Envoi des commandes refusé ('+String(e&&e.code||'réseau').slice(0,30)+')';return 0}))).then(r=>{if(r.some(x=>x))noCmd=false;saveE();show()})}
 function check1(){if(!LOCK()||asked)return;asked=1;CLOUD.get('members/'+NET.uid).then(d=>{asked=0;if(!d||!d.on)kicked()},()=>{asked=0})}
 function forget(){aWho=null;setTimeout(wSync);subs.forEach(f=>f());subs=[];noteS.forEach(f=>f());noteS.clear();DR={e:null,r:{},n:{}};saveDR();FI={};saveFI();TI={};saveTI();live=false;last.clear();NET=null;netSay='';set('reseau','');role=null;E=crew0();E.people=[];E.items=[];fixE();keepLocal();CLOUD.signOut().catch(()=>{})}
 function kicked(){const n=chefN();forget();go('join');joinForm();$('jM').textContent='Ton accès a été coupé. Demande à '+n+'.'}
