@@ -522,6 +522,8 @@ nav.dr #navP{transition:left .07s linear,right .07s linear;filter:brightness(1.1
 
 /* suivi de livraison */
 body.pl #crew p#netS{color:#fff!important;text-shadow:none!important}body.pl #crew p#netS.warn{color:#FFC6B8!important}
+#crew#crew#crew#crew .k.mj.h3d{display:block!important;padding:14px 16px 10px!important}#crew .h3t{display:flex;justify-content:space-between;align-items:flex-end;gap:10px;margin-bottom:14px;color:#fff}#crew .h3t span small{display:block;font-size:15px}#crew .h3t small{color:#fff!important;margin:0}#crew .h3t>small{text-align:right;font-size:14px;line-height:1.35}#crew .h3t b{display:block;font:700 36px/1.1 U,-apple-system,sans-serif;color:#fff!important}.b3{width:100%;display:block;overflow:visible}.b3 text{fill:#fff;font-size:12.5px;text-anchor:middle;font-family:inherit}
+#crew .cm{padding:12px 0 14px;border-top:1px solid var(--ls)}#crew .cm:first-of-type,#crew h2+.cm{border-top:0;padding-top:4px}#crew .cm:last-child{padding-bottom:0}#crew .cm .cl1{display:flex;justify-content:space-between;align-items:center;gap:12px}#crew .cm .cl1 b{font-size:18.5px;line-height:1.25;overflow-wrap:anywhere}#crew .cm .cl1>span:first-child{min-width:0;flex:1}#crew .cm small{display:block;font-size:14px;margin:3px 0 0}#crew .cm .enc{text-align:right;flex:none}#crew .cm .enc small{margin:0;font-size:13px}#crew .cm .enc b{font-size:21px;color:var(--m1)}#crew .cm .main{width:100%;margin:10px 0 0}#crew .cm .ad{width:auto!important;flex:none;margin:0;padding:0 16px;min-height:44px;white-space:nowrap}#crew .cm.ln{padding:10px 0}#crew .cm.ln .cl1 b{font-size:17px}#crew .cm.ln button.cl1{width:100%;background:none!important;border:0!important;box-shadow:none!important;padding:0;text-align:left;min-height:32px;color:inherit}
 .o.on2{border-bottom:0;padding-bottom:6px}.sub2 .pri{flex:2;font-weight:700;font-size:15px;min-height:44px}#liv .sub2 button,#crew .sub2 button{width:auto}.sub2 .pri{background:var(--qb)!important;color:var(--bto)!important;border:0!important}.sub2 .sm{flex:0 0 auto;width:auto;padding-left:14px;padding-right:14px;min-height:44px}.sub2.wr{flex-wrap:wrap}.sub2.wr .pri,.sub2.wr .mo{flex:1 1 40%;min-height:44px}
 .sub2:last-child{border-bottom:0;padding-bottom:2px}.blk{margin:0 0 10px;font-weight:600}.sub2+.blk{margin-top:8px}.note.lkd{margin:8px 0 0;color:inherit!important;font-weight:500}
 
@@ -688,7 +690,8 @@ body.pl:not(#z#z)::before{content:"";position:fixed!important;z-index:6;left:0;r
 <div class="pv" id="recPv" hidden><img id="recImg" alt="Aperçu du bilan"><small id="recPages"></small></div><p class="memo" id="recT" style="margin-top:12px"></p>
 </details>
 <button class="k lk2" id="equipe"><span class="oi hv"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 11a3.500 3.500 0 1 0 0-7 3.500 3.500 0 0 0 0 7zM3 20c0-3.500 2.500-6 6-6s6 2.500 6 6M16 4.500a3.500 3.500 0 0 1 0 6.500M17.500 14.500c2 .8 3.500 2.800 3.500 5.500"/></svg></span><span>Mon équipe</span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" style="stroke-width:2.6"><path d="m9 6 6 6-6 6"/></svg></button>
-<div class="k" id="clZ"><label class="sw"><span>L’équipe voit le prénom du client<small style="display:block;font-weight:400">Sans prénom : •••• 47. Jamais le vrai numéro.</small></span><input type="checkbox" role="switch" id="clS" aria-label="L’équipe voit le prénom du client"></label></div>
+<div class="k" id="crZ"><label class="sw"><span>Mes clients peuvent payer plus tard<small style="display:block;font-weight:400">Ajoute le bouton « Pas payé » sur les commandes.</small></span><input type="checkbox" role="switch" id="crS" aria-label="Mes clients peuvent payer plus tard"></label></div>
+<div class="k" id="clZ"><label class="sw"><span>L’équipe voit le prénom du client<small style="display:block;font-weight:400">Sans prénom : « Commande 4 ». Jamais le numéro.</small></span><input type="checkbox" role="switch" id="clS" aria-label="L’équipe voit le prénom du client"></label></div>
 <details class="k" id="lookD"><summary><span class="oi hw"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.500a8.500 8.500 0 1 0 0 17c1.500 0 1.800-1 1.300-2-.6-1.300.2-2.500 1.700-2.500h2a3.500 3.500 0 0 0 3.500-3.500c0-5-3.800-9-8.500-9zM8 11h.01M12 7.500h.01M16 11h.01"/></svg></span>Apparence</summary>
 <label class="sw" for="notS" style="margin-top:14px">Notifications<input type="checkbox" role="switch" id="notS"></label><button class="link" id="notT">Voir un exemple</button>
 <h4>Photo</h4><div class="tiles" id="bgs"></div><input type="file" id="photo" accept="image/*" hidden><button id="photoDel" hidden>Supprimer ma photo</button><p class="note" id="lookM" role="status"></p>
@@ -769,7 +772,7 @@ const realSet=(k,v)=>{try{localStorage.setItem(k,v);return true}catch(e){return 
 // Mode test : tout vit en mémoire. Les vraies données ne sont ni lues (sauf l'apparence) ni modifiées.
 const DEMO=realGet('demo')==='1',fake=DEMO?makeFake():null;
 const get=k=>!DEMO?realGet(k):k in fake?fake[k]:['look','photo','theme','notif'].includes(k)?realGet(k):null;
-const KEEP=['commandes-v1','contacts','products','equipe-v1','attente','notes','compte','conseils','objectif','cadeaux','paliers','sansfreq','ticket','offertes','donnes','question','clnom'],rev0=Number(realGet('rev'))||0;
+const KEEP=['commandes-v1','contacts','products','equipe-v1','attente','notes','compte','conseils','objectif','cadeaux','paliers','sansfreq','ticket','offertes','donnes','question','clnom','credit'],rev0=Number(realGet('rev'))||0;
 let copyDb=null,copyAsk=false;
 const openCopy=()=>copyDb||(copyDb=new Promise((ok,no)=>{const q=indexedDB.open('copie-secours',1);q.onupgradeneeded=()=>q.result.createObjectStore('c');q.onsuccess=()=>{q.result.onclose=()=>{copyDb=null};ok(q.result)};q.onerror=q.onblocked=()=>{copyDb=null;no()}}));
 function copyOut(retry){
@@ -892,7 +895,7 @@ if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catc
 let products=[];
 try{products=JSON.parse(get('products'))||[]}catch(e){}
 let rawO=get(KEY);
-const persist=()=>{const j=JSON.stringify(orders);if(set(KEY,j)){rawO=j;return true}rawO=null;reread();return false};
+const persist=()=>{const j=JSON.stringify(orders);if(set(KEY,j)){rawO=j;setTimeout(()=>clSoon());return true}rawO=null;reread();return false};
 // une autre fenêtre de l'application a pu enregistrer entre-temps
 function reread(){
   const j=get(KEY);if(j===rawO)return false;
@@ -1328,7 +1331,7 @@ function clientBody(c){
     b.className='pick';b.setAttribute('aria-expanded',editing===o.id);b.append(el('span',dayName(o.date)),el('em',(inOf(o)||'+ Produit')+(o.due?' · '+(o.got?'Reste '+eur(left(o)):'Pas payé'):'')));
     li.append(b,el('strong',money(o.amount)));
     if(editing===o.id){
-      const note=el('p','Prix ou produits : corrige ici, le stock et l’argent suivent tout seuls.'),fixB=el('button','Corriger',()=>{const id=trackIt(o.id);if(!id)return note.textContent='Impossible d’enregistrer sur cet appareil.';editing=null;openFix(id)}),cor=el('button','Pas livrée finalement',()=>{const id=trackIt(o.id);if(!id)return note.textContent='Impossible d’enregistrer sur cet appareil.';editing=null;go('liv');stepSay(id,'back',0,()=>render())});fixB.className='due1 fxB';note.className='note lkd';cor.className='due1';const du=el('button',o.due?'C’est payé':'Pas encore payé',()=>{editing=null;setDue(o.id,!o.due)});du.className='due1';li.append(...(o.lines||items().length?[]:[chooser(o)]),...(drivers().length?[(p=>{p.className='note lkd';return p})(el('p','Qui a l’argent ?')),chBar(o)]:[]),...(f=>f?[promoBar(o,f)]:[])(promoOf(o)),note,fixB,cor,...(drivers().length?[]:[du]));
+      const note=el('p','Prix ou produits : corrige ici, le stock et l’argent suivent tout seuls.'),fixB=el('button','Corriger',()=>{const id=trackIt(o.id);if(!id)return note.textContent='Impossible d’enregistrer sur cet appareil.';editing=null;openFix(id)}),cor=el('button','Pas livrée finalement',()=>{const id=trackIt(o.id);if(!id)return note.textContent='Impossible d’enregistrer sur cet appareil.';editing=null;go('liv');stepSay(id,'back',0,()=>render())});fixB.className='due1 fxB';note.className='note lkd';cor.className='due1';const du=el('button',o.due?'C’est payé':'Pas encore payé',()=>{editing=null;setDue(o.id,!o.due)});du.className='due1';if(!o.due&&!crOn())du.hidden=true;li.append(...(o.lines||items().length?[]:[chooser(o)]),...(drivers().length?[(p=>{p.className='note lkd';return p})(el('p','Où est l’argent')),chBar(o)]:[]),...(f=>f?[promoBar(o,f)]:[])(promoOf(o)),note,fixB,cor,...(drivers().length?[]:[du]));
     }
     return li}));
   if(c.list.length)parts.push(ul);
@@ -1610,15 +1613,15 @@ $('save').onclick=()=>{
   const was=typedNow(),ok=persist();if(ok){if(f.keep)prAdd(lines,v,f.fr);gSaved(tel,name);clearForm();if(pre){addEv(pre,lines,Date.now(),'ok',nextNo());saveE()}}render();
   $('msg').textContent=ok?'Commande enregistrée. ':'Impossible d’enregistrer sur cet appareil.';
   if(ok){const b=el('button','Annuler',()=>{reread();orders=orders.filter(o=>o.id!==id);const done=persist();if(done){evDel([pre],1);unSaved(tel,name);typeBack(was)}render();$('msg').textContent=done?'Commande annulée. Corrige si tu veux, puis enregistre.':'Impossible d’annuler. Réessaie.'}),
-    d=el('button','Pas payé',()=>{reread();const o=orders.find(x=>x.id===id);if(o){o.due=1;o.ch=0;persist();render();$('msg').textContent='Noté dans « On te doit ».'}});b.className=d.className='undo';$('msg').append(b,d)}
+    d=el('button','Pas payé',()=>{reread();const o=orders.find(x=>x.id===id);if(o){o.due=1;o.ch=0;persist();render();$('msg').textContent='Noté dans « On te doit ».'}});b.className=d.className='undo';$('msg').append(b,...(crOn()?[d]:[]))}
 };
 $('later').onclick=()=>{
   reread();const f=readForm();if(!f||askF(f,false,'later'))return;
   const id=uid(),no=nextNo(),t=Date.now(),was=typedNow();waitL.push({id,t,no,tel:f.tel,...(f.name&&{name:f.name}),amount:f.amount,lines:f.lines,...(f.of&&{of:f.of}),...(f.fr!=null&&{fr:f.fr})});
   if(!saveW()){loadW();return $('msg').textContent='Impossible d’enregistrer sur cet appareil.'}if(f.keep)prAdd(f.lines,f.amount,f.fr);
-  addEv(id,f.lines,t,'wait',no);saveE();gSaved(f.tel,f.name);clearForm();render();
-  $('msg').textContent=(NET&&!noCmd?'Envoyé au '+low(E.jobs.s):'Noté dans « À livrer »')+' : commande '+no+(f.lines.length?'. ':', produits à préciser. ');
-  const b=el('button','Annuler',()=>{const x=evOf(id);if(x&&x.st!=='wait')return $('msg').textContent='Déjà remise au livreur : va dans « À livrer » pour la corriger.';dropWait(id);unSaved(f.tel,f.name);typeBack(was);render();$('msg').textContent='Commande annulée. Corrige si tu veux, puis enregistre.'});b.className='undo';$('msg').append(b);
+  addEv(id,f.lines,t,'wait',no);const D1=drivers(),dir=D1.length===1&&bagOk(D1[0].id,f.lines)?D1[0]:null;if(dir)Object.assign(evOf(id),{st:'road',to:dir.id,pb:0,out:t+1,bg:1});saveE();gSaved(f.tel,f.name);clearForm();render();
+  $('msg').textContent=dir?'Commande '+no+' pour '+dir.name+' : il a déjà tout sur lui. ':(NET&&!noCmd?'Envoyé au '+low(E.jobs.s):'Noté dans « À livrer »')+' : commande '+no+(f.lines.length?'. ':', produits à préciser. ');
+  const b=el('button','Annuler',()=>{const x=evOf(id);if(x&&x.st!=='wait'&&!(isBag(x)&&x.st==='road'))return $('msg').textContent='Déjà remise au livreur : va dans « À livrer » pour la corriger.';dropWait(id);unSaved(f.tel,f.name);typeBack(was);render();$('msg').textContent='Commande annulée. Corrige si tu veux, puis enregistre.'});b.className='undo';$('msg').append(b);
 };
 // ---- Le suivi : À préparer (wait), En livraison (road), Livrée (ok). Une commande = un seul objet, avec son étape.
 // Le stock se calcule à partir de cette étape : il ne peut donc pas baisser deux fois.
@@ -1636,11 +1639,11 @@ function stepTo(id,act,to){
   const old=w&&w.kd&&t-w.re<18e5; // une simple correction garde son jour
   if(act==='go'){
     if(e.st!=='wait'||j==='l')return'';if(j==='s'&&!e.lines.length)return'Produits à préciser : demande à '+chefN()+'.';
-    const no=lackT(e);if(no)return no;
-    toPrep(e);delete e.nr;e.st='road';e.out=old?w.oo:t;e.pb=old&&reDo&&w.wh&&w.wh[0]!=null?w.wh[0]:doer();if(to)e.to=to;
+    const bg=reDo&&e.bg&&!LOCK()&&bagOk(to,e.lines),no=bg?'':lackT(e);if(no)return no;
+    toPrep(e);delete e.nr;if(!LOCK()&&!bg)delete e.bg;e.st='road';e.out=old?w.oo:t;e.pb=old&&reDo&&w.wh&&w.wh[0]!=null?w.wh[0]:doer();if(to)e.to=to;
   }else if(act==='got'){if(e.st!=='road'||e.got||j==='s')return'';e.got=t}
   else if(act==='no'){if(e.st!=='road'||e.got||!e.to||j==='s')return'';const n=e.to;toPrep(e);e.nr=n}
-  else if(act==='ok'){if(e.st!=='road'||j==='s'||j==='l'&&!e.got)return'';e.st='ok';e.at=old?w.oa:Math.max(t,e.t+1,(e.out||0)+1);e.db=old&&reDo&&w.wh&&w.wh[1]!=null?w.wh[1]:doer();if(old)KPT.set(id,{od:w.od})}
+  else if(act==='ok'){if(e.st!=='road'||j==='s')return'';if(j==='l'&&!e.got){e.got=t;saveE()}e.st='ok';e.at=old?w.oa:Math.max(t,e.t+1,(e.out||0)+1);e.db=old&&reDo&&w.wh&&w.wh[1]!=null?w.wh[1]:doer();if(old)KPT.set(id,{od:w.od})}
   else if(act==='back'){
     if(e.st==='ok'&&j!=='s'){const o=orders.find(x=>x.pre===id);if(o)KPT.set(id,{od:o.date,oa:e.at||e.t,oo:e.out||e.at||e.t,wh:[e.pb,e.db]});e.out=e.out||e.at||e.t;e.st='road';delete e.at;delete e.db;if(j==='b'&&!e.no)e.no=nextNo()}
     else if(e.st==='road'&&j!=='l')toPrep(e);else return'';
@@ -1651,8 +1654,8 @@ function stepTo(id,act,to){
 function stepSay(id,act,to,after){
   const e0=evOf(id),was=e0&&JSON.parse(JSON.stringify(e0)),o0=orders.find(x=>x.pre===id),od=o0&&o0.date,no=stepTo(id,act,to),e=evOf(id);after(no);
   if(no||!e||was&&canon(was)===canon(e))return no;
-  const n='Commande '+(e.no||''),now_=canon(e),undo=()=>{const x=evOf(id);if(!x||canon(x)!==now_)return;const ot=x.out;Object.keys(x).forEach(k=>{if(!(k in was))delete x[k]});Object.assign(x,was);if(act==='back'&&was.st==='road')delete x.got;if(was.st==='ok'&&!was.out&&ot)x.out=ot;if(was.st==='ok'&&od)KPT.set(id,{od});saveE();settle();after('')};
-  const T={go:n+(e.to?' remise à '+pname(e.to):' en livraison')+'. Le stock a baissé.',got:n+' : reçue.',ok:n+' livrée.',back:e.st==='road'?n+' revient « En livraison ».':n+' revient « À préparer ». Le stock est rendu.'};
+  const n='Commande '+(e.no||''),now_=canon(e),undo=()=>{const x=evOf(id);if(!x||canon(x)!==now_)return;const ot=x.out,gt=x.got;Object.keys(x).forEach(k=>{if(!(k in was))delete x[k]});Object.assign(x,was);if(act==='ok'&&gt)x.got=gt;if(act==='back'&&was.st==='road')delete x.got;if(was.st==='ok'&&!was.out&&ot)x.out=ot;if(was.st==='ok'&&od)KPT.set(id,{od});saveE();settle();after('')};
+  const T={go:n+(e.to?' donnée à '+pname(e.to):' en livraison')+'. Le stock a baissé.',got:n+' : reçue.',ok:n+' livrée.',back:e.st==='road'?n+' revient « En livraison ».':n+' revient « À préparer ». Le stock est rendu.'};
   if(act!=='no')offer(T[act],undo);return'';
 }
 // Le côté équipe d'une commande : les produits, sans client ni montant
@@ -1705,7 +1708,7 @@ $('hist').addEventListener('focusout',()=>setTimeout(()=>{const a=document.activ
 let livO='',dueO='',livT='',livE=['',''];
 const owed=()=>orders.filter(o=>o.due),left=o=>Math.max(0,plus(o.amount,-(o.got||0))),owe1=l=>l.reduce((a,o)=>plus(a,left(o)),0);
 function livUI(){
-  const n=waitL.length,d=owe1(owed());$('livN').textContent='À livrer : '+n;$('livD').textContent=d?'On te doit : '+money(d):n?'Personne ne te doit d’argent':'Rien en attente';
+  const n=waitL.length,d=owe1(owed());$('livN').textContent='À livrer : '+n;$('livD').textContent=d?'On te doit : '+money(d):n&&crOn()?'Personne ne te doit d’argent':n?'Touche pour voir':'Rien en attente';
   if(!document.activeElement||!['qtyI','qtyN'].includes(document.activeElement.id))takeUI();
 }
 $('livB').onclick=()=>go('liv');
@@ -1714,7 +1717,7 @@ const smsTo=(t,b)=>'sms:'+t+(b?'?&body='+encodeURIComponent(b):''),waTo=(t,b)=>'
 const lnk=(t,h,ext)=>{const a=el('a',t);a.href=h;if(ext){a.target='_blank';a.rel='noopener noreferrer'}return a};
 function livDraw(){
   const S=$('liv'),card=(t,...a)=>{const d=el('div','');d.className='k';if(t)d.append(el('h2',t));d.append(...a);return d},today=dayOf(Date.now());
-  const rowO=(name,subs,btn,fn,on,tap)=>{const d=el('div',''),n=el(tap?'button':'span',name);d.className='o';if(tap){n.className='who2';n.onclick=tap}subs.filter(x=>x&&x[0]).forEach(x=>{const q=el('small',x[0]);if(x[1])q.className=x[1];n.append(q)});const b=el('button',btn,fn);b.className='go2'+(on?' on':'');b.dataset.a='liv1';d.append(n,b);return d};
+  const rowO=(name,subs,btn,fn,on,tap)=>{const d=el('div',''),n=el(tap?'button':'span',name);d.className='o';if(tap){n.className='who2';n.onclick=tap}subs.filter(x=>x&&x[0]).forEach(x=>{const q=el('small',x[0]);if(x[1])q.className=x[1];n.append(q)});const b=el('button',btn,fn);b.className='go2'+(on?' on':'');b.dataset.a='liv1';d.append(n,...(btn?[b]:[]));return d};
   const top=el('div',''),h=el('h1',''),b=el('button','',()=>go('home'));top.className='top';b.className='bk';b.setAttribute('aria-label','Retour');b.innerHTML=BK;h.append(b,'À livrer');top.append(h);
   const out=[top];
   if(noCmd&&NET)out.push(card('',(p=>{p.className='hint wt';return p})(el('p','Ton '+low(E.jobs.s)+' ne voit pas encore ces commandes : il faut publier les nouvelles règles dans Firebase.'))));
@@ -1725,7 +1728,7 @@ function livDraw(){
     add((inOf(o)?inOf(o)+', ':'')+eur(o.amount));if(!o.lines.length&&items().length)add('Produits à préciser','wt');{const f=promoOf(o);if(f)add(promoT(o,f),'yes')}
     add('Commande '+(o.no||'')+(dayOf(o.t)<today?', '+(daysAgo(o.t)===1?'d’hier':'du '+dayName(o.t)):''),dayOf(o.t)<today?'wt':'');
     if(e.st==='wait'&&e.nr)add(pname(e.nr)+' dit ne pas l’avoir reçue','no');
-    if(e.st==='road'){const by=e.pb===0||e.pb==null?'toi':pname(e.pb);if(e.to)add('Chez '+pname(e.to)+(e.got?', reçue à '+hour(e.got):', pas encore confirmée'),e.got?'yes':'wt');else add('C’est toi qui livres');if(e.out)add('Remise '+(dayOf(e.out)<today?dayT(e.out).toLowerCase():'à '+hour(e.out))+' par '+by)}
+    if(e.st==='road'){const by=e.pb===0||e.pb==null?'toi':pname(e.pb);if(e.to)add(isBag(e)?pname(e.to)+' l’a déjà sur lui':'Chez '+pname(e.to),'yes');else add('C’est toi qui livres');if(e.out&&!isBag(e))add('Remise '+(dayOf(e.out)<today?dayT(e.out).toLowerCase():'à '+hour(e.out))+' par '+by)}
     d.append(n);return d};
   const P1=waitL.filter(o=>stOf(o)!=='road').sort((a,b)=>a.t-b.t),P2=waitL.filter(o=>stOf(o)==='road').sort((a,b)=>a.t-b.t),W=[],Q=[];
   P1.forEach(o=>{const D=drivers();W.push(head(o));
@@ -1739,7 +1742,7 @@ function livDraw(){
   if(P1.length>1&&Object.keys(sumP).length)out.push(card('À préparer en tout',(p=>{p.style.margin='4px 0 0';return p})(el('p',Object.entries(sumP).map(([k,n])=>(k.endsWith('|')?kg(n):nb(n))+' '+k.replace('|','')).join(', ')))));
   if(shortT()&&!livE[1])out.push(card('',(p=>{p.className='wt';p.style.margin=0;return p})(el('p',shortT()))));
   const done=orders.filter(o=>o.pre&&dayOf(o.date)===today).reverse();
-  if(done.length)out.push(card('Livrées aujourd’hui : '+done.length,...done.flatMap(o=>[rowO(who(o),[[(inOf(o)?inOf(o)+', ':'')+eur(o.amount)],[(f=>f?promoT(o,f):'')(promoOf(o)),'yes'],[(e=>e&&e.at>e.t?'Livrée à '+hour(e.at)+(e.db?' par '+pname(e.db):''):'')(evOf(o.pre))],[chT_(o),o.due||o.ch?'wt':'yes']],o.due?'Payé':'Pas payé',()=>setDue(o.id,!o.due),0,()=>{livO=livO===o.pre?'':o.pre;livDraw()}),...(livO===o.pre?[...(drivers().length?[(p=>{p.className='tip';p.style.margin='0 0 6px';return p})(el('p','Qui a l’argent ?')),chBar(o)]:[]),...(f=>f?[promoBar(o,f)]:[])(promoOf(o)),btns(act('Corriger','cFix',()=>{livO='';openFix(o.pre)},'pri'),act('Pas livrée finalement','cBack',()=>{livO='';run(o.pre,'back')}))]:[])])));
+  if(done.length)out.push(card('Livrées aujourd’hui : '+done.length,...done.flatMap(o=>[rowO(who(o),[[(inOf(o)?inOf(o)+', ':'')+eur(o.amount)],[(f=>f?promoT(o,f):'')(promoOf(o)),'yes'],[(e=>e&&e.at>e.t?'Livrée à '+hour(e.at)+(e.db?' par '+pname(e.db):''):'')(evOf(o.pre))],[chT_(o),/^(Payé|Argent rendu)/.test(chT_(o))?'yes':'wt']],o.due?'Payé':crOn()?'Pas payé':'',()=>setDue(o.id,!o.due),0,()=>{livO=livO===o.pre?'':o.pre;livDraw()}),...(livO===o.pre?[...(drivers().length?[(p=>{p.className='tip';p.style.margin='0 0 6px';return p})(el('p','Où est l’argent')),chBar(o)]:[]),...(f=>f?[promoBar(o,f)]:[])(promoOf(o)),btns(act('Corriger','cFix',()=>{livO='';openFix(o.pre)},'pri'),act('Pas livrée finalement','cBack',()=>{livO='';run(o.pre,'back')}))]:[])])));
   const by=new Map();owed().forEach(o=>{const k=key(o);by.has(k)?by.get(k).push(o):by.set(k,[o])});
   const D=[];[...by].sort((a,b)=>a[1][0].date-b[1][0].date).forEach(([k,l])=>{
     const t=owe1(l),o=l[l.length-1],n=who(o),msg='Bonjour'+(o.tel&&nameOf(o.tel)?' '+nameOf(o.tel).split(' ')[0]:'')+', petit rappel pour les '+eur(t).replace(' €','\u00a0€')+'. Merci !';
@@ -1761,11 +1764,13 @@ function setCh(id,v){
   if(v==='due'){if(!o.due){o.due=1;delete o.pays}o.ch=0}else{if(o.due){if(v===0)payNow(o,left(o));delete o.due;delete o.got}o.ch=v}
   persist();render();offer(v==='due'?'Noté : pas encore payé.':v===0?'Noté : c’est toi qui as l’argent.':'Noté : '+pname(v)+' a l’argent.',()=>{reread();const x=orders.find(q=>q.id===id);if(!x)return;const w=JSON.parse(was);['ch','due','got','pays'].forEach((k,i)=>{if(w[i]==null)delete x[k];else x[k]=w[i]});persist();render();if(!$('crew').hidden)show(1)});
 }
-const chOf=o=>o.due?'due':o.ch||0,chT_=o=>o.due?'Pas encore payé':o.ch?'Argent chez '+pname(o.ch):'Payé';
-function chBar(o){const d=el('div','');d.className='seg wide chb';[...drivers().map(x=>[x.id,x.name]),[0,'Moi'],['due','Pas payé']].forEach(([v,t])=>{const b=el('button',t,()=>{if(chOf(o)!==v)setCh(o.id,v)});b.setAttribute('aria-pressed',chOf(o)===v);d.append(b)});return d}
+const chOf=o=>o.due?'due':o.ch||0,
+// où est l'argent, sans question : chez le livreur qui a livré ou noté la vente, jusqu'à ce qu'il l'ait rendu
+chP=o=>{if(o.due)return 0;if(o.ch)return o.ch;const w=[...(meme().W.get(o.pre)||[])].filter(i=>(per(i)||{}).job==='l');return w[0]||0},
+chT_=o=>{if(o.due)return'Pas encore payé';const i=chP(o),p=i&&per(i);return!i?'Payé':p&&!(holds(calc(),p)>0)?'Argent rendu par '+pname(i):'Argent chez '+pname(i)};
+function chBar(o){const d=el('div','');if(!o.ch&&chP(o)){d.className='note lkd';d.textContent=chT_(o)+'. Il a noté cette vente.';return d}d.className='seg wide chb';[...drivers().map(x=>[x.id,x.name]),[0,'Moi'],...(o.due||crOn()?[['due','Pas payé']]:[])].forEach(([v,t])=>{const b=el('button',t,()=>{if(chOf(o)!==v)setCh(o.id,v)});b.setAttribute('aria-pressed',chOf(o)===v);d.append(b)});return d}
 // au démarrage : les commandes livrées par un livreur depuis le suivi, dont l'argent n'était pas noté
 function chOld(){if(LOCK()||role)return;let a=false;reread();orders.forEach(o=>{if(o.ch!==undefined||!o.pre)return;const e=evOf(o.pre);if(e&&e.st==='ok'&&e.to){o.ch=o.due?0:e.to;a=true}});if(a){persist();render()}}
-const chAsk=()=>orders.filter(o=>o.ch===undefined&&!o.due&&o.date>=plusD(dayOf(Date.now()),-2));
 function setDue(id,on){reread();const o=orders.find(x=>x.id===id);if(!o)return;if(on){o.due=1;o.ch=0;delete o.pays}else{payNow(o,left(o));delete o.due;delete o.got}persist();render()}
 const MARK='===== NE TOUCHE PAS AUX LIGNES EN DESSOUS =====';
 function saveUI(){
@@ -1836,7 +1841,7 @@ setInterval(()=>{const t=dayOf(Date.now()),a=document.activeElement;if(t===shown
 // un appui double ne compte qu'une fois
 let tapT=-1e9,tapA='';
 document.addEventListener('click',e=>{
-  const b=e.target.closest&&e.target.closest('button');if(!b)return;const gap=e.timeStamp-tapT,a=b.dataset.a||'',once=['save','count','cash','yes','no','livre','liv1','cGo','cTo','cOk','cBack','cGot','cNo','cFix','fix','keep','pers','live','access','dep','moi','sp','cpS','mvx','ldx','py','pyG','pyS','dyS','dyA','aj','cjc','cjy','cjs','cjx','cjw','cjp','gfw','gfp','gfd','gfg','gfn','gfa'].includes(a);
+  const b=e.target.closest&&e.target.closest('button');if(!b)return;const gap=e.timeStamp-tapT,a=b.dataset.a||'',once=['save','count','cash','cashT','cMore','cMq','yes','no','livre','liv1','cGo','cTo','cOk','cBack','cGot','cNo','cFix','fix','keep','pers','live','access','dep','moi','sp','cpS','mvx','ldx','py','pyG','pyS','dyS','dyA','aj','cjc','cjy','cjs','cjx','cjw','cjp','gfw','gfp','gfd','gfg','gfn','gfa'].includes(a);
   if((gap<350&&/^(Confirmer|Touche encore)/.test(b.textContent.trim()))||(once&&a===tapA&&gap<600)){e.stopPropagation();e.preventDefault();return}
   tapT=e.timeStamp;tapA=a;
 },true);
@@ -2075,13 +2080,22 @@ const buy=id=>buyAt(id,Infinity);
 // dans le mode test, les produits et les prix changés sont gardés à part, pour le test seulement
 const catNow=()=>JSON.stringify({items:E.items,cost:E.cost});let cat0=DEMO?catNow():'';
 const keepCat=()=>{const j=catNow();if(j!==cat0&&realSet('essai-p',j)){cat0=j;if(typeof testUI==='function')testUI()}};
-// Le prénom, ou les 2 derniers chiffres du numéro. Le vrai numéro ne quitte jamais ce téléphone. Rien n'est gardé après 2 jours
-const clOn=()=>get('clnom')==='1',clT=o=>{const n=String(o.name||'').trim().split(/\s+/)[0],d=String(o.tel||'').replace(/\D/g,'');return n&&!/\d/.test(n)?n.slice(0,20):d.length>5?'•••• '+d.slice(-2):''};
-setTimeout(()=>{const i=$('clS');i.checked=clOn();i.onchange=()=>{set('clnom',i.checked?'1':'0');loadW();saveE();offer(i.checked?'Ton équipe voit le prénom sur les commandes.':'Ton équipe ne voit plus les prénoms.',()=>{},'OK')}});
+// Le prénom seulement, jamais le numéro. Rien n'est gardé après 2 jours
+// Crédit : éteint au départ, sauf si des clients doivent déjà de l'argent
+const crOn=()=>{const v=get('credit');return v?v==='1':orders.some(o=>o.due)};
+const clOn=()=>get('clnom')==='1',clT=o=>{const n=String(o.name||'').trim().split(/\s+/)[0],x=0;return n&&!/\d/.test(n)?n.slice(0,20):''};
+setTimeout(()=>clSoon(),1500);setTimeout(()=>{const c=$('crS'),f=()=>c.checked=crOn();f();$('opt').addEventListener('pointerenter',f);c.onchange=()=>{set('credit',c.checked?'1':'0');render()};const i=$('clS');i.checked=clOn();i.onchange=()=>{set('clnom',i.checked?'1':'0');loadW();saveE();offer(i.checked?'Ton équipe voit le prénom sur les commandes.':'Ton équipe ne voit plus les prénoms.',()=>{},'OK')}});
+// am : ce que le livreur doit demander au client pour cette commande (0 si le client paie plus tard, ou si l'argent est déjà chez le patron)
 function clFix(){
-  if(role||LOCK())return;const on=clOn();if(!on&&!E.ev.some(e=>e.cl))return;const M=new Map();if(on){waitL.forEach(o=>M.set(o.id,o));orders.slice(-400).forEach(o=>o.pre&&M.set(o.pre,o))}
-  const lim=Date.now()-2*864e5;E.ev.forEach(e=>{if(e.k!=='order')return;const o=on&&!e.del&&whenL(e)>lim&&M.get(e.id),t=o?clT(o):'';if(t){if(e.cl!==t)e.cl=t}else if(e.cl)delete e.cl});
+  if(role&&LOCK()||LOCK())return false;const on=clOn(),M=new Map(),lim=Date.now()-2*864e5;let hit=false;orders.forEach(o=>o.pre&&M.set(o.pre,o));waitL.forEach(o=>M.set(o.id,o));
+  E.ev.forEach(e=>{if(e.k!=='order'||e.del)return;const o=M.get(e.id);
+    const t=on&&o&&whenL(e)>lim?clT(o):'';if(t){if(e.cl!==t){e.cl=t;hit=true}}else if(e.cl&&(!on||o||whenL(e)<=lim)){delete e.cl;hit=true}
+    if(!o)return;const a=e.st==='ok'?e.to?o.pre&&(o.due||o.ch!==e.to)?0:r2(o.amount):null:o.due?0:r2(o.amount);if(a==null){if(e.am!=null){delete e.am;hit=true}}else if(e.am!==a){e.am=a;hit=true}});
+  return hit;
 }
+let clW=0;const clSoon=()=>{clearTimeout(clW);clW=setTimeout(()=>{if(!LOCK()&&clFix()){saveE();if(!$('crew').hidden)show()}},80)};
+const amOrd=id=>E.ev.reduce((a,e)=>e.k==='order'&&!e.del&&e.st==='ok'&&e.to===id?plus(a,e.am||0):a,0),amOld=id=>E.ev.some(e=>e.k==='order'&&!e.del&&e.st==='ok'&&e.to===id&&e.am==null);
+const nmC=e=>e.cl||'Commande '+(e.no||'');
 const nCl=e=>e.cl?', '+e.cl:'';
 const saveE=()=>{clFix();if(DEMO)keepCat();const ok=set(EKEY,JSON.stringify(E));if(!ok)loadE();else if(!quiet)push();return ok};
 const loadE=()=>{try{const v=JSON.parse(get(EKEY));if(okCrew(v)){E=v;fixE()}}catch(e){}};
@@ -2106,10 +2120,13 @@ const when1=e=>e.k==='order'&&(e.out||e.at)||e.t,whenL=e=>e.k==='order'&&e.at||e
 // Rien n'est modifié ni effacé : tout est recalculé à chaque fois. Les commandes du patron font l'argent.
 // Une vente du livreur que le patron n'a pas notée compte quand même, jusqu'à ce qu'il la note.
 // S : lignes des ventes pas encore notées par le patron. O : ce que chaque commande retire vraiment du stock. V : argent déjà compté par l'équipe
+// Commande servie avec ce que le livreur a déjà sur lui (bg) : le stock du magasin ne baisse pas, c'est son sac qui baisse. Si le stockeur la remet lui-même (pb), elle redevient normale
+const isBag=e=>e.k==='order'&&e.bg===1&&!!e.to&&!e.pb&&isOut(e);
+function bagOk(to,lines){if(!to||!lines.length)return false;const L=calc().l[to]||{},N={};lines.forEach(x=>N[x.p]=r3((N[x.p]||0)+x.n));return Object.entries(N).every(([p,n])=>n>0&&(L[p]||0)>=n)}
 const prodT=o=>Object.entries(o).filter(x=>x[1]>0).map(([p,n])=>esc(qt(p,n)+' '+item(p).name)).join(', ');const jT=t=>dayOf(t-216e5); // une journée finit à 6 h du matin
 function meme(){
   const S=new Map(),O=new Map(),V=new Map(),W=new Map(),sl=[],bag={},G={};
-  E.ev.forEach(e=>{if(e.del||!e.lines)return;
+  E.ev.forEach(e=>{if(e.del||!e.lines)return;if(isBag(e)){O.set(e.id,e.lines.map(x=>({...x,n:0})));e.lines.forEach(x=>{const k=e.to+'/'+x.p;bag[k]=r3((bag[k]||0)-x.n)});return}
     if(e.k==='give'&&e.to&&e.st!=='no')e.lines.forEach(x=>{const k=e.to+'/'+x.p;if(!x.m)bag[k]=r3((bag[k]||0)+x.n)});
     else if(e.k==='sale')e.lines.forEach((x,i)=>{const k=e.by+'/'+x.p;bag[k]=r3((bag[k]||0)-x.n);if(!x.m&&x.n>0)sl.push({e,i,p:x.p,n:x.n,l:x.n,ub:0,v:x.v||0,k})})});
   if(!sl.length)return{S,O,V,W};
@@ -2137,7 +2154,7 @@ function calc(){
     if(e.k==='cash'){if(C.paid[e.to]!=null){if(e.st==='ok'){up(C.paid,e.to,e.v);if(e.rc&&C.got[e.rc]!=null)up(C.got,e.rc,e.v)}else if(e.st==='wait')up(C.wait,e.to,e.v)}return}
     e.lines.forEach(x=>{
       if(e.k==='sale'){const o=C.l[e.by];if(!o)return;up(o,x.p,-x.n);if(x.m==='free')up(C.free[e.by],x.p,x.n);else if(x.m)up(C.llost[e.by],x.p,x.n);else{up(C.sold[e.by],x.p,x.n);up(C.cash,e.by,x.v||0)}}
-      else if(e.k==='order'){if(isOut(e)){const L=MM.O.get(e.id),n=L?L[e.lines.indexOf(x)].n:x.n;up(C.s,x.p,-n);up(C.out,x.p,n);if(e.st==='road')up(C.road,x.p,x.n)}}
+      else if(e.k==='order'){if(isOut(e)){const L=MM.O.get(e.id),n=L?L[e.lines.indexOf(x)].n:x.n;up(C.s,x.p,-n);up(C.out,x.p,n);if(e.st==='road')up(C.road,x.p,n);if(isBag(e)&&C.l[e.to])up(C.l[e.to],x.p,-x.n)}}
       else if(e.k==='count'){const d=r3(x.n-(C.s[x.p]||0));C.diff[e.id+x.p]=d;up(C.miss,x.p,-d);C.s[x.p]=x.n}
       else if(x.m){up(C.s,x.p,-x.n);up(C.lost,x.p,x.n)}
       else if(e.k==='add'){up(C.s,x.p,x.n);up(C.add,x.p,x.n)}
@@ -2307,7 +2324,7 @@ const perT=p=>p==='m'?startOf(Date.now(),'month'):p==='a'?0:dayOf(Date.now());
 const sent=e=>e.k==='order'&&!e.del&&e.st==='ok',atK=e=>e.at>e.t?e.at:e.t;
 function work(p){
   const D=new Map(),l=p.job==='l';let n=0;
-  E.ev.forEach(e=>{let v=0,t=e.t;if(e.del)return;if(l){if(e.k!=='sale'||e.by!==p.id)return;v=tot(e.lines.map(x=>x.m?0:x.v||0))}else{if(!sent(e))return;v=1;t=atK(e)}const d=dayOf(t);D.set(d,r2((D.get(d)||0)+v))});
+  E.ev.forEach(e=>{let v=0,t=e.t;if(e.del)return;if(l){if(e.k==='order'){if(e.st!=='ok'||e.to!==p.id||!e.am)return;v=e.am;t=atK(e)}else{if(e.k!=='sale'||e.by!==p.id)return;v=tot(e.lines.map(x=>x.m?0:x.v||0))}}else{if(!sent(e))return;v=1;t=atK(e)}const d=dayOf(t);D.set(d,r2((D.get(d)||0)+v))});
   const T=dayOf(Date.now()),best=(m,from,k)=>{const G=new Map();D.forEach((v,d)=>{const g=m==='d'?d:startOf(d,m==='w'?'week':'month');G.set(g,r2((G.get(g)||0)+v))});let b=[0,0];G.forEach((v,g)=>{if((k||g<from)&&(v>b[1]||(v===b[1]&&v&&g>b[0])))b=[g,v]});return{now:G.get(from)||0,at:b[0],v:b[1]}};
   const from=m=>m==='d'?T:startOf(Date.now(),m==='w'?'week':'month'),w=new Date(T);
   const old=[...D].filter(([d,v])=>v>0&&d<T&&d>=new Date(w.getFullYear(),w.getMonth(),w.getDate()-30).getTime()).map(x=>x[1]);
@@ -2315,6 +2332,10 @@ function work(p){
 }
 const dayW=t=>{const a=daysAgo(t);return a===0?'aujourd’hui':a===1?'hier':a<7?new Date(t).toLocaleDateString('fr-FR',{weekday:'long'}):'le '+nth(new Date(t))+' '+new Date(t).toLocaleDateString('fr-FR',{month:'long'})};
 const ring=(p,t)=>{const c=276.5;return `<div class="rg"><svg viewBox="0 0 104 104" aria-hidden="true"><circle cx="52" cy="52" r="44"/>${p>0?`<circle class="z" cx="52" cy="52" r="44" stroke-dasharray="${(c*Math.min(1,p)).toFixed(1)} ${c}"/>`:''}</svg><b>${t}</b></div>`};
+const bar3=W=>{const n=new Date(),L=[...Array(7)].map((_,i)=>{const t=new Date(n.getFullYear(),n.getMonth(),n.getDate()-6+i).getTime();return[t,W.D.get(t)||0]}),top=Math.max(.01,...L.map(x=>x[1])),B=136;
+  return `<svg class="b3" viewBox="0 0 338 164" role="img" aria-label="${L.map(([t,v])=>dayW(t)+' '+W.s(v)).join(', ')}"><defs><linearGradient id="b3a" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#ffe6b4"/><stop offset="1" stop-color="#eda766"/></linearGradient><linearGradient id="b3b" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#5fc3bf"/><stop offset="1" stop-color="#1b6f7c"/></linearGradient></defs>${L.map(([t,v],i)=>{const x=6+i*47,h=v>0?Math.max(8,v/top*98):3,y=B-h,w=27,p=11,z=i===6,f=z?'b3a':'b3b';
+    return `<ellipse cx="${x+w/2+6}" cy="${B+3}" rx="20" ry="4.500" fill="#001820" opacity=".45"/><path d="M${x+w} ${y}l${p} -7v${h}l-${p} 7z" fill="${z?'#b9783f':'#0c4a58'}"/><path d="M${x} ${y}l${p} -7h${w}l-${p} 7z" fill="${z?'#fff3d6':'#a9e3df'}"/><rect x="${x}" y="${y}" width="${w}" height="${h}" fill="url(#${f})"/>${h>14?`<rect x="${x+3}" y="${y+3}" width="4" height="${h-8}" rx="2" fill="#fff" opacity=".28"/>`:''}<text x="${x+w/2+5}" y="${y-12}"${z?' font-weight="700"':''}>${v?W.l?tiny(v):nb(v):'–'}</text><text x="${x+w/2+2}" y="${B+23}"${z?' font-weight="700"':' opacity=".85"'}>${z?'Auj.':cap(new Date(t).toLocaleDateString('fr-FR',{weekday:'short'}).slice(0,3))}</text>`}).join('')}</svg>`};
+const hero3=(a,b,c,W)=>`<div class="k mj h3d"><div class="h3t"><span><small>${a}</small><b>${b}</b></span><small>${c}</small></div>${bar3(W)}</div>`;
 const heroC=(r,a,b,c)=>`<div class="k mj">${r}<div><p>${a}</p><b>${b}</b><p>${c}</p></div></div>`;
 const PAL=['#FA665E','#FFD95A','#7CA2FA','#5DDB9C','#C58BF2','#F58B45','#45C9DE','#F48FC0','#B7D957','#C79A6B'],OTH='#8FA6AB';
 const LIKE=['🍅🍎🍓🌶🥩🍒🍖','🧀🍋🍌🌽🧈🍍','🐟🥛💧🫐','🫒🥒🥬🥦🍏🌿🥝🥑','🍇🍆🧅','🍯🍊🥕🥖🍞🥐','🧊🐠','🍑🍬🍰🦐','🍐🫛🍈','🥔🌰☕🍫📦🥜'];
@@ -2387,11 +2408,11 @@ function stockState(C){
     .sort((a,b)=>b.low-a.low||(a.d==null?1e6:a.d)-(b.d==null?1e6:b.d)||a.i.name.localeCompare(b.i.name,'fr'));
 }
 // L'argent : le livreur le donne au stockeur, le stockeur à Tama
-const holds=(C,p)=>p.job==='s'?r2(C.got[p.id]-C.sent[p.id]):r2(C.cash[p.id]+(LOCK()||role?0:cashOrd(p.id))-C.paid[p.id]);
+const holds=(C,p)=>p.job==='s'?r2(C.got[p.id]-C.sent[p.id]):r2(C.cash[p.id]+(LOCK()||role?amOrd(p.id):cashOrd(p.id))-C.paid[p.id]);
 const cashOrd=id=>{const L=orders.filter(o=>o.ch===id&&!o.due);if(!L.length)return 0;const MM=meme();return L.reduce((a,o)=>plus(a,Math.max(0,r2(o.amount-dejaV(MM,o)))),0)};
 function takerOf(){const S=stockers();return S.find(x=>x.id===get('rc'))||S[0]||null}
 function purse(C,i,self){
-  if(self&&role&&per(i)&&per(i).job==='l'){const w=C.wait[i]||0,o=r2(holds(C,per(i))-w),T=E.ev.some(e=>e.k==='order'&&!e.del&&e.st==='ok'&&e.to===i);if(o<0||T){const t=takerOf(),S=stockers();return `<div class="k hero"><b>${eur(Math.max(0,o))}</b><small>${o>0?'de tes ventes, à donner':'Tes ventes : tout est donné'}</small>${T?`<small>L’argent des commandes se compte à part.</small>`:''}${w?`<small class="wt">${eur(w)} en attente de confirmation</small>`:''}${S.length>1?`<div class="chips" style="justify-content:center;margin-top:12px">${S.map(x=>`<button data-a="rc" data-id="${x.id}" aria-pressed="${x.id===t.id}">${esc(x.name)}</button>`).join('')}</div>`:''}<div class="row" style="margin-bottom:0"><input id="eqM" inputmode="decimal" autocomplete="off" aria-label="Montant" placeholder="Combien tu donnes ?" value="${o>0&&!T?String(o).replace('.',','):''}"><button class="main" data-a="cash" data-id="${i}">J’ai donné</button></div><p class="note" id="eqMm" role="status"></p></div>`}}
+  if(self&&role&&per(i)&&per(i).job==='l'){const w=C.wait[i]||0,o=r2(holds(C,per(i))-w),T=amOld(i);if(T){const t=takerOf(),S=stockers();return `<div class="k hero"><b>${eur(Math.max(0,o))}</b><small>${o>0?'de tes ventes, à donner':'Tes ventes : tout est donné'}</small>${T?`<small>L’argent des commandes se compte à part.</small>`:''}${w?`<small class="wt">${eur(w)} en attente de confirmation</small>`:''}${S.length>1?`<div class="chips" style="justify-content:center;margin-top:12px">${S.map(x=>`<button data-a="rc" data-id="${x.id}" aria-pressed="${x.id===t.id}">${esc(x.name)}</button>`).join('')}</div>`:''}<div class="row" style="margin-bottom:0"><input id="eqM" inputmode="decimal" autocomplete="off" aria-label="Montant" placeholder="Combien tu donnes ?" value="${o>0&&!T?String(o).replace('.',','):''}"><button class="main" data-a="cash" data-id="${i}">J’ai donné</button></div><p class="note" id="eqMm" role="status"></p></div>`}}
   const p=per(i)||me(),s=p.job==='s',w=(s?C.sentW:C.wait)[i]||0,owe=r2(holds(C,p)-w),S=stockers(),t=s?null:takerOf(),to=t?role===t.id?'à te donner':'à donner à '+t.name:role?'à donner à '+chefN():'à te donner';
   return `<div class="k hero"><b>${eur(Math.abs(owe))}</b><small>${owe<0?'donnés en trop':esc(to)}</small>${w?`<small class="wt">${eur(w)} en attente de confirmation</small>`:''}${owe>0&&self&&!s&&S.length>1?`<div class="chips" style="justify-content:center;margin-top:12px">${S.map(x=>`<button data-a="rc" data-id="${x.id}" aria-pressed="${x.id===t.id}">${esc(x.name)}</button>`).join('')}</div>`:''}${owe>0&&(self||!role)?`<div class="row" style="margin-bottom:0"><input id="eqM" inputmode="decimal" autocomplete="off" aria-label="Montant" value="${(owe%1?owe.toFixed(2):String(owe)).replace('.',',')}"><button class="main" data-a="cash" data-id="${i}">${role?'J’ai donné':'J’ai reçu'}</button></div><p class="note" id="eqMm" role="status"></p>`:''}</div>`;
 }
@@ -2430,26 +2451,28 @@ rec(C){
   const p=me(),s=p.job==='s',L=drivers(),m=V.m||'give',has=s?C.s:C.l[p.id]||{};
   if(s&&m==='give'&&!L.some(x=>x.id===V.to))V.to=L.length?L[0].id:null;
   const box=!items().length?`<p class="hint">${s?'Commence par ajouter ton premier produit.':'Pas encore de produit. Le '+esc(low(E.jobs.s))+' doit en ajouter un.'}</p>${s?'<button class="main" data-a="new">Ajouter un produit</button>':''}`
-    :(s?segs([['give',E.give],['add',E.add]],m,'mode')+(m==='give'&&L.length>1?`<div class="chips" style="margin-bottom:10px">${L.map(x=>`<button data-a="to" data-id="${x.id}" aria-pressed="${x.id===V.to}">${esc(x.name)}</button>`).join('')}</div>`:''):'<label for="eqIn">Qu’est-ce que tu as vendu ?</label>')+bar(items().some(i=>i.u==='kg')?'Nombre ou poids':'Écris un nombre','Enregistrer','save',has);
+    :(s?segs([['give',E.give],['add',E.add]],m,'mode')+(m==='give'&&L.length>1?`<div class="chips" style="margin-bottom:10px">${L.map(x=>`<button data-a="to" data-id="${x.id}" aria-pressed="${x.id===V.to}">${esc(x.name)}</button>`).join('')}</div>`:''):'<label for="eqIn">J’ai vendu autre chose</label>')+bar(items().some(i=>i.u==='kg')?'Nombre ou poids':'Écris un nombre','Enregistrer','save',has);
   const asks=s?'':newest(e=>e.k==='give'&&e.to===p.id&&e.st==='wait'&&!e.del&&e.lines.some(x=>!x.m)).reverse().map(e=>`<div class="k ask"><label>${esc(pname(e.by))} t’a donné ${esc(say(e.lines.filter(x=>!x.m)))}</label><div class="g"><button class="main" data-a="yes" data-id="${e.id}">Oui, reçu</button><button data-a="no" data-id="${e.id}">Non</button></div></div>`).join('');
   const W=work(p),today=dayOf(Date.now()),head=ttl('Bonjour '+p.name,tagOf(p))+(NET?'<p class="netS big" id="netS"></p>':''),note=`<div class="k">${box}</div>`;
   if(!s){
-    const aim=p.goal||W.avg,n=W.today,nbS=E.ev.filter(e=>!e.del&&e.k==='sale'&&e.by===p.id&&dayOf(e.t)===today&&e.lines.some(x=>!x.m)).length;
-    const T=E.ev.filter(e=>e.k==='order'&&!e.del&&e.to===p.id),cn=e=>'Commande '+(e.no||'')+esc(nCl(e)),wh=e=>e.lines.length?esc(say(e.lines)):'',ce=T.filter(e=>e.st==='road').sort((a,b)=>a.out-b.out),dn=T.filter(e=>e.st==='ok'&&dayOf(e.at)===today).sort((a,b)=>b.at-a.at),dk=V.ad?dn:dn.slice(0,3);
-    const mine=ce.filter(e=>!e.got).map(e=>`<div class="k ask"><label>${esc(pname(e.pb||0))} t’a remis la commande ${e.no||''}${esc(nCl(e))}${wh(e)?' : '+wh(e):''}. Tu l’as bien reçue ?</label><div class="g"><button class="main" data-a="cGot" data-id="${e.id}">Oui, reçue</button><button data-a="cNo" data-id="${e.id}">${V.arm===e.id?'Touche encore : pas reçue':'Non'}</button></div></div>`).join('')
-      +(ce.some(e=>e.got)?`<div class="k"><h2>À livrer : ${ce.filter(e=>e.got).length}</h2>${ce.filter(e=>e.got).map(e=>`<div class="o on2"><span>${cn(e)}<small>${wh(e)}</small>${dayOf(e.out)<today?`<small class="wt">${daysAgo(e.out)===1?'d’hier':'du '+dayName(e.out)}</small>`:''}</span></div><div class="sub2"><button class="pri" data-a="cOk" data-id="${e.id}">Marquer livrée</button></div>`).join('')}<p class="tip">Ces produits sont comptés avec la commande : ne les note pas dans tes ventes.</p></div>`:'')
-      +(dn.length?`<div class="k"><h2>Livrées aujourd’hui : ${dn.length}</h2>${dk.map(e=>`<div class="o ok"><span>${cn(e)}<small>${[wh(e),hour(e.at)].filter(x=>x).join(' · ')}</small></span><button class="go2" data-a="cBack" data-id="${e.id}">Corriger</button></div>`).join('')}${dn.length>3?`<button class="link md" data-a="all" data-v="ad">${V.ad?'Voir moins':'Voir tout : '+dn.length}</button>`:''}</div>`:'');
-    return head+heroC(aim?ring(n/aim,Math.floor(n/aim*100)+' %'):'','Vendu aujourd’hui',eur(n),aim?n>=aim?p.goal?'Objectif atteint, bravo !':'Au-dessus de ta moyenne, bravo !':'Encore '+eur(r2(aim-n))+(p.goal?' pour ton objectif':' pour ta moyenne'):nbS?plural(nbS,'vente'):'Note ta première vente')+cheer(W)+asks+mine+note;
+    const n=W.today,b0=W.before('d').v,g0=p.goal||b0,T=E.ev.filter(e=>e.k==='order'&&!e.del&&e.to===p.id),wh=e=>e.lines.length?esc(say(e.lines)):'',ce=T.filter(e=>e.st==='road').sort((a,b)=>a.out-b.out),dn=T.filter(e=>e.st==='ok'&&dayOf(e.at)===today).sort((a,b)=>b.at-a.at),dk=V.ad?dn:dn.slice(0,3),mq=ce.filter(e=>!e.got);
+    const say0=!g0?n?'Belle journée !':'Note ta<br>première vente':n>=g0?p.goal?'Objectif atteint,<br>bravo !':n>g0?'Nouveau record,<br>bravo !':'Record égalé !':'Encore '+eur(r2(g0-n))+'<br>pour ton '+(p.goal?'objectif':'record');
+    const liv=ce.length?`<div class="k"><h2>À livrer, commandes : ${ce.length}</h2>${ce.map(e=>`<div class="cm"><div class="cl1"><span><b>${esc(nmC(e))}${wh(e)?', '+wh(e):''}</b>${dayOf(e.out)<today?`<small class="wt">${daysAgo(e.out)===1?'d’hier':'du '+dayName(e.out)}</small>`:''}</span>${e.am>0?`<span class="enc"><small>À encaisser</small><b>${eur(e.am)}</b></span>`:e.am===0?'<span class="enc"><small>Rien à encaisser</small></span>':''}</div><button class="main" data-a="cOk" data-id="${e.id}">C’est livré</button></div>`).join('')}${mq.length?V.mq?`<div class="cm"><p style="margin:0 0 8px">Laquelle te manque ?</p><div class="chips">${mq.map(e=>`<button data-a="cMq" data-id="${e.id}">${esc(nmC(e))}</button>`).join('')}<button data-a="cMqX">Aucune</button></div></div>`:'<button class="link md" data-a="cMqO">Il me manque une commande</button>':''}</div>`:'';
+    const w=C.wait[p.id]||0,o=r2(holds(C,p)-w),t=takerOf(),St=stockers(),pot=o>0||w||amOld(p.id)?`<div class="k"><div class="hh"><h2>À rendre au magasin</h2><strong>${eur(Math.max(0,o))}</strong></div>${w?`<p class="tip wt" style="margin:4px 0 8px">${eur(w)} donnés : ${esc(t?t.name:chefN())} doit confirmer</p>`:''}${o>0&&St.length>1?`<div class="chips" style="margin:8px 0">${St.map(x=>`<button data-a="rc" data-id="${x.id}" aria-pressed="${x.id===t.id}">${esc(x.name)}</button>`).join('')}</div>`:''}${o>0?`<button class="main" data-a="cashT" data-id="${p.id}" style="margin-top:10px">J’ai tout donné à ${esc(t?t.name:chefN())}</button>`:''}${o>0||amOld(p.id)?'<button class="link md" data-a="go" data-v="hist">Un autre montant</button>':''}<p class="note" id="eqMm" role="status"></p></div>`:'';
+    return head+hero3('Vendu aujourd’hui',eur(n),say0,W)+asks+liv+note+pot
+      +(dn.length?`<div class="k"><h2>Livrées aujourd’hui : ${dn.length}</h2>${dk.map(e=>`<div class="o ok"><span>${esc(nmC(e))}<small>${[wh(e),hour(e.at)].filter(x=>x).join(' · ')}</small></span><button class="go2" data-a="cBack" data-id="${e.id}">Corriger</button></div>`).join('')}${dn.length>3?`<button class="link md" data-a="all" data-v="ad">${V.ad?'Voir moins':'Voir tout : '+dn.length}</button>`:''}</div>`:'');
   }
   const O=E.ev.filter(e=>e.k==='order'&&!e.del),cmd=O.filter(e=>e.st==='wait').sort((a,b)=>a.t-b.t),rd=O.filter(e=>e.st==='road').sort((a,b)=>a.out-b.out),ok=O.filter(e=>sent(e)&&dayOf(atK(e))===today).sort((a,b)=>atK(b)-atK(a)),n=ok.length,all=n+cmd.length+rd.length,Dr=drivers(),lowS=items().length?stockState(C).filter(x=>x.low):[];
   const giv=newest(e=>e.k==='give'&&e.by===p.id&&!e.del&&(e.st==='no'||e.st==='wait')&&dayOf(e.t)===today&&e.lines.some(x=>!x.m)).sort((a,b)=>(b.st==='no')-(a.st==='no'));
   const cut=(L,k)=>V[k]?L:L.slice(0,3),more=(L,k)=>L.length>3?`<button class="link md" data-a="all" data-v="${k}">${V[k]?'Voir moins':'Voir tout : '+L.length}</button>`:'',what=e=>e.lines.length?esc(say(e.lines)):'';
-  const mny=E.ev.filter(e=>e.k==='cash'&&e.rc===p.id&&e.st==='wait'&&!e.del).map(askM).join(''),hold=holds(C,p);
-  return head+heroC(all?ring(n/all,n+'/'+all):'','Commandes du jour',all?plural(n,'livrée'):'Aucune',all?cmd.length+rd.length?[cmd.length?nb(cmd.length)+' à préparer':'',rd.length?nb(rd.length)+' en livraison':''].filter(x=>x).join(', '):'Tout est livré, bravo !':'Elles arrivent ici toutes seules')+cheer(W)+mny
-    +(cmd.length?`<div class="k"><h2>À préparer : ${cmd.length}</h2>${cut(cmd,'aw').map(e=>`<div class="o on2"><span>Commande ${e.no||''}${esc(nCl(e))}<small${e.lines.length?'':' class="wt"'}>${what(e)||'Produits à préciser : demande à '+esc(chefN())}</small>${e.nr?`<small class="no">${esc(pname(e.nr))} dit ne pas l’avoir reçue</small>`:''}${dayOf(e.t)<today?`<small class="wt">${daysAgo(e.t)===1?'d’hier':'du '+dayName(e.t)}</small>`:''}</span></div>${V.cq===e.id?`<p class="tip" style="margin:0 0 6px">À qui tu la remets ?</p><div class="sub2 wr">${Dr.map(x=>`<button class="pri" data-a="cGo" data-to="${x.id}" data-id="${e.id}">${esc(x.name)}</button>`).join('')}<button class="sm" data-a="cX">Annuler</button></div>`:`<div class="sub2"><button class="pri" data-a="cGo" data-id="${e.id}">Remettre au livreur</button></div>`}${V.ce&&V.ce[0]===e.id?`<p class="no blk" role="alert">${esc(V.ce[1])}</p>`:''}`).join('')}${more(cmd,'aw')}${shortT()&&!V.ce?`<p class="wt" style="margin:10px 0 0">${esc(shortT())}</p>`:''}<p class="tip">Le stock baisse à la remise au livreur : ne le note pas en plus.</p></div>`:'')
-    +(rd.length?`<div class="k"><h2>En livraison : ${rd.length}</h2>${cut(rd,'ar').map(e=>`<div class="o"><span>Commande ${e.no||''}${esc(nCl(e))}<small>${what(e)}</small><small class="${e.got||!e.to?'yes':'wt'}">${e.to?esc(pname(e.to))+(e.got?', reçue à '+hour(e.got):', pas encore confirmée'):'Avec '+esc(chefN())}</small></span><button class="go2" data-a="cBack" data-id="${e.id}">Corriger</button></div>`).join('')}${more(rd,'ar')}</div>`:'')
-    +note+(hold?purse(C,p.id,true):'')+(giv.length?`<button class="k lk2" data-a="go" data-v="stats">${TRK}<span>Donné aujourd’hui${giv.slice(0,4).map(e=>`<small class="${e.st==='no'?'no':'wt'}">${e.st==='no'?'Refusé par '+esc(byWho(e.to)):'En attente '+esc(ofWho(e.to))} : ${esc(say(e.lines.filter(x=>!x.m)))}</small>`).join('')}</span>${GO}</button>`:'')+(lowS.length?`<button class="k lk2" data-a="go" data-v="hist">${BOX}<span>Bientôt fini<small class="wt">${esc(lowS.slice(0,4).map(x=>x.i.name).join(', '))}${lowS.length>4?'…':''}</small></span>${GO}</button>`:'')
-    +(n?`<div class="k"><h2>Déjà livrées : ${n}</h2>${cut(ok,'ad').map(e=>`<div class="o ok"><span>Commande ${e.no||''}<small>${[what(e),hour(e.at)].filter(x=>x).join(' · ')}</small></span><i aria-label="Livrée">✓</i></div>`).join('')}${more(ok,'ad')}</div>`:'');
+  const mny=E.ev.filter(e=>e.k==='cash'&&e.rc===p.id&&e.st==='wait'&&!e.del),hold=holds(C,p),sw=C.sentW[p.id]||0,o1=r2(hold-sw),nv=rd.filter(isBag),ch=rd.filter(e=>!isBag(e)),D0=Dr.length===1?Dr[0]:null,chT=D0&&ch.every(e=>e.to===D0.id)?'Chez '+esc(D0.name)+', commandes : ':'En livraison, commandes : ';
+  const old=t=>dayOf(t)<today?`<small class="wt">${daysAgo(t)===1?'d’hier':'du '+dayName(t)}</small>`:'';
+  return head+hero3('Livrées aujourd’hui',nb(n),(cmd.length+nv.length?nb(cmd.length+nv.length)+(cmd.length+nv.length>1?' nouvelles':' nouvelle'):all?'Tout est donné':'Les commandes')+'<br>'+(ch.length?nb(ch.length)+(D0&&chT[0]==='C'?' chez '+esc(D0.name):' en livraison'):all?'':'arrivent ici'),W)
+    +(cmd.length+nv.length?`<div class="k"><h2>Nouvelles commandes : ${cmd.length+nv.length}</h2>${cut(cmd,'aw').map(e=>`<div class="cm"><div class="cl1"><span><b>${esc(nmC(e))}${what(e)?', '+what(e):''}</b>${what(e)?'':'<small class="wt">Produits à préciser : demande à '+esc(chefN())+'</small>'}${e.nr?`<small class="no">${esc(pname(e.nr))} ne l’a pas</small>`:''}${old(e.t)}</span></div>${V.cq===e.id?`<p class="tip" style="margin:8px 0 6px">À qui tu la donnes ?</p><div class="chips">${Dr.map(x=>`<button data-a="cGo" data-to="${x.id}" data-id="${e.id}">${esc(x.name)}</button>`).join('')}<button data-a="cX">Annuler</button></div>`:`<button class="main" data-a="cGo" data-id="${e.id}">${D0?'Donner à '+esc(D0.name):Dr.length?'Donner au livreur':'Mettre en livraison'}</button>`}${V.ce&&V.ce[0]===e.id?`<p class="no blk" role="alert" style="margin-top:8px">${esc(V.ce[1])}</p>`:''}</div>`).join('')}${more(cmd,'aw')}${cut(nv,'an').map(e=>`<div class="cm"><div class="cl1"><span><b>${esc(nmC(e))}, ${what(e)}</b><small class="yes">✓ ${esc(pname(e.to))} l’a déjà sur lui</small></span><button class="ad" data-a="cMore" data-id="${e.id}" aria-label="Donner quand même à ${esc(pname(e.to))}">+ Donner</button></div>${V.ce&&V.ce[0]===e.id?`<p class="no blk" role="alert" style="margin-top:8px">${esc(V.ce[1])}</p>`:''}</div>`).join('')}${more(nv,'an')}${shortT()&&!V.ce?`<p class="wt" style="margin:10px 0 0">${esc(shortT())}</p>`:''}</div>`:'')
+    +(ch.length?`<div class="k"><h2>${chT}${ch.length}</h2>${cut(ch,'ar').map(e=>`<div class="cm ln"><button class="cl1" data-a="fxT" data-id="${e.id}" aria-expanded="${V.fx===e.id}"><span><b>${esc(nmC(e))}${what(e)?', '+what(e):''}</b>${chT[0]==='C'?'':`<small>${e.to?esc(pname(e.to)):'Avec '+esc(chefN())}</small>`}${old(e.out)}</span>${e.am>0?`<span>${eur(e.am)}</span>`:''}</button>${V.fx===e.id?`<div class="sub2" style="margin-top:8px"><button class="go2" data-a="cBack" data-id="${e.id}">Reprendre cette commande</button></div>`:''}</div>`).join('')}${more(ch,'ar')}</div>`:'')
+    +(hold||mny.length||sw?`<div class="k"><div class="hh"><h2>Dans le pot</h2><strong>${eur(o1)}</strong></div>${mny.map(e=>`<div class="cm"><b>${esc(pname(e.to))} te donne ${eur(e.v)}</b><div class="g" style="margin-top:8px"><button class="main" style="margin:0" data-a="yes" data-id="${e.id}">Je les ai</button><button data-a="no" data-id="${e.id}">Non</button></div></div>`).join('')}${sw?`<p class="tip wt" style="margin:6px 0 0">${eur(sw)} donnés : ${esc(chefN())} doit confirmer</p>`:''}${o1>0?V.pg?`<div class="row" style="margin:10px 0 0"><input id="eqM" inputmode="decimal" autocomplete="off" aria-label="Montant" value="${n1(o1,1)}"><button class="main" data-a="cash" data-id="${p.id}">J’ai donné</button></div>`:`<button class="link md" data-a="pgO">${esc(chefN())} prend l’argent</button>`:''}<p class="note" id="eqMm" role="status"></p></div>`:'')
+    +note+(giv.length?`<button class="k lk2" data-a="go" data-v="stats">${TRK}<span>Donné aujourd’hui${giv.slice(0,4).map(e=>`<small class="${e.st==='no'?'no':'wt'}">${e.st==='no'?'Refusé par '+esc(byWho(e.to)):'En attente '+esc(ofWho(e.to))} : ${esc(say(e.lines.filter(x=>!x.m)))}</small>`).join('')}</span>${GO}</button>`:'')+(lowS.length?`<button class="k lk2" data-a="go" data-v="hist">${BOX}<span>Bientôt fini<small class="wt">${esc(lowS.slice(0,4).map(x=>x.i.name).join(', '))}${lowS.length>4?'…':''}</small></span>${GO}</button>`:'')
+    +(n?`<div class="k"><h2>Déjà livrées : ${n}</h2>${cut(ok,'ad').map(e=>`<div class="o ok"><span>${esc(nmC(e))}<small>${[what(e),hour(e.at)].filter(x=>x).join(' · ')}</small></span><i aria-label="Livrée">✓</i></div>`).join('')}${more(ok,'ad')}</div>`:'');
 },
 stock(C){
   const t=V.tab||'p';let h=ttl('Mon stock',tagOf(me()),!role)+segs([['p','Produits'],['h','Historique'],['c','Compter']],t,'tab');
@@ -2580,8 +2603,7 @@ jours(C){
     +(L.length>max?`<button class="link md" data-a="jrM">Voir plus</button>`:'');
 },
 todo(){
-  const a=chAsk(),D=drivers(),A=autoL().filter(x=>!x.u&&x.t>Date.now()-3*864e5).map(x=>[x,E.ev.find(e=>e.id===x.id)]).filter(x=>x[1]&&x[1].lines),Q=orders.filter(o=>o.fr===undefined&&o.date>=plusD(dayOf(Date.now()),-2)).map(o=>[o,promoOf(o)]).filter(x=>x[1]&&x[1].S.length).slice(-4);let h='';
-  if(a.length&&D.length)h+=`<div class="qs prq"><p>${plural(a.length,'commande')} ${a.length>1?'livrées':'livrée'}, ${eur(sum(a))}. Qui a l’argent ?</p><div class="chips">${D.map(x=>`<button data-a="chA" data-id="${x.id}">${esc(x.name)}</button>`).join('')}<button data-a="chA">Moi</button>${a.length>1?'<button data-a="chL">Une par une</button>':''}</div></div>`;
+  const A=autoL().filter(x=>!x.u&&x.t>Date.now()-3*864e5).map(x=>[x,E.ev.find(e=>e.id===x.id)]).filter(x=>x[1]&&x[1].lines),Q=orders.filter(o=>o.fr===undefined&&o.date>=plusD(dayOf(Date.now()),-2)).map(o=>[o,promoOf(o)]).filter(x=>x[1]&&x[1].S.length).slice(-4);let h='';
   Q.forEach(([o,f])=>{h+=`<div class="qs prq"><p>${esc(who(o))} : ${esc(promoQ(f)).replace('Tu offres quoi','Tu as offert quoi')}</p><div class="chips">${f.S.map((x,i)=>`<button data-a="prS" data-id="${o.id}" data-i="${i}">${esc(frT(x.F))}</button>`).join('')}<button data-a="prS" data-id="${o.id}" data-i="-1">Juste une remise</button></div></div>`});
   return (h?`<div class="k"><h2>À compléter</h2>${h}</div>`:'')+(A.length?`<div class="k"><h2>Réglé tout seul</h2>${A.slice(-5).reverse().map(([x,e])=>`<div class="o"><span>${x.k==='dup'?'Déjà dans tes commandes : compté une seule fois':'Réception confirmée'}<small>${esc(pname(x.k==='dup'?e.by:e.to))} : ${esc(say(e.lines))}${x.k==='dup'?', '+eur(tot(e.lines.map(y=>y.v||0))):''}</small></span><button class="go2" data-a="auB" data-id="${e.id}">Remettre</button></div>`).join('')}<button class="link md" data-a="auK">C’est vu</button></div>`:'');
 },
@@ -2716,7 +2738,7 @@ function doubtE(k,L,e){
   if(E.ev.some(x=>!x.del&&x.k===k&&x.by===e.by&&x.to===e.to&&n-x.t<3e5&&x.lines&&canon(x.lines.map(y=>[y.p,y.n,y.m||'']))===kk))return['Tu viens déjà de noter exactement la même chose. Tu le notes une 2e fois ?','Oui, une 2e fois'];
   if(k==='give'){
     const o=e.to&&E.ev.find(x=>x.k==='order'&&!x.del&&(x.st==='wait'||x.st==='road')&&(!x.to||x.to===e.to)&&canon(Object.entries(x.lines.reduce((a,y)=>{a[y.p]=r3((a[y.p]||0)+y.n);return a},{})).sort())===canon(Object.entries(N).sort()));
-    if(o)return[o.st==='road'?'C’est la commande '+(o.no||'')+' ? Elle est déjà remise, le stock a déjà baissé.':'C’est la commande '+(o.no||'')+' ? Touche plutôt « Remettre au livreur » plus haut, sinon le stock baisse 2 fois.','Non, c’est en plus'];
+    if(o)return[o.st==='road'?'C’est la commande '+(o.no||'')+' ? Elle est déjà remise, le stock a déjà baissé.':'C’est la commande '+(o.no||'')+' ? Touche plutôt « Donner » plus haut, sinon le stock baisse 2 fois.','Non, c’est en plus'];
     const s=Object.keys(N).filter(p=>kept1(p)&&N[p]>Math.max(0,C.s[p]||0));if(s.length)return['Il n’y a que '+s.map(p=>qt(p,Math.max(0,C.s[p]||0))+' '+item(p).name).join(', ')+' en stock.','Noter quand même'];
   }
   if(k==='add')for(const p in N){const M=Math.max(0,...E.ev.filter(x=>!x.del&&x.k==='add').flatMap(x=>x.lines.filter(y=>y.p===p&&!y.m).map(y=>y.n)));if(M&&N[p]>=M*10)return[qt(p,N[p])+' '+item(p).name+' ? D’habitude, c’est '+qt(p,M)+' au plus.']}
@@ -2742,7 +2764,9 @@ const lastEmo=s=>{s=s.trim();if(!s)return'';const a=window.Intl&&Intl.Segmenter?
 const again1=id=>()=>{const x=E.ev.find(q=>q.id===id);if(x){x.st='wait';delete x.at;x.n=(x.fix||[]).length;saveE();show(1)}};
 const ACT={
   cGo(d){const D=drivers(),to=d.to||(D.length===1?D[0].id:'');V.cq=null;V.ce=null;const e=evOf(d.id);if(!to&&D.length>1&&e&&e.st==='wait'&&!lackT(e)&&e.lines.length){V.cq=d.id;return keepIn(0)}stepSay(d.id,'go',to,no=>{V.ce=no?[d.id,no]:null;keepIn(0)})},
-  cX(){V.cq=null;keepIn(0)},cGot(d){stepSay(d.id,'got',0,()=>keepIn(0))},cOk(d){stepSay(d.id,'ok',0,()=>keepIn(0))},cBack(d){stepSay(d.id,'back',0,()=>keepIn(0))},
+  cX(){V.cq=null;keepIn(0)},cMqO(){V.mq=1;keepIn(0)},cMqX(){V.mq=0;keepIn(0)},cMq(d){V.mq=0;stepSay(d.id,'no',0,()=>keepIn(0))},fxT(d){V.fx=V.fx===d.id?null:d.id;keepIn(0)},pgO(){V.pg=1;keepIn(0)},
+  cMore(d){const e=evOf(d.id);if(!e||!isBag(e)||e.st!=='road')return;const to=e.to,no=lackT(e);if(no){V.ce=[d.id,no];return keepIn(0)}V.ce=null;stepTo(d.id,'back');stepTo(d.id,'go',to);keepIn(0);offer('Donnée à '+pname(to)+'. Le stock a baissé.',()=>{},'OK')},
+  cashT(d){const C=calc(),p=per(d.id),v=r2(holds(C,p)-(C.wait[d.id]||0)),t=takerOf();if(!(v>0))return;put({id:uid(),t:Date.now(),by:me().id,k:'cash',to:d.id,v,st:'wait',...(t&&{rc:t.id}),...asBoss()},'Enregistré.','eqMm')},cGot(d){stepSay(d.id,'got',0,()=>keepIn(0))},cOk(d){stepSay(d.id,'ok',0,()=>keepIn(0))},cBack(d){stepSay(d.id,'back',0,()=>keepIn(0))},
   cNo(d){if(V.arm!==d.id){V.arm=d.id;return keepIn(0)}V.arm=null;stepSay(d.id,'no',0,()=>keepIn(0))},
   jrM(){V.max=(V.max||7)+14;show(1)},go:d=>go(d.v),see(d){trail.push(V);V={v:d.v,id:d.id,...(d.p&&{p:d.p})};draw(1)},back(){if(!trail.length&&V.v==='team')return go('opt');if(!trail.length&&V.from)return go(V.from);V=trail.pop()||{v:role?'rec':'over'};V.arm=V.ed=null;draw(1)},
   new(){trail.push(V);V={v:'form'};draw(1)},
@@ -2776,8 +2800,6 @@ const ACT={
   rgBack(d){const e=E.ev.find(x=>x.id===d.id);if(!e||e.st!=='no')return;const a=e.at;e.st='wait';delete e.at;rgEnd('C’est redemandé.',()=>{e.st='no';if(a)e.at=a})},
   auB(d){const A=autoL(),a=A.find(x=>x.id===d.id),e=E.ev.find(x=>x.id===d.id);if(!a||!e)return;a.u=1;set('auto',JSON.stringify(A));if(a.k==='dup'){delete e.del;const s=seenDel();s.delete(e.id);set('vudel',JSON.stringify([...s]))}else{e.st='wait';delete e.at}saveE();keepIn(0)},
   auK(){const A=autoL();A.forEach(x=>x.u=1);set('auto',JSON.stringify(A));keepIn(0)},
-  chA(d){reread();const v=d.id||0,L=new Set(chAsk().map(o=>o.id)),n=L.size;orders.forEach(o=>{if(L.has(o.id))o.ch=v});persist();render();keepIn(0);offer(v?'Noté : '+pname(v)+' a l’argent.':'Noté : c’est toi qui as l’argent.',()=>{reread();orders.forEach(o=>{if(L.has(o.id))delete o.ch});persist();render();show(1)})},
-  chL(){go('liv')},
   prS(d){const o=orders.find(x=>String(x.id)===d.id),f=o&&promoOf(o);if(f)setFr(o,d.i==='-1'?0:f.S[+d.i].F)},
   cashA(d){const p=per(d.id),C=calc(),v=p?r2(holds(C,p)-((p.job==='s'?C.sentW:C.wait)[p.id]||0)):0;if(!(v>0))return;const e={id:uid(),t:Date.now(),by:0,k:p.job==='s'?'pay':'cash',to:p.id,v,st:'ok'};E.ev.push(e);saveE();keepIn(0);offer(eur(v)+' reçus de '+p.name+'.',()=>{const x=E.ev.find(q=>q.id===e.id);if(x){x.del=Date.now();markDel([x.id]);saveE();show(1)}})},
   rgEd(d){V.ed=V.ed===d.id?null:d.id;V.arm=null;keepIn(0)},
@@ -2798,7 +2820,7 @@ const ACT={
   },
   cash(d){
     const v=eq_money($('eqM').value),C=calc(),p=per(d.id),s=p.job==='s',owe=r2(holds(C,p)-(s?C.sentW:C.wait)[d.id]),t=role&&!s?takerOf():null;
-    if(!(v>0))return $('eqMm').textContent=v===0||!$('eqM').value.trim()?'Écris un montant.':'Vérifie le montant : écris par exemple 1000 ou 12,50.';if(v>owe&&!(role&&!s&&E.ev.some(e=>e.k==='order'&&!e.del&&e.st==='ok'&&e.to===p.id)))return $('eqMm').textContent='C’est plus que ce qui reste : '+eur(owe)+'.';
+    if(!(v>0))return $('eqMm').textContent=v===0||!$('eqM').value.trim()?'Écris un montant.':'Vérifie le montant : écris par exemple 1000 ou 12,50.';if(v>owe&&!(role&&!s&&amOld(p.id)))return $('eqMm').textContent='C’est plus que ce qui reste : '+eur(owe)+'.';
     put({id:uid(),t:Date.now(),by:me().id,k:s?'pay':'cash',to:d.id,v,st:role?'wait':'ok',...(t&&{rc:t.id}),...asBoss()},'Enregistré.','eqMm');
   },
   rc(d){set('rc',d.id);draw()},
@@ -3311,8 +3333,8 @@ function whenOf(s){
 const HOW=[
 ['commande nouvelle noter enregistrer ajouter client achete vente vendre prendre','Noter une commande','Sur l’accueil : écris le client, touche les produits, puis « Enregistrer, c’est livré ». Le montant se calcule tout seul.',()=>go('home'),'b'],
 ['pas encore livre livraison attente precommande reserver plus tard preparer','Noter une commande à livrer plus tard','Remplis la commande, puis touche « Pas encore livré ». Elle attend dans « À livrer », à l’étape « À préparer ». Ton stockeur la voit sans le nom ni le prix.',()=>go('home'),'b'],
-['livre livree livrer marquer dire remise remettre livreur preparer etape','Suivre une livraison','Accueil, « À livrer ». Trois étapes : « Remettre au livreur » (le stock baisse), le livreur confirme, puis « Marquer livrée » (elle entre dans tes ventes). « Corriger » revient d’une étape.',()=>go('liv'),'b'],
-['paye pas credit dette doit doivent plus tard payer partie acompte avance rembourser','Un client n’a pas payé, ou une partie','Dans « À livrer », en bas : « On te doit ». Touche le client pour noter une partie, ou « Payé » quand tout est réglé. Pour une commande déjà notée : Clients, son nom, la commande, « Pas encore payé ».',()=>go('liv'),'b'],
+['livre livree livrer marquer dire remise remettre livreur preparer etape','Suivre une livraison','Accueil, « À livrer ». Le stockeur touche « Donner » (le stock baisse), puis le livreur touche « C’est livré » (elle entre dans tes ventes). « Corriger » revient d’une étape.',()=>go('liv'),'b'],
+['paye pas credit dette doit doivent plus tard payer partie acompte avance rembourser','Un client n’a pas payé, ou une partie','Dans « À livrer », en bas : « On te doit ». Touche le client pour noter une partie, ou « Payé » quand tout est réglé. Pour une commande déjà notée : Clients, son nom, la commande, « Pas encore payé ». Tu ne vois pas ces boutons ? Allume « Mes clients peuvent payer plus tard » dans Réglages.',()=>go('liv'),'b'],
 ['relancer relance rappel message whatsapp sms client doit','Relancer un client','Dans « On te doit », touche son nom : un message est prêt pour WhatsApp ou SMS.',()=>go('liv'),'b'],
 ['corriger modifier changer erreur trompe commande montant date fausse faux','Corriger une commande','Clients, le nom, la commande, puis « Corriger » : change le prix ou les produits, le stock et l’argent suivent tout seuls. Pas livrée du tout ? « Pas livrée finalement ».',()=>go('liv'),'b'],
 ['effacer supprimer enlever annuler commande vente changer corriger','Changer ou effacer une commande livrée','Pour changer : Clients, le nom, la commande, « Corriger ». Pour l’effacer : « Pas livrée finalement », puis dans « À livrer », « Corriger », « Changer » et « Enlever ». Le stock revient.',()=>go('hist'),'b'],
@@ -3330,7 +3352,7 @@ const HOW=[
 ['equipe employe personne ajouter embaucher nouveau livreur stockeur','Ajouter quelqu’un dans l’équipe','Réglages, « Mon équipe », « Ajouter une personne ». Ensuite, « Donner un accès » crée son identifiant et son code.',()=>$('equipe').click(),'b'],
 ['acces code identifiant donner livreur stockeur employe connexion mot passe perdu oublie nouveau','Donner ou refaire un code à un employé','Réglages, « Mon équipe », touche la personne, « Donner un accès ». Le code s’affiche une seule fois. S’il le perd, refais-en un.',()=>$('equipe').click(),'b'],
 ['supprimer couper acces retirer virer enlever personne employe partir licencier bloquer','Couper l’accès de quelqu’un','Réglages, « Mon équipe », la personne, « Couper son accès ». Son appli se ferme.',()=>$('equipe').click(),'b'],
-['voir voit voient equipe employe prive secret montre chiffres clients securite numeros','Ce que ton équipe voit','Jamais tes clients (sauf le prénom, si tu l’allumes dans Réglages), tes montants de commande, tes prix d’achat, ton bénéfice ni ton compte. Le stockeur voit les produits à préparer, le livreur son stock, ses ventes et les commandes qu’on lui remet (numéro et produits), et chacun sa paie.',()=>$('equipe').click(),'b'],
+['voir voit voient equipe employe prive secret montre chiffres clients securite numeros','Ce que ton équipe voit','Jamais tes clients (sauf le prénom, si tu l’allumes dans Réglages), ton chiffre, tes prix d’achat, ton bénéfice ni ton compte. Le stockeur voit les produits à préparer, le livreur son stock, ses ventes et les commandes qu’on lui remet (numéro et produits), et chacun sa paie.',()=>$('equipe').click(),'b'],
 ['verifier securite tester regles firebase pirater','Vérifier la sécurité','Réglages, « Mon équipe », « Vérifier la sécurité » : l’appli essaie de tricher avec de faux comptes et te dit si tout est bloqué.',()=>$('equipe').click(),'b'],
 ['paie payer regler employe salaire comment decider pourcentage commission','Régler la paie de quelqu’un','Équipe, « Paie de l’équipe », la personne, puis « Régler sa paie ». Tu peux l’écrire comme tu parles : « 20 € par jour et 10 % sur le comté ».',()=>{go('crew');ACT.see({v:'paie'})},'b'],
 ['confirmer journee paie valider jour travail','Confirmer les journées','Équipe, « Paie de l’équipe », la personne : « Tout confirmer », ou touche une journée pour corriger son montant. Il voit la raison.',()=>{go('crew');ACT.see({v:'paie'})},'b'],
@@ -3361,8 +3383,8 @@ const HOW=[
 ['donner livreur produits stock baisse sortir','Donner des produits au livreur','Pour ce qui n’est pas une commande. Accueil : choisis « '+'Je donne'+' », écris le nombre, touche le produit, puis « Enregistrer ». Le livreur confirme.',()=>go('home'),'s'],
 ['ajouter stock recu arrivage livraison monter','Ajouter du stock','Accueil : choisis « J’ajoute », écris le nombre, touche le produit, puis « Enregistrer ».',()=>go('home'),'s'],
 ['compter stock inventaire vrai recompter','Compter le stock','Page Stock, « Compter » : écris ce que tu vois vraiment. L’appli montre s’il manque quelque chose.',()=>go('hist'),'s'],
-['livre commande preparer livrer fini dire remettre livreur','Remettre une commande au livreur','Accueil : « Remettre au livreur ». Le stock baisse tout seul. Le livreur confirme, puis c’est lui qui la marque livrée. Une erreur ? « Corriger ».',()=>go('home'),'s'],
-['livre commande livrer livree marquer dire recue','Livrer une commande','Accueil : « Oui, reçue », puis « Marquer livrée » une fois chez le client. Une erreur ? « Corriger ».',()=>go('home'),'l'],
+['livre commande preparer livrer fini dire remettre livreur','Remettre une commande au livreur','Accueil : « Donner ». Le stock baisse tout seul. Si le livreur a déjà les produits sur lui, tu n’as rien à faire. Une erreur ? Touche la commande, puis « Reprendre ».',()=>go('home'),'s'],
+['livre commande livrer livree marquer dire recue','Livrer une commande','Accueil : « C’est livré » une fois chez le client. Il t’en manque une ? « Il me manque une commande ». Une erreur ? « Corriger ».',()=>go('home'),'l'],
 ['argent donner remettre recu livreur','L’argent','Quand le livreur te donne de l’argent, confirme avec « Oui, reçu ». Ensuite, page « Sur moi » de ton accueil : « J’ai donné ».',()=>go('home'),'s'],
 ['corriger erreur trompe modifier supprimer effacer ligne annuler','Corriger une erreur','Page Activité, « Ce que j’ai noté » : touche la ligne pour la corriger ou la supprimer.',()=>go('stats'),'ls'],
 ['paie paye gagne salaire compte comment calcule argent toucher','Comment je suis payé','Page Compte, « Comment je suis payé ». Une journée est « En cours », puis « Confirmé ».',()=>{if(payOn(role)){go('crew');V.how=true;draw()}else go('home')},'ls'],
@@ -4269,7 +4291,7 @@ function safe(p,o){
     if(!e.lines.length&&o.k!=='order')return null}
   if(o.to!=null)e.to=o.to;if(['wait','ok','no'].includes(o.st)||o.k==='order'&&o.st==='road')e.st=o.st;
   if(o.boss===1)e.boss=1;for(const k of ['at','del','n','no'])if(Number.isFinite(o[k]))e[k]=o[k];
-  if(o.k==='order'){if(typeof o.cl==='string'&&o.cl&&!/\d{3}/.test(o.cl))e.cl=txt(o.cl,24);for(const k of ['out','got'])if(Number.isFinite(o[k]))e[k]=o[k];for(const k of ['pb','db','nr'])if(o[k]===0||typeof o[k]==='string'&&ID.test(o[k]))e[k]=o[k]}
+  if(o.k==='order'){if(o.bg===1)e.bg=1;if(Number.isFinite(o.am)&&o.am>=0)e.am=r2(o.am);if(typeof o.cl==='string'&&o.cl&&!/\d{3}/.test(o.cl))e.cl=txt(o.cl,24);for(const k of ['out','got'])if(Number.isFinite(o[k]))e[k]=o[k];for(const k of ['pb','db','nr'])if(o[k]===0||typeof o[k]==='string'&&ID.test(o[k]))e[k]=o[k]}
   if(Array.isArray(o.fix)&&o.fix.length)e.fix=o.fix.slice(0,50).map(f=>({t:N(f.t),by:f.by===0||ID.test(f.by)?f.by:0,x:txt(f.x,300)}));
   return e;
 }
@@ -4330,7 +4352,7 @@ function newsOf(a,e){
       if(turn('road'))return['↩️',n+' : pas livrée finalement',L,Lv];
       if(turn('wait')&&e.nr)return['⚠️',nm(e.nr)+' n’a pas reçu la commande '+(e.no||''),'Elle revient « À préparer ».',Lv];
       return null}
-    if(m.job==='l')return e.to===m.id&&!e.del&&e.st==='road'&&!e.got&&(!a||a.out!==e.out||canon(a.lines)!==canon(e.lines))?['🛵',n+' à livrer',(L?L+' · ':'')+'touche pour confirmer',H]:null;
+    if(m.job==='l')return e.to===m.id&&!e.del&&e.st==='road'&&!e.got&&(!a||a.out!==e.out||canon(a.lines)!==canon(e.lines))?['🛵',n+' à livrer',(L?L+' · ':'')+'touche pour voir',H]:null;
     if(born&&e.st==='wait')return['🧺','Nouvelle commande à préparer',n+(L?' : '+L:''),H];
     if(a&&e.del&&!a.del&&a.st!=='ok')return['✖️',n+' annulée','Ne la prépare plus.',H];
     if(!had)return null;
