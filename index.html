@@ -1776,7 +1776,7 @@ const newId=()=>{let id=Date.now();while(orders.some(o=>o.id===id))id++;return i
 $('save').onclick=()=>{
   reread();const f=readForm();if(!f||askF(f,!fixing,'save'))return;if(fixing)return saveFix(f);const {tel,name,lines}=f,v=f.amount,id=newId(),pre=lines.length?uid():'';
   orders.push({id,date:Date.now(),ch:0,tel,amount:v,...(name&&{name}),...(pre&&{lines,pre}),...(f.of&&{of:f.of}),...(f.fr!=null&&{fr:f.fr})});
-  const was=typedNow(),ok=persist();if(ok){if(f.keep)prAdd(lines,v,f.fr);gSaved(tel,name);clearForm();if(pre){addEv(pre,lines,Date.now(),'ok',nextNo());saveE()}}render();
+  const was=typedNow(),ok=persist();if(ok){if(f.keep)tr9(()=>prAdd(lines,v,f.fr));tr9(()=>gSaved(tel,name));clearForm();if(pre){addEv(pre,lines,Date.now(),'ok',nextNo());saveE()}}tr9(render);
   $('msg').textContent=ok?'Commande enregistrée. ':'Impossible d’enregistrer sur cet appareil.';
   if(ok){const b=el('button','Annuler',()=>{reread();orders=orders.filter(o=>o.id!==id);const done=persist();if(done){evDel([pre],1);unSaved(tel,name);typeBack(was)}render();$('msg').textContent=done?'Commande annulée. Corrige si tu veux, puis enregistre.':'Impossible d’annuler. Réessaie.'}),
     d=el('button','Pas payé',()=>{reread();const o=orders.find(x=>x.id===id);if(o){o.due=1;o.ch=0;persist();render();$('msg').textContent='Noté dans « On te doit ».'}});b.className=d.className='undo';$('msg').append(b,...(crOn()?[d]:[]));enSoon(pre||id,v,undoH)}
@@ -1785,7 +1785,7 @@ $('later').onclick=()=>{
   reread();const f=readForm();if(!f||askF(f,false,'later'))return;
   const id=uid(),no=nextNo(),t=Date.now(),was=typedNow();waitL.push({id,t,no,tel:f.tel,...(f.name&&{name:f.name}),amount:f.amount,lines:f.lines,...(f.of&&{of:f.of}),...(f.fr!=null&&{fr:f.fr})});
   if(!saveW()){loadW();return $('msg').textContent='Impossible d’enregistrer sur cet appareil.'}if(f.keep)prAdd(f.lines,f.amount,f.fr);
-  addEv(id,f.lines,t,'wait',no);const D1=drivers(),dir=D1.length===1&&bagOk(D1[0].id,f.lines)?D1[0]:null;if(dir)Object.assign(evOf(id),{st:'road',to:dir.id,pb:0,out:t+1,bg:1});saveE();gSaved(f.tel,f.name);clearForm();render();
+  addEv(id,f.lines,t,'wait',no);const D1=drivers(),dir=D1.length===1&&bagOk(D1[0].id,f.lines)?D1[0]:null;if(dir)Object.assign(evOf(id),{st:'road',to:dir.id,pb:0,out:t+1,bg:1});saveE();tr9(()=>gSaved(f.tel,f.name));clearForm();tr9(render);
   $('msg').textContent=dir?'Commande '+no+' pour '+dir.name+' : il a déjà tout sur lui. ':(NET&&!noCmd?'Envoyée en ville':'Notée dans « À livrer »')+' : commande '+no+(f.lines.length?'. ':', produits à préciser. ');
   const b=el('button','Annuler',()=>{rmShut();const x=evOf(id);if(x&&x.st!=='wait'&&!(isBag(x)&&x.st==='road'))return $('msg').textContent='Déjà remise au livreur : va dans « À livrer » pour la corriger.';dropWait(id);unSaved(f.tel,f.name);typeBack(was);render();$('msg').textContent='Commande annulée. Corrige si tu veux, puis enregistre.'});b.className='undo';$('msg').append(b);if(drivers().length&&!rmOf(id))rmOpen(id);enSoon(id,f.amount,undoH);
 };
@@ -2264,7 +2264,8 @@ let clW=0;const clSoon=()=>{clearTimeout(clW);clW=setTimeout(()=>{if(!LOCK()&&cl
 const amOrd=id=>E.ev.reduce((a,e)=>e.k==='order'&&!e.del&&e.st==='ok'&&e.to===id?plus(a,e.am||0):a,0),amOld=id=>E.ev.some(e=>e.k==='order'&&!e.del&&e.st==='ok'&&e.to===id&&e.am==null);
 const nmC=e=>e.cl||'Commande '+(e.no||'');
 const nCl=e=>e.cl?', '+e.cl:'';
-const saveE=()=>{clFix();if(DEMO)keepCat();const ok=set(EKEY,JSON.stringify(E));if(!ok)loadE();else if(!quiet){push();if(NET){pubDir();lotSync();noteSync();fiSync();if(NET.kind==='b')ingest()}}return ok};
+const tr9=f=>{try{return f()}catch(e){try{set('erreur',new Date().toISOString().slice(0,16)+' '+String(e&&e.message).slice(0,160)+' '+String(e&&e.stack||'').slice(0,240))}catch(_){}}};
+const saveE=()=>{tr9(clFix);if(DEMO)keepCat();const ok=set(EKEY,JSON.stringify(E));if(!ok)loadE();else if(!quiet){tr9(push);if(NET){tr9(pubDir);tr9(lotSync);tr9(noteSync);tr9(fiSync);if(NET.kind==='b')tr9(ingest)}}return ok};
 const loadE=()=>{try{const v=JSON.parse(get(EKEY));if(okCrew(v)){E=v;fixE()}}catch(e){}};
 // une autre fenêtre a enregistré : en ligne, chacune reçoit déjà les changements, sauf les prix d'achat
 function otherE(){if(NET){try{const v=JSON.parse(get(EKEY));if(okCrew(v)&&v.cost)E.cost=v.cost}catch(e){}}else loadE();show()}
@@ -4637,14 +4638,14 @@ const keepLocal=()=>{quiet=true;const ok=saveE();quiet=false;return ok};
 let todo=0,busy=false;
 function push(){
   if(!NET||!CLOUD||!live)return;
-  docs().forEach((o,p)=>{
+  docs().forEach((o,p)=>tr9(()=>{
     const j=canon(o),was=last.get(p);if(j===was)return;last.set(p,j);
     const stamp=/^(boxes|stock|commandes|paie)/.test(p);E.un=E.un||{};let job;
     if(!was||E.un[p]==='n'){E.un[p]='n';job=CLOUD.set(p,o,stamp)}
     else{const a=JSON.parse(was),ch={},gone=Object.keys(a).filter(k=>!(k in o));Object.keys(o).forEach(k=>{if(canon(o[k])!==canon(a[k]))ch[k]=o[k]});E.un[p]='c';job=CLOUD.patch(p,ch,gone,stamp)}
     todo++;netUI();
     job.then(()=>{if(E.un)delete E.un[p]},e=>{if(/^(commandes|paie)\//.test(p)&&NET&&NET.kind==='b'&&/permission/.test(String(e&&e.code))){const bad=()=>{if(p[0]==='c')noCmd=true;else noPay=true;last.delete(p);if(E.un)E.un[p]='n'};return p[0]==='c'?CLOUD.get(p).then(d=>{if(!d)return bad();if(E.un)delete E.un[p];take(p,d);keepLocal();settle();told1('Déjà changé sur un autre téléphone.')},bad):bad()}if(E.un)delete E.un[p];return again(p,true)}).then(()=>{todo--;keepLocal();netUI();if(noCmd&&!$('liv').hidden)livDraw()});
-  });
+  }));
   keepLocal();
 }
 // Un changement refusé : on remet ce qu'il y a vraiment en ligne
@@ -4652,7 +4653,7 @@ const told1=t=>{netSay=t;setTimeout(()=>{netSay='';netUI()},15000);show()};
 const again=(p,told)=>{const mine=p[0]==='c'&&evOf(p.split('/')[1]),st=mine&&mine.st;return CLOUD.get(p).then(d=>{take(p,d);keepLocal();if(told)told1(st&&d?st==='road'&&d.st==='wait'?'Refusé : '+chefN()+' doit publier les nouvelles règles.':'Déjà changé sur un autre téléphone.':'Un changement a été refusé.');show()},()=>{if(told&&st&&LOCK()&&NET.job==='l'){E.ev=E.ev.filter(e=>e!==mine);last.delete(p);keepLocal();told1('Cette commande n’est plus chez toi.')}})};
 let netSay='';
 function show(force){
-  if(NET){pubDir();lotSync();noteHear();if(NET.kind==='b'&&live&&E.ge)setTimeout(ingest)}vlDraw();
+  if(NET){tr9(pubDir);tr9(lotSync);tr9(noteHear);if(NET.kind==='b'&&live&&E.ge)setTimeout(ingest)}tr9(vlDraw);
   if($('crew').hidden)return netUI();const a=document.activeElement;
   if(!force&&a&&a.matches('#crew input')&&(a.value||V.v!=='rec')||!force&&['form','team','pers','net','code','payR','op','gift','cal'].includes(V.v)){late=true;return netUI()}
   late=false;const y=scrollY,f=a&&a.id==='eqIn';draw();scrollTo(0,y);if(f&&$('eqIn'))$('eqIn').focus();netUI();
@@ -4732,7 +4733,7 @@ function lowNews(){
 }
 function hear(p,since){
   if(heard.has(p))return;heard.add(p);let first=true;const only=p==='commandes'&&NET.job==='l'?['to',NET.pid]:null,ids=new Set(),known=(since||only)&&(E.cur||{})[p]>0,isE=/^(stock|commandes|boxes)/.test(p)||p.endsWith('/l'),evAt=id=>p.endsWith('/l')?ledOf(p.split('/')[1],id):E.ev.find(x=>x.id===id);
-  subs.push(CLOUD.col(p,since?Math.max(0,((E.cur||{})[p]||0)-5000):null,(list,cache)=>{
+  subs.push(CLOUD.col(p,since?Math.max(0,Math.min(((E.cur||{})[p]||0)-5000,p==='commandes'?Date.now()-3*864e5:Infinity)):null,(list,cache)=>{
     let hit=false;const news=[],tellIt=isE&&!cache&&(!first||known);list.forEach(c=>{
       const q=p+'/'+c.id;if(!ID.test(c.id)||c.id.startsWith('ztest'))return;
       if(only){if(c.gone)ids.delete(c.id);else ids.add(c.id)}
@@ -4763,10 +4764,12 @@ function listen(){
   else{subs.push(CLOUD.doc('members/'+NET.uid,(d,c)=>{if(d?!d.on:!c)kicked()},()=>{}));hear(`paie/${NET.pid}/l`,1);
     subs.push(CLOUD.doc('paie/'+NET.pid,(d,c)=>{const was=E.pay[NET.pid];if(!d&&c)return;take('paie/'+NET.pid,d);const now=E.pay[NET.pid];keepLocal();navUI(me());show();if(!c&&now&&pyK(was)!==pyK(now)&&(now.rules.length||now.lots))notify('💼',was&&(was.rules.length||was.lots)?'Ta paie a changé':'Ta paie est réglée','Touche pour voir comment tu es payé',()=>{go('crew');V.how=true;draw()})},()=>{}));
     if(NET.job==='s'){hear('stock',1);hear('commandes',1)}else{hear(`boxes/${NET.pid}/give`,1);hear(`boxes/${NET.pid}/sale`,1);hear('commandes')}}
-  boxes();dirHear();fiHear();Object.keys(E.un||{}).forEach(p=>{if(E.un[p]==='n')CLOUD.get(p).then(d=>{if(d){delete E.un[p];take(p,d);keepLocal()}else push()},()=>{if(/^(commandes|paie)\//.test(p)&&live)push()});else delete E.un[p]});
+  boxes();tr9(dirHear);tr9(fiHear);if(NET.kind==='b')setTimeout(reSend,4000);Object.keys(E.un||{}).forEach(p=>{if(E.un[p]==='n')CLOUD.get(p).then(d=>{if(d){delete E.un[p];take(p,d);keepLocal()}else push()},()=>{if(/^(commandes|paie)\//.test(p)&&live)push()});else delete E.un[p]});
   netUI();
 }
 let asked=0,holdT=0;const HOLD=new Map();
+// une commande en cours qui n'est jamais arrivée en ligne repart toute seule
+function reSend(){if(!NET||NET.kind!=='b'||!live||!CLOUD||role)return;loadW();waitL.forEach(o=>{if(!evOf(o.id)&&o.lines)addEv(o.id,o.lines,o.t,'wait',o.no)});clFix();const L=E.ev.filter(e=>e.k==='order'&&!e.del&&(e.st==='wait'||e.st==='road')).slice(-60);Promise.all(L.map(e=>CLOUD.get('commandes/'+e.id).then(d=>{if(d)return 0;const p='commandes/'+e.id;last.delete(p);if(E.un)delete E.un[p];return 1},()=>0))).then(r=>{if(r.some(x=>x))noCmd=false;saveE();show()})}
 function check1(){if(!LOCK()||asked)return;asked=1;CLOUD.get('members/'+NET.uid).then(d=>{asked=0;if(!d||!d.on)kicked()},()=>{asked=0})}
 function forget(){aWho=null;setTimeout(wSync);subs.forEach(f=>f());subs=[];noteS.forEach(f=>f());noteS.clear();DR={e:null,r:{},n:{}};saveDR();FI={};saveFI();TI={};saveTI();live=false;last.clear();NET=null;netSay='';set('reseau','');role=null;E=crew0();E.people=[];E.items=[];fixE();keepLocal();CLOUD.signOut().catch(()=>{})}
 function kicked(){const n=chefN();forget();go('join');joinForm();$('jM').textContent='Ton accès a été coupé. Demande à '+n+'.'}
@@ -6049,7 +6052,7 @@ loadTk();render();
 if(role&&$('join').hidden||!$('home').hidden&&E.people.some(p=>!p.off))go('crew');
 // sur téléphone elle reste ouverte en arrière-plan : après 5 minutes d'absence, elle revient aussi sur Équipe, sauf si quelque chose est en train d'être rempli
 let goneT=0;const busy9=()=>cart.length||fixing||editing||editClient||['tel','other'].some(i=>$(i).value.trim())||['SHT','VL','RMK'].some(i=>$(i)&&!$(i).hidden)||/^(INPUT|TEXTAREA|SELECT)$/.test((document.activeElement||{}).tagName);
-document.addEventListener('visibilitychange',()=>{if(document.hidden){goneT=Date.now();return}const t=goneT;goneT=0;if(t&&Date.now()-t>=3e5&&$('join').hidden&&$('crew').hidden&&E.people.some(p=>!p.off)&&!busy9()){go('crew');scrollTo(0,0)}});
+document.addEventListener('visibilitychange',()=>{if(document.hidden){goneT=Date.now();return}if(goneT&&Date.now()-goneT>6e4)setTimeout(reSend,2500);const t=goneT;goneT=0;if(t&&Date.now()-t>=3e5&&$('join').hidden&&$('crew').hidden&&E.people.some(p=>!p.off)&&!busy9()){go('crew');scrollTo(0,0)}});
 </script>
 </body>
 </html>
