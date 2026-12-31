@@ -666,6 +666,17 @@ body.vlO{overflow:hidden}#VL,#IMM{position:fixed;inset:0;z-index:60;overflow:hid
 /* le ticket du stock */
 #crew .tkS{margin-top:12px;padding:12px 14px;border-radius:18px;background:rgba(255,255,255,.06)}#crew .tkS p{margin:0 0 4px;font-size:14.5px;color:#ffd88f}#crew .tkS div{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 0;font:600 16px/1.3 Inter,sans-serif;color:#fff}#crew .tkS small{display:block;margin-top:2px;font:400 14px Inter,sans-serif;color:#c9c9c9}#crew .tkS b{white-space:nowrap;font-size:18px}#crew .tkS b i{margin-left:5px;font:500 14px Inter,sans-serif}#crew .tkS .tot{margin-top:4px;padding-top:11px;border-top:1px solid rgba(255,255,255,.16)}#crew .tkS .tot b{font:700 27px U,Inter,sans-serif;color:#ffd77e}
 #crew .cof .tx b.lg{font-size:27px;margin-top:4px}
+/* paie par stock */
+:is(#crew,#SHT) button.lpB{display:block;width:100%;height:auto;box-sizing:border-box;margin:10px 0 0;padding:11px 14px 10px;border:1.2px solid rgba(255,216,143,.3);border-radius:18px;background:rgba(4,16,22,.5);box-shadow:none;color:#fff;text-align:left;font:600 16px/1.3 Inter,sans-serif;cursor:pointer}:is(#crew,#SHT) .lpB .a,:is(#crew,#SHT) .lpB .c{display:flex;justify-content:space-between;align-items:center;gap:10px}:is(#crew,#SHT) .lpB .a b{font:700 19px/1.2 U,Inter,sans-serif;color:#ffe39a}:is(#crew,#SHT) .lpB .c{font:500 14.5px Inter,sans-serif;color:#c5d8da}:is(#crew,#SHT) .lpB .c em{font-style:normal;color:#ffd88f;display:flex;align-items:center;gap:3px}:is(#crew,#SHT) .lpB .c svg{width:15px;height:15px}
+:is(#crew,#SHT) .lpB u,#crew .lpU,#SHT .lpP u{display:block;height:9px;margin:8px 0 7px;padding:1.5px;box-sizing:border-box;border-radius:9px;text-decoration:none;background:linear-gradient(rgba(0,0,0,.62),rgba(255,255,255,.1));box-shadow:inset 0 2px 4px rgba(0,0,0,.6)}:is(#crew,#SHT) .lpB u i,#crew .lpU i,#SHT .lpP u i{display:block;height:100%;min-width:3px;border-radius:9px;background:linear-gradient(rgba(255,240,205,.42),rgba(255,225,160,.06) 45%,rgba(90,45,0,.3)),var(--or) 20% 40%/170px auto,#d79b45}
+#crew button.lpM{display:block;width:100%;height:44px;margin:8px 0 0;border:0;background:none;box-shadow:none;color:#ffd88f;font:600 16px Inter,sans-serif}
+#crew .lpE{display:flex;align-items:center;gap:10px;min-height:56px;border-top:1px solid rgba(255,255,255,.12)}#crew .lpE>span{flex:1;min-width:0;font-weight:600;overflow-wrap:anywhere}#crew .lpE small{display:block;font-weight:400;font-size:14px;opacity:.85}#crew .lpE label{display:flex;align-items:center;gap:6px;margin:0;font-weight:600}#crew .lpE input{width:92px;height:46px;margin:0;box-sizing:border-box;text-align:right}#crew .lpE button{flex:none;width:auto;height:46px;margin:0;padding:0 15px}
+#SHT .lpS{display:flex;align-items:center;gap:14px}#SHT .lpS img{width:92px;flex:none}#SHT .lpS small{display:block;margin:4px 0 2px;font:500 15px Inter,sans-serif;color:#c5d8da}#SHT .lpS strong{font:700 40px/1.1 U,Inter,sans-serif;color:#ffe39a}#SHT .lpT{margin:10px 0 12px;font:500 16px/1.4 Inter,sans-serif;color:#fff}#SHT .lpP{display:flex;flex-wrap:wrap;justify-content:space-between;font:600 16px Inter,sans-serif;color:#fff;margin-bottom:8px}#SHT .lpP u{flex:0 0 100%;height:12px}#SHT .lpP b{color:#ffd88f}
+#SHT .lpP+ul li span:last-child{flex:none;margin-left:auto;text-align:right}#crew .lpE input{border:1.2px solid rgba(255,216,143,.42)}
+#crew .sm7{display:block!important;padding:8px 14px 12px!important}#crew button.hzA{display:flex;align-items:center;gap:13px;width:100%;height:auto;margin:0;padding:0;border:0;background:none;box-shadow:none;color:#fff;text-align:left}#crew .sm7 .sbl,#crew .sm7 .sbl img{width:74px;height:auto;margin:0}#crew .sm7 .sbl{flex:none;display:block}#crew .sm7 .hzT{min-width:0}#crew .lpG{display:block}#crew .lpG small{display:block}#crew .lpG b{display:block;font:700 34px/1.15 U,Inter,sans-serif;letter-spacing:-.02em;color:#ffe39a}#crew .ql{font:500 15px/1.35 Inter,sans-serif;color:#fff}#crew .go7{flex:none;color:#ffd88f}#crew .go7 svg{width:20px;height:20px}
+#crew .ch7{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}#crew .ch7 button{height:auto;min-width:0;min-height:46px;margin:0;padding:8px 11px;border:1.2px solid rgba(255,216,143,.28);border-radius:15px;background:rgba(4,16,22,.5);box-shadow:none;color:#fff;font:500 14.5px Inter,sans-serif}#crew .ch7 button:only-child{grid-column:1/3}#crew .ch7 span{display:flex;align-items:baseline;gap:4px;white-space:nowrap;overflow:hidden}#crew .ch7 em{font-style:normal}#crew .ch7 b{margin-left:auto;font-weight:700}#crew .ch7 u{display:block;height:6px;margin-top:6px;border-radius:9px;background:rgba(0,0,0,.6);text-decoration:none}#crew .ch7 u i{display:block;height:100%;min-width:3px;border-radius:9px;background:var(--or) 20% 40%/170px auto,#d79b45}
+.bn7{display:grid;grid-template-columns:repeat(3,auto);justify-content:space-between;gap:8px;margin:9px 0;padding:10px 13px;border-radius:15px;background:rgba(0,0,0,.24);font:400 14px Inter,sans-serif;color:#c5d8da}.bn7 b{display:block;margin-top:2px;font:700 18px U,Inter,sans-serif;color:#fff;white-space:nowrap}.bn7 b.yes{color:#8ff0c0}.bn7 b.wt{color:#ffc27a}#SHT .st7{margin-top:10px;padding:12px 14px 4px;border:1.2px solid rgba(255,216,143,.3);border-radius:18px;font:600 16px Inter,sans-serif;color:#fff}#SHT .main{width:100%;margin-top:14px}
+#crew .sm7 .sbl{position:relative!important;height:96px!important;overflow:hidden}#crew .sm7 .sbl img{position:absolute!important;left:0!important;top:0!important;width:100%!important;height:100%!important;object-fit:contain;transform:none!important;margin:0!important}
 </style>
 </head>
 <body>
@@ -2170,7 +2181,7 @@ let clW=0;const clSoon=()=>{clearTimeout(clW);clW=setTimeout(()=>{if(!LOCK()&&cl
 const amOrd=id=>E.ev.reduce((a,e)=>e.k==='order'&&!e.del&&e.st==='ok'&&e.to===id?plus(a,e.am||0):a,0),amOld=id=>E.ev.some(e=>e.k==='order'&&!e.del&&e.st==='ok'&&e.to===id&&e.am==null);
 const nmC=e=>e.cl||'Commande '+(e.no||'');
 const nCl=e=>e.cl?', '+e.cl:'';
-const saveE=()=>{clFix();if(DEMO)keepCat();const ok=set(EKEY,JSON.stringify(E));if(!ok)loadE();else if(!quiet){push();if(NET){pubDir();noteSync()}}return ok};
+const saveE=()=>{clFix();if(DEMO)keepCat();const ok=set(EKEY,JSON.stringify(E));if(!ok)loadE();else if(!quiet){push();if(NET){pubDir();lotSync();noteSync()}}return ok};
 const loadE=()=>{try{const v=JSON.parse(get(EKEY));if(okCrew(v)){E=v;fixE()}}catch(e){}};
 // une autre fenêtre a enregistré : en ligne, chacune reçoit déjà les changements, sauf les prix d'achat
 function otherE(){if(NET){try{const v=JSON.parse(get(EKEY));if(okCrew(v)&&v.cost)E.cost=v.cost}catch(e){}}else loadE();show()}
@@ -2395,9 +2406,9 @@ function gone(from){
 const perT=p=>p==='m'?startOf(Date.now(),'month'):p==='a'?0:dayOf(Date.now());
 // Ce que chacun a fait, jour par jour. Toute commande livrée compte pour le stockeur, préparée ou notée directement
 const sent=e=>e.k==='order'&&!e.del&&e.st==='ok',atK=e=>e.at>e.t?e.at:e.t;
-function work(p){
-  const D=new Map(),l=p.job==='l';let n=0;
-  E.ev.forEach(e=>{let v=0,t=e.t;if(e.del)return;if(l){if(e.k==='order'){if(e.st!=='ok'||e.to!==p.id||!e.am)return;v=e.am;t=atK(e)}else{if(e.k!=='sale'||e.by!==p.id)return;v=tot(e.lines.map(x=>x.m?0:x.v||0))}}else{if(!sent(e))return;v=1;t=atK(e)}const d=dayOf(t);D.set(d,r2((D.get(d)||0)+v))});
+function work(p,D0){
+  const D=D0||new Map(),l=!!D0||p.job==='l';let n=0;
+  if(!D0)E.ev.forEach(e=>{let v=0,t=e.t;if(e.del)return;if(l){if(e.k==='order'){if(e.st!=='ok'||e.to!==p.id||!e.am)return;v=e.am;t=atK(e)}else{if(e.k!=='sale'||e.by!==p.id)return;v=tot(e.lines.map(x=>x.m?0:x.v||0))}}else{if(!sent(e))return;v=1;t=atK(e)}const d=dayOf(t);D.set(d,r2((D.get(d)||0)+v))});
   const T=dayOf(Date.now()),best=(m,from,k)=>{const G=new Map();D.forEach((v,d)=>{const g=m==='d'?d:startOf(d,m==='w'?'week':'month');G.set(g,r2((G.get(g)||0)+v))});let b=[0,0];G.forEach((v,g)=>{if((k||g<from)&&(v>b[1]||(v===b[1]&&v&&g>b[0])))b=[g,v]});return{now:G.get(from)||0,at:b[0],v:b[1]}};
   const from=m=>m==='d'?T:startOf(Date.now(),m==='w'?'week':'month'),w=new Date(T);
   const old=[...D].filter(([d,v])=>v>0&&d<T&&d>=new Date(w.getFullYear(),w.getMonth(),w.getDate()-30).getTime()).map(x=>x[1]);
@@ -2492,16 +2503,16 @@ function purse(C,i,self){
 const askM=e=>`<div class="k ask"><label>${esc(pname(e.to))} dit t’avoir donné ${eur(e.v)}</label><div class="g"><button class="main" data-a="yes" data-id="${e.id}">Oui, reçu</button><button data-a="no" data-id="${e.id}">Non</button></div></div>`;
 const VIEW={
 moi(C){
-  const p=me(),l=p.job==='l',W=work(p),p3=V.p||'d',now=Date.now(),from=p3==='d'?dayOf(now):p3==='a'?0:startOf(now,p3==='w'?'week':'month'),k=l?'sale':'give',o={};
+  const p=me(),l=p.job==='l',W=acW(p),ap=acP(p),p3=V.p||'d',now=Date.now(),from=p3==='d'?dayOf(now):p3==='a'?0:startOf(now,p3==='w'?'week':'month'),k=l?'sale':'give',o={};
   const mine=newest(e=>e.by===p.id||(isM(e)&&(l?e.to:e.rc||e.to)===p.id)).filter(e=>e.t>=from);
   mine.forEach(e=>{if(!e.del&&e.k===k&&e.st!=='no')e.lines.forEach(x=>{if(!x.m)o[x.p]=r3((o[x.p]||0)+x.n)})});
   const n=p3==='a'?tot([...W.D.values()]):W.before(p3).now,b=p3==='a'?{v:0}:W.before(p3),d=W.ever('d'),w=W.ever('w'),what={d:'aujourd’hui',w:'cette semaine',m:'ce mois-ci',a:'depuis le début'}[p3];
   const cmp=!b.v?'':n>b.v?'Nouveau record !':n===b.v?'Record égalé !':'Encore '+W.s(r2(b.v-n))+' pour égaler ton record.';
   const best=(()=>{const t={};E.ev.forEach(e=>{if(!e.del&&e.k==='sale'&&e.by===p.id)e.lines.forEach(x=>{if(!x.m)t[x.p]=r2((t[x.p]||0)+(x.v||0))})});return Object.entries(t).sort((a,b)=>b[1]-a[1])[0]})();
-  return ttl('Mon activité',tagOf(p))+graph(W,p)+`
-<div class="k"><h2>Mes records</h2><ul>${d.v?li('En un jour<em class="cap">'+dayW(d.at)+'</em>',W.u(d.v))+li('En une semaine<em>'+(w.at===startOf(now,'week')?'Cette semaine':esc(label(w.at,'week')))+'</em>',W.u(w.v)):`<li><span>${l?'Ton premier record arrive avec ta première vente.':'Ton premier record arrive avec ta première commande livrée.'}</span></li>`}${l&&W.avg?li('Ma moyenne par jour',eur(W.avg)):''}${l&&best?li('Ce que je vends le mieux',esc(item(best[0]).ic+' '+item(best[0]).name),'wr'):''}</ul></div>
+  return ttl('Mon activité',tagOf(p))+`<div id="acK"></div>`+`
+<div class="k"><h2>Mes records</h2><ul>${d.v?li('En un jour<em class="cap">'+dayW(d.at)+'</em>',W.u(d.v))+li('En une semaine<em>'+(w.at===startOf(now,'week')?'Cette semaine':esc(label(w.at,'week')))+'</em>',W.u(w.v)):`<li><span>${l?'Ton premier record arrive avec ta première vente.':'Ton premier record arrive avec ta première commande livrée.'}</span></li>`}${(l||ap)&&W.avg?li('Ma moyenne par jour',eur(W.avg)):''}${l&&best?li('Ce que je vends le mieux',esc(item(best[0]).ic+' '+item(best[0]).name),'wr'):''}</ul></div>
 ${segs([['d','Aujourd’hui'],['w','Semaine'],['m','Mois'],['a','Tout']],p3,'per')}
-<div class="k"><h2>${l?'Vendu':'Livré'} ${what} : ${l?eur(n):nb(n)}</h2>${cmp?`<p style="margin:0">${cmp}</p><div class="br"><i style="flex:none;width:${Math.min(100,Math.max(0,n/b.v*100)).toFixed(1)}%"></i></div>`:''}${l?'':`<h2 style="margin-top:14px">Donné ${what}</h2>`}<ul>${Object.entries(o).map(([q,x])=>li(esc(item(q).ic+' '+item(q).name),qt(q,x))).join('')||`<li><span>${l?'Pas encore de vente.':'Rien de donné.'}</span></li>`}</ul></div>
+<div class="k"><h2>${ap?'Gagné':l?'Vendu':'Livré'} ${what} : ${l||ap?eur(n):nb(n)}</h2>${cmp?`<p style="margin:0">${cmp}</p><div class="br"><i style="flex:none;width:${Math.min(100,Math.max(0,n/b.v*100)).toFixed(1)}%"></i></div>`:''}${l?'':`<h2 style="margin-top:14px">Donné ${what}</h2>`}<ul>${Object.entries(o).map(([q,x])=>li(esc(item(q).ic+' '+item(q).name),qt(q,x))).join('')||`<li><span>${l?'Pas encore de vente.':'Rien de donné.'}</span></li>`}</ul></div>
 <h2 class="ov">Ce que j’ai noté</h2>`+byDay(mine,C)+(mine.length?'<p class="soon">Touche une ligne pour la corriger ou la supprimer.</p>':'')+(!l?drivers().map(x=>`<button class="link md" data-a="see" data-v="bilan" data-id="${x.id}">Bilan de ${esc(x.name)} ›</button>`).join(''):'');
 },
 sur(C){
@@ -3058,7 +3069,7 @@ const ACT={
     if(back0)offer(n+' se compte maintenant en pièces.',()=>{const z=JSON.parse(back0),i=E.items.findIndex(x=>x.id===id);E.items[i]=z.it;if(z.cost)E.cost[id]=z.cost;const put=(L,M)=>{const m=new Map(M);L.forEach(x=>{if(m.has(x.id))x.lines=m.get(x.id)})};put(E.ev,z.ev);reread();put(orders,z.o);put(waitL,z.w);cj=cleanCj(z.cj);gf=cleanGf(z.gf);saveGf();persist();saveW();saveCj();saveE();render();show(1)});
   },
   rm(){if(V.arm!=='rm'){V.arm='rm';return draw()}const it0=item(V.id);it0.off=true;saveE();offer('Produit enlevé.',()=>{const x=E.items.find(q=>q.id===it0.id);if(x){delete x.off;saveE();show(1)}});trail=trail.filter(x=>x.v!=='item');ACT.back()},
-  as(d){role=d.id;go('home')}
+  as(d){role=d.id;go('crew')}
 };
 const emoOn=()=>document.querySelectorAll('.eg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===$('fI').value));
 function names(){
@@ -3120,7 +3131,7 @@ function lots(){
     while(left>0&&q.length){const a=q[0],m=Math.min(left,a.left),last=r3(left-m)<=0,pv=last?vl:Math.round(c100(v)*m/n);vl-=pv;left=r3(left-m);a.left=r3(a.left-m);take1(a,t,p,m,pv/100,k);if(!(a.left>0))q.shift()}
     if(left>0)(D[p]=D[p]||[]).push({t,n:left,v:vl/100,k});
   };
-  const take1=(a,t,p,m,v,k)=>{const c=a.c?mul(m,a.c):0;X.push({t,p,n:m,v,c,k,no:!a.c});if(a.lot){const i=a.lot.it[p];if(k==='sold'){i.sold=r3(i.sold+m);i.rev=r2(i.rev+v)}else i.lost=r3(i.lost+m)}};
+  const take1=(a,t,p,m,v,k)=>{const c=a.c?mul(m,a.c):0;X.push({t,p,n:m,v,c,k,no:!a.c,...(a.lot&&{lt:a.lot.d})});if(a.lot){const i=a.lot.it[p];if(k==='sold'){i.sold=r3(i.sold+m);i.rev=r2(i.rev+v)}else i.lost=r3(i.lost+m)}};
   const put1=(p,n,c,lot)=>{const a={left:n,c,lot},d=D[p]=D[p]||[];
     while(a.left>0&&d.length){const x=d[0],m=Math.min(a.left,x.n),v=r3(x.n-m)<=0?x.v:Math.round(c100(x.v)*m/x.n)/100;take1(a,x.t,p,m,v,x.k);a.left=r3(a.left-m);x.n=r3(x.n-m);x.v=r2(x.v-v);if(!(x.n>0))d.shift()}
     if(a.left>0)(Q[p]=Q[p]||[]).push(a);if(lot)lot.ent.push([p,a])};
@@ -3197,7 +3208,7 @@ function arrives(C){
 }
 const depBox=(id,act)=>`<div class="bx2"><input id="${id}" inputmode="decimal" autocomplete="off" placeholder="Combien ?" aria-label="Combien tu as dépensé"></div><div class="g dp2"><button class="main" data-a="${act}" data-v="moi">Pour moi<small>manger, sorties</small></button><button data-a="${act}" data-v="com">Commerce<small>essence, matériel</small></button></div>`;
 // ---- La paie : libre, par jour, par vente, selon le produit… Rien n'est sûr tant que le patron n'a pas confirmé
-const payOf=id=>E.pay[id]||{rules:[]},payOn=id=>payOf(id).rules.length>0||E.led.some(x=>x.p===id&&!x.del);
+const payOf=id=>E.pay[id]||{rules:[]},payOn=id=>payOf(id).rules.length>0||!!payOf(id).lots||E.led.some(x=>x.p===id&&!x.del);
 const ruleAt=(P,k)=>{let r=null;P.rules.forEach(x=>{if(x.from<=k)r=x.r});return r};
 const payU=(job=(per(V.id)||{}).job)=>job==='s'?['u','s','0']:['%','u','s','0'];
 const unitT=(u,p,job)=>u==='%'?'% du prix':u==='u'?p?item(p).u==='kg'?'€ par kg':'€ pièce':'€ par kg ou pièce':u==='s'?job==='s'?'€ par commande':'€ par vente':'rien';
@@ -3246,7 +3257,7 @@ function ruleText(r,job){
 const ruleBox=(r,job)=>{const L=ruleText(r,job);return L.length?`<ul>${L.map(([a,b])=>li(esc(a),esc(b))).join('')}</ul>`:'<p class="hint">Rien de réglé pour l’instant.</p>'};
 function payMoves(a,boss){
   const L=[];a.D.forEach(d=>{if(a.hide&&!d.ok&&!boss)return;L.push({t:dtime(d.k),ic:'🗓️',n:dayT(dtime(d.k)),s:(d.parts.map(x=>esc(x[0]+'\u00a0: '+eur(x[1]).replace(' €','\u00a0€'))).join('<br>'))+(d.ok&&d.ok.n?(d.parts.length?'<br>':'')+'Corrigé : '+esc(d.ok.n):''),v:d.v,g:d.ok?1:0,o:1})});
-  a.adj.forEach(x=>L.push({t:x.t,ic:x.v<0?'➖':'🎁',n:x.v<0?'Retenue':'Prime',s:esc(x.n||'')+(x.n?' · ':'')+dayT(x.t),v:x.v,g:1,id:x.id}));
+  a.adj.forEach(x=>L.push({t:x.t,ic:x.v<0?'➖':isLot(x.id)?'📦':'🎁',n:x.v<0?'Retenue':isLot(x.id)?'Paie du stock':'Prime',s:esc(x.n||'')+(x.n?' · ':'')+dayT(x.t),v:x.v,g:1,id:x.id}));
   a.led.filter(x=>x.k==='paid').forEach(x=>L.push({t:x.t+.5,ic:'💶',n:boss?'Tu as payé':'Payé par '+esc(chefN()),s:dayT(x.t),v:-x.v,g:x.st==='ok'?2:x.st==='no'?3:4,id:x.id}));
   return L.sort((x,y)=>y.t-x.t);
 }
@@ -3275,23 +3286,23 @@ cpt(){
   const p=me(),a=account(p),T=dayOf(Date.now()),m=earnMap(a),M=startOf(T,'month'),W=startOf(T,'week'),s=f=>r2([...m].reduce((x,[d,v])=>f(d)?r2(x+v):x,0)),now=a.hide?a.due:a.all;
   const pd=new Map(m);a.led.forEach(x=>{if(x.k==='paid'&&x.st==='ok'){const d=dayOf(x.t);pd.set(d,r2((pd.get(d)||0)-x.v))}});
   const ds=[...pd.keys()],d0=a.P.rules.length?dtime(a.P.rules[0].from):ds.length?Math.min(...ds):T,n=Math.min(28,Math.max(0,gapD(d0,T))),H=[now];let x=now;for(let i=0;i<n;i++){x=r2(x-(pd.get(plusD(T,-i))||0));H.unshift(x)}
-  const tr=a.hide?null:trend(m,d0),per_=s(d=>d>=M),paidM=tot(a.led.filter(x=>x.k==='paid'&&x.st==='ok'&&x.t>=M).map(x=>x.v)),days=a.D.filter(d=>dtime(d.k)>=M&&(!a.hide||d.ok)&&d.parts.some(x=>!['Fixe du mois','Part sur les ventes'].includes(x[0]))).length;
-  return ttl('Ma paie',tagOf(p),1)+a.led.filter(x=>x.k==='paid'&&x.st==='wait').map(x=>`<div class="k ask"><label>${esc(chefN())} dit t’avoir payé ${eur(x.v)}</label><div class="g"><button class="main" data-a="py" data-id="${x.id}" data-v="ok">Oui, reçu</button><button data-a="py" data-id="${x.id}" data-v="no">Non</button></div></div>`).join('')
+  const tr=a.hide||a.P.lots&&(!a.r||a.r.man)?null:trend(m,d0),per_=s(d=>d>=M),paidM=tot(a.led.filter(x=>x.k==='paid'&&x.st==='ok'&&x.t>=M).map(x=>x.v)),days=a.D.filter(d=>dtime(d.k)>=M&&(!a.hide||d.ok)&&d.parts.some(x=>!['Fixe du mois','Part sur les ventes'].includes(x[0]))).length;
+  return ttl('Ma paie',tagOf(p),1)+a.led.filter(x=>x.k==='paid'&&x.st==='wait').map(x=>`<div class="k ask"><label>${esc(chefN())} dit t’avoir payé ${eur(x.v)}</label><div class="g"><button class="main" data-a="py" data-id="${x.id}" data-v="ok">Oui, reçu</button><button data-a="py" data-id="${x.id}" data-v="no">Non</button></div></div>`).join('')+lotMine(p)
   +`<div class="k">${fcast(H,tr,p.job==='l'?'#F5BE3A':'#7CA2FA',now<0?'Reçu en avance':'À recevoir',a.pend&&!a.hide?`<p class="dn">dont ${eur(Math.max(0,a.due))} déjà confirmés</p>`:'')}<div class="t3"><div>Aujourd’hui<b>${eur(s(d=>d===T))}</b></div><div>Semaine<b>${eur(s(d=>d>=W))}</b></div><div>Ce mois<b>${eur(per_)}</b></div></div></div>
 <div class="k"><h2>Ce mois-ci</h2><div class="du"><div>Gagné<b class="yes">${eur(per_)}</b></div><div>Déjà payé<b>${eur(paidM)}</b></div></div>${days?`<p class="ph">Tu as travaillé <b class="in">${plural(days,'jour')}</b>.</p>`:''}</div>
-<details class="k"${V.how?' open':''} ontoggle="V.how=this.open"><summary>Comment je suis payé</summary>${ruleBox(a.r,p.job)}</details>`
+<details class="k"${V.how?' open':''} ontoggle="V.how=this.open"><summary>Comment je suis payé</summary>${a.P.lots&&(!a.r||a.r.man)?'<p class="hint">Un prix pour chaque stock, payé quand tout est vendu.</p>':ruleBox(a.r,p.job)}</details>`
   +mvBox(payMoves(a),x=>mvRow(x.ic,x.n,(x.s?x.s+'<br>':'')+payTag(x.g),x.v),'Rien pour l’instant.');
 },
 // ---- ce que voit le patron
 paie(){
   const L=E.people.filter(p=>!p.off||payOn(p.id)).map(p=>[p,account(p)]),due=tot(L.map(([p,a])=>Math.max(0,r2(a.due-a.wait))));
-  return ttl('Paie',tagOf(me()),1)+(noPay&&NET?'<div class="k"><p class="hint wt">Ton équipe ne voit pas encore sa paie : il faut publier les nouvelles règles dans Firebase.</p></div>':'')+`<div class="k hero"><b>${eur(due)}</b><small>à payer</small></div><div class="k">${L.map(([p,a])=>`<button class="cr" data-a="see" data-v="paieP" data-id="${p.id}"><i>${esc([...p.name][0]||'?').toUpperCase()}</i><span>${esc(p.name)}<small>${!a.P.rules.length?'À régler':a.todo.length?plural(a.todo.length,'journée')+' à confirmer':'Tout est confirmé'}</small></span><strong>${payOn(p.id)?eur(r2(a.due-a.wait)):''}</strong><em>${GO}</em></button>`).join('')||'<p class="hint">Ajoute ton équipe dans Réglages.</p>'}</div>`;
+  return ttl('Paie',tagOf(me()),1)+(noPay&&NET?'<div class="k"><p class="hint wt">Ton équipe ne voit pas encore sa paie : il faut publier les nouvelles règles dans Firebase.</p></div>':'')+`<div class="k hero"><b>${eur(due)}</b><small>à payer</small></div><div class="k">${L.map(([p,a])=>`<button class="cr" data-a="see" data-v="paieP" data-id="${p.id}"><i>${esc([...p.name][0]||'?').toUpperCase()}</i><span>${esc(p.name)}<small>${a.P.lots&&!a.todo.length?'Payé par stock':!a.P.rules.length?'À régler':a.todo.length?plural(a.todo.length,'journée')+' à confirmer':'Tout est confirmé'}</small></span><strong>${payOn(p.id)?eur(r2(a.due-a.wait)):''}</strong><em>${GO}</em></button>`).join('')||'<p class="hint">Ajoute ton équipe dans Réglages.</p>'}</div>`;
 },
 paieP(){
   const p=per(V.id),a=account(p),own=r2(a.due-a.wait),n=a.todo.length;
   return ttl('Paie '+deN(p.name),tagOf(p),1)+`<div class="k hero"><b>${eur(Math.abs(own))}</b><small>${own<0?'payés en avance':'à lui payer, déjà confirmés'}</small>${a.wait?`<small>${eur(a.wait)} payés, il n’a pas encore confirmé</small>`:''}${own>0?`<div class="row" style="margin-bottom:0"><input id="pyV" inputmode="decimal" autocomplete="off" aria-label="Montant payé" value="${(own%1?own.toFixed(2):String(own)).replace('.',',')}"><button class="main" data-a="pyG">J’ai payé</button></div><p class="note" id="pyM" role="status"></p>`:''}</div>`
   +(n?`<div class="k ask"><h2>${plural(n,'journée')} à confirmer : ${eur(tot(a.todo.map(d=>d.c)))}</h2>${a.todo.slice(0,V.mx||6).map(d=>`<button class="mv" data-a="dy" data-id="${d.k}"><i>${IK['🗓️']}</i><span>${dayT(dtime(d.k))}<small>${d.chg?'A changé : '+eur(d.ok.v)+' avant':d.parts.map(x=>esc(x[0]+'\u00a0: '+eur(x[1]).replace(' €','\u00a0€'))).join('<br>')}</small></span><strong>${eur(d.c)}</strong></button>${V.dy===d.k?`<div class="cform"><label for="dyV">Le bon montant</label><input id="dyV" inputmode="decimal" autocomplete="off" value="${String(d.c).replace('.',',')}"><input id="dyN" autocomplete="off" maxlength="80" placeholder="Pourquoi ? Il le verra" aria-label="Pourquoi"><button class="main" data-a="dyS" data-id="${d.k}">Confirmer ce montant</button><p class="note" id="dyM" role="status"></p></div>`:''}`).join('')}${n>(V.mx||6)?'<button class="link md" data-a="mvM">Voir tout</button>':''}<button class="main" data-a="dyA" style="margin-top:10px">${CHK}Tout confirmer</button><p class="tip">Touche une journée pour corriger son montant.</p></div>`:a.P.rules.length?'<div class="vd y"><b>✓ Tout est confirmé</b></div>':'')
-  +`<div class="k"><h2>${a.P.rules.length?'Comment je le paie':'Choisis comment tu le paies'}</h2>${ruleBox(a.r,p.job)}<button class="${a.P.rules.length?'':'main'}" data-a="see" data-v="payR" data-id="${p.id}" style="margin-top:10px">${a.P.rules.length?'Changer':'Régler sa paie'}</button></div>
+  +`<div class="k"><h2>${a.P.rules.length||a.P.lots?'Comment je le paie':'Choisis comment tu le paies'}</h2>${a.P.lots?'<p class="hint">Un prix pour chaque stock.</p>':''}${a.P.lots&&(!a.r||a.r.man)?'':ruleBox(a.r,p.job)}<button class="${a.P.rules.length||a.P.lots?'':'main'}" data-a="see" data-v="payR" data-id="${p.id}" style="margin-top:10px">${a.P.lots&&(!a.r||a.r.man)?'Ajouter autre chose : par jour, par vente…':a.P.rules.length?'Changer':'Régler sa paie'}</button></div>
 <div class="k"><h2>${a.r&&a.r.man?'Noter ce qu’il a gagné':'Prime ou retenue'}</h2><input id="ajV" inputmode="decimal" autocomplete="off" placeholder="Montant" aria-label="Montant"><input id="ajN" autocomplete="off" maxlength="80" placeholder="Pourquoi ? Il le verra" aria-label="Pourquoi" style="margin-top:8px"><div class="g" style="margin-top:8px"><button data-a="aj" data-v="1">${a.r&&a.r.man?'+ Ajouter':'+ Prime'}</button><button data-a="aj" data-v="-1">− Retenue</button></div><p class="note" id="ajM" role="status"></p></div>`
   +mvBox(payMoves(a,1),x=>mvRow(x.ic,x.n,(x.s?x.s+'<br>':'')+payTag(x.g),x.v,x.id?` data-a="mvd" data-id="${x.id}"`:'')+(V.md===x.id&&x.id?`<button class="gh" data-a="ldx" data-id="${x.id}">Supprimer cette ligne</button>`:''),'Rien pour l’instant.');
 },
@@ -3302,7 +3313,7 @@ payR(){
 <div class="k"><h2>Ou règle toi-même</h2><p class="tip" style="margin-top:0">Remplis ce que tu veux, tout s’additionne.</p>${r.man?'':num1('day','Par jour travaillé','€')+num1('sale','Par '+w,'€')+(l?num1('pct','Sur toutes ses ventes','%'):'')+num1('month','Fixe par mois','€')+sw('shr','Une part de ce qui est vendu',l?'Un pourcentage du bénéfice sur ses ventes':'Un pourcentage sur le stock vendu',r.share.length)+r.share.map((s,j)=>`<div class="shB"><div class="pr"><label for="ysh${j}">Il touche</label><input id="ysh${j}" data-y="share.${j}" inputmode="decimal" autocomplete="off" placeholder="20" value="${esc(s.v)}"><b class="un">%</b></div><div class="seg">${[['b','Du bénéfice'],['v','Du prix de vente']].map(([v,t])=>`<button data-a="shb" data-id="${j}" data-v="${v}" aria-pressed="${s.b===v}">${t}</button>`).join('')}</div><div class="chips cw"><button data-a="shp" data-id="${j}" data-v="" aria-pressed="${!s.p.length}">Tout</button>${items().map(i=>`<button data-a="shp" data-id="${j}" data-v="${i.id}" aria-pressed="${s.p.includes(i.id)}">${esc(i.ic+' '+i.name)}</button>`).join('')}</div>${r.share.length>1?`<button class="link" data-a="shx" data-id="${j}">Enlever cette part</button>`:''}</div>`).join('')+(r.share.length?'<button class="link md" data-a="shn">Ajouter un autre pourcentage ›</button><p class="tip">Il ne voit ni le pourcentage, ni ton bénéfice : seulement le montant, quand tu le confirmes.</p>':'')+sw('byP','Selon le produit',l?'Un pourcentage, ou un prix au kilo ou à la pièce':'Un prix au kilo ou à la pièce',V.byP)}${!r.man&&V.byP?items().map(i=>pr(i.id,r.items[i.id]||{v:'',u:payU(p.job)[0]},esc(i.ic+' '+i.name),i.sell&&l?'Vendu '+eur(i.sell)+per1(i):'')).join('')+pr('rest',r.rest,'Tous les autres','et les nouveaux produits')+'<p class="tip">Touche l’unité à droite pour la changer.</p>':''}${sw('man','Je décide moi-même','Tu écris chaque montant toi-même, l’appli ne calcule rien',r.man)}${sw('hide','Cacher ce qui n’est pas confirmé','Il voit seulement les montants confirmés',r.hide)}</div>
 ${P.rules.length?'':`<div class="k"><h2>Compter à partir de</h2>${segs([['','Aujourd’hui'],['m','Début du mois']],V.since||'','sin')}</div>`}<div id="pyP">${payPrev(p)}</div><p class="note ovn" id="pyE" role="status"></p><button class="main" data-a="pyS">${CHK}C’est juste, j’enregistre</button>${P.rules.length?'<p class="soon" style="margin-top:10px">Le changement compte à partir d’aujourd’hui. Les jours d’avant ne bougent pas.</p>':''}`;
 }});
-const paieSub=()=>{const L=E.people.filter(p=>payOn(p.id)).map(account),n=L.reduce((a,x)=>a+x.todo.length,0),d=tot(L.map(a=>Math.max(0,r2(a.due-a.wait))));return[d?eur(d)+' à payer':'Rien à payer',n?'<em class="wt">'+plural(n,'journée')+' à confirmer</em>':''].filter(x=>x).join(', ')};
+const paieSub=()=>{const L=E.people.filter(p=>payOn(p.id)).map(account),n=L.reduce((a,x)=>a+x.todo.length,0),d=tot(L.map(a=>Math.max(0,r2(a.due-a.wait))));return[d?eur(d)+' à payer':'Rien à payer',n?'<em class="wt">'+plural(n,'journée')+' à confirmer</em>':'',(f=>f.length?'<em class="wt">'+plural(f.length,'paie')+' de stock à payer</em>':'')(lotFin())].filter(x=>x).join(', ')};
 const sv=n=>n?String(n).replace('.',','):'';
 function toDraft(r,job){r=r||{};const it={};Object.entries(r.items||{}).forEach(([k,x])=>it[k]={v:sv(x.v),u:x.u});return{day:sv(r.day),sale:sv(r.sale),pct:sv(r.pct),month:sv(r.month),man:!!r.man,items:it,rest:{v:sv((r.rest||{}).v),u:(r.rest||{}).u||payU(job)[0]},share:(r.share||[]).map(s=>({v:sv(s.v),b:s.b==='v'?'v':'b',p:[...(s.p||[])]}))}}
 // lit le réglage. Renvoie une phrase si quelque chose ne va pas
@@ -3357,7 +3368,7 @@ Object.assign(ACT,{
     if(V.und&&V.und.ask.length)return $('pyE').textContent='Réponds d’abord à la question en haut.';
     const p=per(V.id);let r;try{r=fromDraft(V.r,p.job,V.byP)}catch(e){return $('pyE').textContent=String(e)}
     const P=payOf(p.id),was=E.pay[p.id]&&JSON.stringify(E.pay[p.id]),from=dkey(!P.rules.length&&V.since==='m'?startOf(Date.now(),'month'):Date.now());
-    E.pay[p.id]={rules:[...P.rules.filter(x=>x.from<from),{from,r}],...(V.r.hide&&{hide:true})};saveE();ACT.back();offer('Paie de '+p.name+' enregistrée.',()=>{if(was)E.pay[p.id]=JSON.parse(was);else E.pay[p.id]={rules:[]};saveE();show(1)});
+    E.pay[p.id]={rules:[...P.rules.filter(x=>x.from<from),{from,r}],...(V.r.hide&&{hide:true}),...(P.lots&&{lots:P.lots}),...(P.act&&{act:P.act})};saveE();ACT.back();offer('Paie de '+p.name+' enregistrée.',()=>{if(was)E.pay[p.id]=JSON.parse(was);else E.pay[p.id]={rules:[]};saveE();show(1)});
   },
   pyT(){const t=$('pyT').value.trim();if(!t)return $('pyTM').textContent='Écris une phrase, ou dicte-la avec le micro du clavier.';$('pyT').blur();const u=readPay(t,per(V.id));V.txt=t;if(!u.got&&!u.ask.length){V.und=null;keepIn(0);return $('pyTM').textContent='Je n’ai pas trouvé de montant.'+(u.odd.length?' Je n’ai pas compris : « '+u.odd.join(' », « ')+' ».':'')+' Essaie par exemple : « 20 € par jour et 20 % du bénéfice ».'}V.und=u;undApply();keepIn(0);const b=$('undB');if(b)b.scrollIntoView({block:'start',behavior:'smooth'})},
   pya(d){const q=V.und.ask[+d.id],o=q.opts[+d.v];V.und.r.items=V.und.r.items||{};o.f(V.und.r);V.und.r.got=1;V.und.ask.splice(+d.id,1);undApply();keepIn(0)}
@@ -3548,6 +3559,7 @@ const HOW=[
 ['verifier securite tester regles firebase pirater','Vérifier la sécurité','Réglages, « Mon équipe », « Vérifier la sécurité » : l’appli essaie de tricher avec de faux comptes et te dit si tout est bloqué.',()=>$('equipe').click(),'b'],
 ['paie payer regler employe salaire comment decider pourcentage commission','Régler la paie de quelqu’un','Équipe, « Paie de l’équipe », la personne, puis « Régler sa paie ». Tu peux l’écrire comme tu parles : « 20 € par jour et 10 % sur le comté ».',()=>{go('crew');ACT.see({v:'paie'})},'b'],
 ['confirmer journee paie valider jour travail','Confirmer les journées','Équipe, « Paie de l’équipe », la personne : « Tout confirmer », ou touche une journée pour corriger son montant. Il voit la raison.',()=>{go('crew');ACT.see({v:'paie'})},'b'],
+['paie payer stock prix employe salaire','Payer par stock','Équipe, « Paie et comptes ». Écris un prix pour chacun sur chaque stock, il le voit sous son sablier.',()=>{go('crew');ACT.see({v:'paie'})},'b'],
 ['prime bonus retenue ajouter employe avance','Donner une prime','Équipe, « Paie de l’équipe », la personne, « Prime ou retenue ». Il voit pourquoi.',()=>{go('crew');ACT.see({v:'paie'})},'b'],
 ['depense noter ajouter achat essence manger courses','Noter une dépense','Sur l’accueil, « J’ai dépensé » : écris le montant, puis « Pour moi » ou « Commerce ». Tu peux aussi me l’écrire ici : « 24 € d’essence ».',()=>go('home'),'b'],
 ['compte argent faux juste recompter solde corriger difference','Mon argent n’est pas juste','Chiffres, « Mon compte », tout en bas : « recompter ». Tu écris ce que tu as vraiment, et l’appli repart de là.',()=>ACT.cpt({v:'1'}),'b'],
@@ -4496,7 +4508,7 @@ const ledPath=x=>`paie/${x.p}/l/${x.id}`,isLed=p=>p.startsWith('paie/')&&p.split
 function docs(){
   const m=new Map();
   if(!LOCK())m.set('conf/equipe',{id:E.id,jobs:E.jobs,give:E.give,add:E.add,chef:chefN(),...(E.mots&&Object.keys(E.mots).length&&{mots:E.mots})}).size,E.people.forEach(p=>m.set('people/'+p.id,bare(p)));
-  if(!LOCK())Object.entries(E.pay).forEach(([k,P])=>m.set('paie/'+k,JSON.parse(JSON.stringify({rules:P.rules,...(P.hide&&{hide:true})}))));E.led.forEach(x=>m.set(ledPath(x),bare(x)));
+  if(!LOCK())Object.entries(E.pay).forEach(([k,P])=>m.set('paie/'+k,JSON.parse(JSON.stringify({rules:P.rules,...(P.hide&&{hide:true}),...(P.act==='t'&&{act:'t'}),...(L=>Object.keys(L).length&&{lots:L})(clnL(P.lots))}))));E.led.forEach(x=>m.set(ledPath(x),bare(x)));
   E.items.forEach(i=>m.set('items/'+i.id,bare(i)));E.ev.forEach(e=>m.set(evPath(e),bare(e)));
   return m;
 }
@@ -4508,7 +4520,7 @@ function cleanR(r){
 }
 function safe(p,o){
   const [a,b]=p.split('/'),id=p.split('/').pop();if(!ID.test(id))return null;
-  if(a==='paie'&&!isLed(p))return{rules:(Array.isArray(o.rules)?o.rules:[]).filter(x=>x&&DAY.test(x.from)).slice(-200).map(x=>({from:x.from,r:cleanR(x.r)})),...(o.hide===true&&{hide:true})};
+  if(a==='paie'&&!isLed(p))return{rules:(Array.isArray(o.rules)?o.rules:[]).filter(x=>x&&DAY.test(x.from)).slice(-200).map(x=>({from:x.from,r:cleanR(x.r)})),...(o.hide===true&&{hide:true}),...(o.act==='t'&&{act:'t'}),...(L=>Object.keys(L).length&&{lots:L})(clnL(o.lots))};
   if(a==='paie'){if(!ID.test(b)||!['day','adj','paid'].includes(o.k)||o.k==='day'&&!DAY.test(o.d))return null;return{id,p:b,k:o.k,t:N(o.t),v:r2(N(o.v)),...(o.k==='day'&&{d:o.d,c:r2(N(o.c))}),...(o.n&&{n:txt(o.n,80)}),...(o.k==='paid'&&{st:['ok','no'].includes(o.st)?o.st:'wait'}),...(Number.isFinite(o.at)&&{at:o.at}),...(Number.isFinite(o.del)&&{del:o.del})}}
   if(a==='conf')return{id:txt(o.id,40),jobs:{s:txt(o.jobs&&o.jobs.s,20)||'Stockeur',l:txt(o.jobs&&o.jobs.l,20)||'Livreur'},give:txt(o.give,16)||'Je donne',add:txt(o.add,16)||'J’ajoute',chef:txt(o.chef,20)||'Tama',...(m=>Object.keys(m).length&&{mots:m})(cleanM(o.mots))};
   if(a==='people')return{id,name:txt(o.name,30)||'?',job:o.job==='s'?'s':'l',...(N(o.goal)>0&&{goal:r2(o.goal)}),...(o.off&&{off:true})};
@@ -4553,7 +4565,7 @@ const told1=t=>{netSay=t;setTimeout(()=>{netSay='';netUI()},15000);show()};
 const again=(p,told)=>{const mine=p[0]==='c'&&evOf(p.split('/')[1]),st=mine&&mine.st;return CLOUD.get(p).then(d=>{take(p,d);keepLocal();if(told)told1(st&&d?st==='road'&&d.st==='wait'?'Refusé : '+chefN()+' doit publier les nouvelles règles.':'Déjà changé sur un autre téléphone.':'Un changement a été refusé.');show()},()=>{if(told&&st&&LOCK()&&NET.job==='l'){E.ev=E.ev.filter(e=>e!==mine);last.delete(p);keepLocal();told1('Cette commande n’est plus chez toi.')}})};
 let netSay='';
 function show(force){
-  if(NET){pubDir();noteHear()}vlDraw();
+  if(NET){pubDir();lotSync();noteHear()}vlDraw();
   if($('crew').hidden)return netUI();const a=document.activeElement;
   if(!force&&a&&a.matches('#crew input')&&(a.value||V.v!=='rec')||!force&&['form','team','pers','net','code','payR','op','gift','cal'].includes(V.v)){late=true;return netUI()}
   late=false;const y=scrollY,f=a&&a.id==='eqIn';draw();scrollTo(0,y);if(f&&$('eqIn'))$('eqIn').focus();netUI();
@@ -4567,7 +4579,7 @@ function newsPay(a,e){
   const m=LOCK(),born=!a&&!e.del,A=()=>go('crew'),turn=x=>e.st===x&&a&&a.st!==x;if(e.del)return null;
   if(!m)return e.k!=='paid'?null:turn('ok')?['✅',pname(e.p)+' a bien reçu sa paie',eur(e.v),()=>{go('crew');ACT.see({v:'paieP',id:e.p})}]:turn('no')?['⚠️',pname(e.p)+' dit ne pas avoir reçu',eur(e.v),()=>{go('crew');ACT.see({v:'paieP',id:e.p})}]:null;
   if(e.k==='paid')return born&&e.st==='wait'?['💶',chefN()+' dit t’avoir payé '+eur(e.v),'Touche pour confirmer',A]:null;
-  if(e.k==='adj')return born?[e.v<0?'➖':'🎁',(e.v<0?'Retenue : ':'Prime : ')+eur(Math.abs(e.v)),e.n||'',A]:null;
+  if(e.k==='adj')return born&&!isLot(e.id)?[e.v<0?'➖':'🎁',(e.v<0?'Retenue : ':'Prime : ')+eur(Math.abs(e.v)),e.n||'',A]:null;
   return !a||a.v!==e.v||a.del?['✅','Journée confirmée',cap(dayT(dtime(e.d)))+' : '+eur(e.v)+(e.n?', '+e.n:''),A]:null;
 }
 function newsOf(a,e){
@@ -4662,7 +4674,7 @@ function listen(){
   hear('people');hear('items');
   if(NET.kind==='b'){hear('stock',1);hear('commandes',1);hear('paie',1);subs.push(CLOUD.col('members',null,l=>{l.forEach(c=>{if(c.gone)delete members[c.id];else members[c.id]=c.data});netUI()},()=>{}))}
   else{subs.push(CLOUD.doc('members/'+NET.uid,(d,c)=>{if(d?!d.on:!c)kicked()},()=>{}));hear(`paie/${NET.pid}/l`,1);
-    subs.push(CLOUD.doc('paie/'+NET.pid,(d,c)=>{const was=E.pay[NET.pid];if(!d&&c)return;take('paie/'+NET.pid,d);const now=E.pay[NET.pid];keepLocal();navUI(me());show();if(!c&&now&&canon(was||{})!==canon(now)&&now.rules.length)notify('💼',was&&was.rules.length?'Ta paie a changé':'Ta paie est réglée','Touche pour voir comment tu es payé',()=>{go('crew');V.how=true;draw()})},()=>{}));
+    subs.push(CLOUD.doc('paie/'+NET.pid,(d,c)=>{const was=E.pay[NET.pid];if(!d&&c)return;take('paie/'+NET.pid,d);const now=E.pay[NET.pid];keepLocal();navUI(me());show();if(!c&&now&&pyK(was)!==pyK(now)&&(now.rules.length||now.lots))notify('💼',was&&(was.rules.length||was.lots)?'Ta paie a changé':'Ta paie est réglée','Touche pour voir comment tu es payé',()=>{go('crew');V.how=true;draw()})},()=>{}));
     if(NET.job==='s'){hear('stock',1);hear('commandes',1)}else{hear(`boxes/${NET.pid}/give`,1);hear(`boxes/${NET.pid}/sale`,1);hear('commandes')}}
   boxes();dirHear();Object.keys(E.un||{}).forEach(p=>{if(E.un[p]==='n')CLOUD.get(p).then(d=>{if(d){delete E.un[p];take(p,d);keepLocal()}else push()},()=>{if(/^(commandes|paie)\//.test(p)&&live)push()});else delete E.un[p]});
   netUI();
@@ -4709,7 +4721,7 @@ $('jP').onclick=()=>{set('qui','patron');go('home')};$('jE').onclick=joinForm;$(
 $('jGo').onclick=async()=>{
   const l=plain($('jL').value).replace(/[^a-z0-9]/g,''),c=tidy($('jC').value);if(!l||!c)return $('jM').textContent='Écris ton identifiant et ton code.';
   $('jGo').disabled=true;$('jM').textContent='Connexion…';
-  try{await joinTeam(l,c);$('jC').value='';$('jM').textContent='';go('home')}catch(e){NET=null;$('jM').textContent=netErr(e)}
+  try{await joinTeam(l,c);$('jC').value='';$('jM').textContent='';go('crew')}catch(e){NET=null;$('jM').textContent=netErr(e)}
   $('jGo').disabled=false;
 };
 $('outB').onclick=()=>{if($('outB').dataset.a){forget();$('outB').dataset.a='';go('join');joinForm()}else{$('outB').dataset.a=1;$('outB').textContent='Touche encore pour te déconnecter'}};
@@ -5238,15 +5250,15 @@ function eqPriv(C,O){
   if(!role){
     const {bad,fx,owe,over}=checks(C),pend=E.ev.filter(e=>e.rc&&e.st==='wait'&&!e.del),al=(noDir&&NET?'<div class="k"><p class="hint wt" style="margin:0">Ton équipe ne voit pas encore le sablier ni la carte : il faut publier les nouvelles règles dans Firebase, puis rouvrir l’application.</p></div>':'')+(bad.length?`<div class="vd n2 x" style="--d:var(--tb)"><b>Produits : à vérifier</b>${bad.slice(0,6).map((x,j)=>`<button class="rgB" data-a="see" data-v="regle" data-id="${esc(fx[j])}"><span>${esc(x)}</span><b>Régler</b></button>`).join('')}</div>`:'')+(over.length?`<div class="vd n2 o" style="--d:var(--to)"><b>Argent : à vérifier</b>${over.map(([p,n])=>`<button class="rgB" data-a="see" data-v="argent" data-id="${p.id}"><span>${esc(p.name)} : ${eur(n)} donnés en trop</span><b>Régler</b></button>`).join('')}</div>`:'')+(pend.length?`<div class="k">${pend.map(e=>`<p style="margin:2px 0">${esc(pname(e.to))} dit avoir donné ${eur(e.v)} à ${esc(pname(e.rc))} : à confirmer</p>`).join('')}</div>`:'')+E.ev.filter(e=>isM(e)&&!e.rc&&e.st==='wait'&&!e.del).map(askM).join('')+VIEW.todo()+VIEW.jour(C);
     const out=Object.keys(gone(dayOf(Date.now())).all).length;
-    return`<div class="prv">${LCK}Toi seul le vois</div>${al}${cof('coffre','Mon bénéfice',eur(gainAll().b),'Mes journées',S1('jours'))}<div class="g6">${tile('paie','Paie et comptes',S1('paie'),owe.length>0)}${tile('stock','Mon stock',S1('stock'))}${tile('prix','Mes prix',S1('prices'))}${tile('parti','Parti du stock',S1('out'),out)}${tile('note','Historique',S1('histo'))}${tile('place','À leur place',S1('place'))}</div>`;
+    return`<div class="prv">${LCK}Toi seul le vois</div>${al}${cof('coffre','Mon bénéfice',eur(gainAll().b),'Mes journées',S1('jours'))}<div class="g6">${tile('paie','Paie et comptes',S1('paie'),owe.length>0||lotFin().length>0)}${tile('stock','Mon stock',S1('stock'))}${tile('prix','Mes prix',S1('prices'))}${tile('parti','Parti du stock',S1('out'),out)}${tile('note','Historique',S1('histo'))}${tile('place','À leur place',S1('place'))}</div>`;
   }
   const p=me(),W=work(p),l=p.job==='l',on=payOn(p.id),a=on&&account(p),d=W.ever('d'),h=r2(holds(C,p)-(l?C.wait[p.id]||0:C.sentW[p.id]||0));
-  const hd=on?cof(l?'sacoche':'tresor','Ma paie',eur(Math.max(0,a.hide?a.due:a.all)),l&&h>0?'À rendre '+eur(h):'Voir le détail',S1('cpt')):cof(l?'sacoche':'tresor','Mon record',d.v?W.u(d.v):'Bientôt',l&&h>0?'À rendre '+eur(h):'Mon activité',E1(l&&h>0?'rendu':'act'));
+  const hd=on?cof(l?'sacoche':'tresor','Ma paie',eur(r2(Math.max(0,a.hide?a.due:a.all)+lotTot(lotOpen(lotsP(p.id))))),l&&h>0?'À rendre '+eur(h):'Voir le détail',S1('cpt')):cof(l?'sacoche':'tresor','Mon record',d.v?W.u(d.v):'Bientôt',l&&h>0?'À rendre '+eur(h):'Mon activité',E1(l&&h>0?'rendu':'act'));
   return`<div class="prv">${LCK}Ton coin à toi</div>${hd}<div class="g6">${l?tile('parti','Ma tournée',E1('map'),r)+tile('vendu','J’ai vendu',E1('note'))+tile('paie','Argent rendu',E1('rendu'))+tile('sac','Sur moi',E1('rendu'))+tile('trophee','Mes records',E1('act'))+tile('note','Mes notes',E1('notes')):tile('donne',esc(E.give||'Je donne'),E1('give'),w)+tile('stock',esc(E.add||'J’ajoute'),E1('add'))+tile('compte','Compter',E1('count'))+tile('trophee','Mes records',E1('act'))+tile('note','Mes notes',E1('notes'))+tile('parti','Bilan '+(drivers().length===1?esc(drivers()[0].name):'livreurs'),drivers().length===1?`data-a="see" data-v="bilan" data-id="${drivers()[0].id}"`:E1('notes'))}</div>`;
 }
 VIEW.eq=C=>{
   const O=dirO(),S=eqStock(C),w=O.filter(x=>x.st==='wait').length,r=O.filter(x=>x.st==='road').length,nmMe=role?me().name:chefN(),seen_=Number(get('vlN'))||0;
-  const hz=S?`<${role?'div':'button data-a="see" data-v="stock"'} class="hz"><span class="sbl"><img src="${window.IM.o_sablier}" alt=""><img class="rf" src="${window.IM.o_sablier}" alt=""></span><span class="hzT"><small>Avant la paie</small>${S.left<=0?'<span class="q"><b>Fini</b></span><span class="j">Tout est vendu</span>':`<span class="q"><b>${S.n!=null?nb(S.n):Math.round(S.left*100)+' %'}</b><span>encore à vendre</span></span>${S.D==null?'':`<span class="j">${S.D<1?'Moins d’un jour':'Environ '+plural(S.D,'jour')}</span>`}<span class="pvd">${Math.round((1-S.left)*100)} % déjà vendu</span>`}</span><span class="bz">${S.L.slice(0,3).map(x=>`<span class="bl"><em>${esc(x.i.ic)}</em>${esc(x.i.name)}<b>${x.l>0?esc(x.t):'Vide'}</b><s>sur ${esc(x.tb)}</s></span><u><i style="width:${(x.r*100).toFixed(1)}%"></i></u>`).join('')}${S.L.length>3?`<span class="pl8">et ${plural(S.L.length-3,'autre produit').replace('autre produits','autres produits')}</span>`:''}</span></${role?'div':'button'}>`:`<div class="hz"><span class="sbl"><img src="${window.IM.o_sablier}" alt=""></span><span class="hzT"><small>Avant la paie</small><span class="q"><span>${isL()?'Le stock s’affichera ici dès que '+esc(chefN())+' aura ouvert l’application.':'Ajoute du stock pour lancer le sablier.'}</span></span></span></div>`;
+  const hz=hzCard(S);
   setTimeout(()=>{cyMove($('cyBox'),O);noteHear()});
   return`<div class="top hh1"><div class="l0"><small>Salut ${esc(nmMe)}</small>${NET?'<em class="netS" id="netS"></em>':''}</div><h1>${eqTop(O)}</h1></div>${hz}<button class="tz ${hms()}" data-a="eqT" data-v="map" aria-label="Commandes en direct, ouvrir la carte"><span class="cyX" id="cyBox">${cyHtml(O,{mx:15})}</span><span class="vo"></span><span class="hd2"><b>Commandes en direct</b><small>${whoGo(O)?'<i></i>'+esc(whoGo(O)):w+r?'':'Rien en cours'}</small></span><span class="bt2"><span class="cn"><span style="--k:#ffc970"><b>${w}</b>à préparer</span><span style="--k:#62e0d5"><b>${r}</b>en route</span></span>${seen_<3?`<span class="mn">${HANDi}Toucher pour agrandir</span>`:''}</span></button>`+eqPriv(C,O);
 };
@@ -5254,7 +5266,7 @@ VIEW.histo=C=>ttl('Historique','',1)+journal(C);
 VIEW.place=()=>ttl('À leur place','',1)+`<div class="k"><p class="hint" style="margin-top:0">Tu vois l’application comme eux. Pour revenir, touche « Revenir » en haut.</p>${E.people.filter(p=>!p.off).map(p=>`<button class="cr" data-a="as" data-id="${p.id}"><i>${esc([...p.name][0]||'?').toUpperCase()}</i><span>${esc(p.name)}<small>${esc(E.jobs[p.job]||'')}</small></span><em>${GO}</em></button>`).join('')||'<p class="hint">Ajoute ton équipe dans Réglages.</p>'}</div>`;
 const paie0=VIEW.paie;VIEW.paie=C=>{
   const {owe}=checks(C),P=E.people.filter(p=>!p.off),h=paie0(C),i=h.indexOf('</div>')+6;
-  return h.slice(0,i).replace('>Paie<','>Paie et comptes<')+(owe.length?`<div class="vd n2 o" style="--d:var(--to)"><b>Argent à récupérer</b><strong class="vv">${eur(tot(owe.map(x=>x[1])))}</strong>${owe.map(([p,n])=>`<div class="owR"><button class="rgB" data-a="see" data-v="argent" data-id="${p.id}"><span>${esc(p.name)}${owe.length>1?' : '+eur(n):''}</span><b>Détail</b></button><button class="pri" data-a="cashA" data-id="${p.id}">Tout reçu</button></div>`).join('')}</div>`:'')+`<div class="k"><h2>Leur fiche</h2>${P.map(p=>{const l=p.job==='l';return `<button class="cr" data-a="see" data-v="bilan" data-id="${p.id}"><i>${esc([...p.name][0]||'?').toUpperCase()}</i><span>${esc(p.name)}<small>${l?total(Object.fromEntries(Object.entries(C.l[p.id]).filter(x=>x[1]>0)))+(C.cash[p.id]>=.005?'':' sur lui'):'Donné : '+total(C.give)}</small></span><strong>${l?eur(Math.max(0,holds(C,p))):holds(C,p)>0?eur(holds(C,p)):''}</strong><em>${GO}</em></button>`}).join('')||'<p class="hint">Ajoute ton équipe dans Réglages.</p>'}</div>`+h.slice(i);
+  return h.slice(0,i).replace('>Paie<','>Paie et comptes<')+lotBoss()+(owe.length?`<div class="vd n2 o" style="--d:var(--to)"><b>Argent à récupérer</b><strong class="vv">${eur(tot(owe.map(x=>x[1])))}</strong>${owe.map(([p,n])=>`<div class="owR"><button class="rgB" data-a="see" data-v="argent" data-id="${p.id}"><span>${esc(p.name)}${owe.length>1?' : '+eur(n):''}</span><b>Détail</b></button><button class="pri" data-a="cashA" data-id="${p.id}">Tout reçu</button></div>`).join('')}</div>`:'')+`<div class="k"><h2>Leur fiche</h2>${P.map(p=>{const l=p.job==='l';return `<button class="cr" data-a="see" data-v="bilan" data-id="${p.id}"><i>${esc([...p.name][0]||'?').toUpperCase()}</i><span>${esc(p.name)}<small>${l?total(Object.fromEntries(Object.entries(C.l[p.id]).filter(x=>x[1]>0)))+(C.cash[p.id]>=.005?'':' sur lui'):'Donné : '+total(C.give)}</small></span><strong>${l?eur(Math.max(0,holds(C,p))):holds(C,p)>0?eur(holds(C,p)):''}</strong><em>${GO}</em></button>`}).join('')||'<p class="hint">Ajoute ton équipe dans Réglages.</p>'}</div>`+h.slice(i);
 };
 ACT.eqT=d=>{
   const v=d.v,foc=()=>setTimeout(()=>{const i=$('eqIn');if(i){i.scrollIntoView({block:'center'});i.focus({preventScroll:true})}},60),to=t=>setTimeout(()=>{const h=[...document.querySelectorAll('#crew h2')].find(x=>x.textContent.startsWith(t));if(h)scrollTo(0,h.getBoundingClientRect().top+scrollY-20)},60);
@@ -5319,10 +5331,10 @@ function seaD(m,o){
   if(m==='w'){a=dU(W.getFullYear(),W.getMonth(),W.getDate()-7*o);const A=new Date(a),y=A.getFullYear(),k=A.getMonth(),d=A.getDate();b=dU(y,k,d+7);pa=dU(y,k,d-7);pb=a;for(let i=0;i<7;i++)C.push({a:dU(y,k,d+i),b:dU(y,k,d+i+1),l:'LMMJVSD'[i],L:dayW(dU(y,k,d+i))});T=o?label(a,'week'):'Cette semaine'}
   else if(m==='m'){a=dU(Y,M-o,1);b=dU(Y,M-o+1,1);pa=dU(Y,M-o-1,1);pb=a;for(let x=a;x<b;){const w=new Date(x),e=Math.min(b,dU(w.getFullYear(),w.getMonth(),w.getDate()+7-(w.getDay()+6)%7)),f=w.getDate(),g=new Date(e-1).getDate();C.push({a:x,b:e,l:f===g?String(f):f+'-'+g,L:f===g?'Le '+nth(w)+' '+moN(w):'Du '+nth(w)+' au '+g+' '+moN(w)});x=e}T=o?label(a,'month'):'Ce mois-ci'}
   else{a=dU(Y-o,0,1);b=dU(Y-o+1,0,1);pa=dU(Y-o-1,0,1);pb=a;for(let i=0;i<12;i++)C.push({a:dU(Y-o,i,1),b:dU(Y-o,i+1,1),l:'JFMAMJJASOND'[i],L:label(dU(Y-o,i,1),'month')});T=o?'Année '+(Y-o):'Cette année'}
-  const inn=(x,y)=>orders.filter(q=>q.date>=x&&q.date<y),L=inn(a,b);C.forEach(c=>{const q=L.filter(x=>x.date>=c.a&&x.date<c.b);c.L0=q;c.v=sum(q);c.f=c.a>Date.now()});
+  const inn=(x,y)=>oA().filter(q=>q.date>=x&&q.date<y),L=inn(a,b);C.forEach(c=>{const q=L.filter(x=>x.date>=c.a&&x.date<c.b);c.L0=q;c.v=sum(q);c.f=c.a>Date.now()});
   let cut=pb;if(!o){const N=new Date();cut=Math.min(pb,m==='w'?dU(N.getFullYear(),N.getMonth(),N.getDate()-7)+(Date.now()-dayOf(Date.now())):m==='m'?dU(Y,M-1,N.getDate())+(Date.now()-dayOf(Date.now())):dU(Y-1,M,N.getDate())+(Date.now()-dayOf(Date.now())))}
-  const by=new Map();L.forEach(q=>shares(q).forEach(([k,v])=>by.set(k,plus(by.get(k)||0,v))));
-  return{a,b,C,T,L,v:sum(L),cl:new Set(L.map(key)).size,p:sum(inn(pa,cut)),has:orders.some(q=>q.date<a),ben:r2(gainAll(a).b-(b<Date.now()?gainAll(b).b:0)),top:[...by].sort((x,y)=>y[1]-x[1]),half:!o};
+  const by=new Map();L.forEach(q=>(role?[...new Set(q.l9.map(x=>x.p))].map(p=>[p,1]):shares(q)).forEach(([k,v])=>by.set(k,plus(by.get(k)||0,v))));
+  return{a,b,C,T,L,v:sum(L),cl:role?0:new Set(L.map(key)).size,p:sum(inn(pa,cut)),has:oA().some(q=>q.date<a),ben:role?0:r2(gainAll(a).b-(b<Date.now()?gainAll(b).b:0)),top:[...by].sort((x,y)=>y[1]-x[1]),half:!o};
 }
 const dayW2=t=>{const d=new Date(t);return cap(d.toLocaleDateString('fr-FR',{weekday:'long'}))+' '+nth(d)+' '+moN(d)+year(d)};
 // la scène : les vraies positions de l'image, pour poser chaque tour à la bonne hauteur
@@ -5338,46 +5350,46 @@ function seaSvg(q,C,sel,o={}){
       d+=`<clipPath id="${id}${i}"><polygon points="${pl.map(s).join(' ')}"/></clipPath>`;
       g+=`<ellipse cx="${u}" cy="${B0[0][1]+8}" rx="${(B0[1][0]-B0[0][0])*.95}" ry="${H*.012}" fill="${on?'#ffb54d':'#5df0e2'}" opacity=".42" filter="url(#${id}f)"/><g clip-path="url(#${id}${i})"><use href="#${id}${on?'o':'t'}" transform="translate(${(u-z*e).toFixed(2)} 0) scale(${z.toFixed(4)} 1)"/></g><polygon points="${T0.map(s).join(' ')}" fill="${on?'#ffe0a0':'#c98b62'}" stroke="#ffcf8a" stroke-width="2"/><polygon points="${pl.map(s).join(' ')}" fill="none" stroke="${on?'#ffe3a8':'#e0a462'}" stroke-width="2" opacity=".75"/>`;
     }else g+=`<polygon points="${B0.map(s).join(' ')}" fill="#d9f2ef" fill-opacity="${c.f?.22:.42}" stroke="#ffcf8a" stroke-width="2" opacity=".85"/>`;
-    if(!o.mini){const cx=P(x,-hw,0)[0]/W*100,ty=T0[2][1]/H*100,by=B0[0][1]/H*100;if(c.v>0&&!hid&&(n<=7||on))t+=`<b class="q7${on?' z':''}" style="left:${cx.toFixed(2)}%;top:${(ty-1.6).toFixed(2)}%">${n<=7||on?eur(Math.round(c.v)):''}</b>`;t+=`<b class="j7${on?' z':''}${c.v?'':' n'}" style="left:${cx.toFixed(2)}%;top:${(by+3.2).toFixed(2)}%">${c.l}</b><button data-se="j" data-i="${i}" aria-label="${esc(c.L+' : '+money(c.v))}" style="left:${(cx-50/Math.max(7,n)).toFixed(2)}%;width:${(100/Math.max(7,n)).toFixed(2)}%"></button>`}});
+    if(!o.mini){const cx=P(x,-hw,0)[0]/W*100,ty=T0[2][1]/H*100,by=B0[0][1]/H*100;if(c.v>0&&!hid&&(n<=7||on))t+=`<b class="q7${on?' z':''}" style="left:${cx.toFixed(2)}%;top:${(ty-1.6).toFixed(2)}%">${n<=7||on?mA(Math.round(c.v)):''}</b>`;t+=`<b class="j7${on?' z':''}${c.v?'':' n'}" style="left:${cx.toFixed(2)}%;top:${(by+3.2).toFixed(2)}%">${c.l}</b><button data-se="j" data-i="${i}" aria-label="${esc(c.L+' : '+mA(c.v))}" style="left:${(cx-50/Math.max(7,n)).toFixed(2)}%;width:${(100/Math.max(7,n)).toFixed(2)}%"></button>`}});
   const I=(k,w)=>`<image id="${id}${w}" href="${window.IM[k]}" x="0" y="${R[0]*H}" width="${W}" height="${(R[1]-R[0])*H}" preserveAspectRatio="none"/>`;
   return`<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" aria-hidden="true"><defs>${I(S.k[1],'t')}${I(S.k[2],'o')}<filter id="${id}f" x="-50%" y="-200%" width="200%" height="500%"><feGaussianBlur stdDeviation="${H*.007}"/></filter>${d}</defs><image href="${window.IM[S.k[0]]}" width="${W}" height="${H}" preserveAspectRatio="none"/>${g}</svg>${t}`;
 }
 const lastJ=C=>{let j=C.findIndex(c=>c.a<=Date.now()&&c.b>Date.now());if(j>=0&&!C[j].v){let k=j;while(k>=0&&!C[k].v)k--;if(k>=0)j=k}if(j<0){j=C.length-1;while(j>0&&!C[j].v)j--}return j};
-const nCo=(L,c)=>plural(L.length,'commande')+', '+plural(c,'client');
+const nCo=(L,c)=>role?wA(L.length):plural(L.length,'commande')+', '+plural(c,'client');
 function seaCard(){
   const z=$('seaK');if(!z)return;const D=seaD('w',0),j=lastJ(D.C);
-  z.innerHTML=`<button id="CZ" aria-label="Cette semaine, ouvrir en grand">${seaSvg('c',D.C,j,{mini:1})}<span class="a"><span>Cette semaine</span><span>${cap(new Date().toLocaleDateString('fr-FR',{weekday:'long'}))} ${nth(new Date())} ${moN(new Date())}</span></span><span class="b">${money(D.v)}</span><span class="c">${nCo(D.L,D.cl)}</span>${(Number(get('seN'))||0)<3?`<span class="m7">${HANDi}Toucher</span>`:''}</button>`;$('CZ').onclick=seaOpen;
+  z.innerHTML=`<button id="CZ" aria-label="Cette semaine, ouvrir en grand">${seaSvg('c',D.C,j,{mini:1})}<span class="a"><span>Cette semaine</span><span>${cap(new Date().toLocaleDateString('fr-FR',{weekday:'long'}))} ${nth(new Date())} ${moN(new Date())}</span></span><span class="b">${mA(D.v)}</span><span class="c">${nCo(D.L,D.cl)}</span>${(Number(get('seN'))||0)<3?`<span class="m7">${HANDi}Toucher</span>`:''}</button>`;$('CZ').onclick=seaOpen;
 }
 function seaOpen(){let b=$('IMM');if(!b){b=el('div','');b.id='IMM';b.setAttribute('role','dialog');b.setAttribute('aria-label','Mes chiffres en grand');document.body.append(b);seaGest(b)}se={m:'w',o:0,j:null};b.hidden=false;document.body.classList.add('vlO');set('seN',String((Number(get('seN'))||0)+1));seaDraw()}
 function seaShut(){const g=$('goalZone');if(g&&$('chX'))$('chX').append(g);const b=$('IMM');if(b){b.hidden=true;b.innerHTML=''}document.body.classList.remove('vlO');render()}
 function seaDraw(){
   const b=$('IMM');if(!b||b.hidden)return;const g=$('goalZone');if(g)$('chX').append(g);const D=seaD(se.m,se.o);if(se.j==null||se.j>=D.C.length)se.j=lastJ(D.C);const c=D.C[se.j],hid=get('hide')==='1',gp=r2(D.v-D.p),n=new Date(),N={w:['Sem. passée','Sem. d’avant'],m:['Mois passé','Mois d’avant'],y:['Année passée','Année d’avant']}[se.m][se.o?1:0];
-  b.innerHTML=`<div class="sc">${seaSvg('i',D.C,se.j)}</div><div class="sg7" role="group" aria-label="Période">${[['w','Semaine'],['m','Mois'],['y','Année']].map(([v,t])=>`<button data-se="m" data-v="${v}" aria-pressed="${v===se.m}">${t}</button>`).join('')}</div><button class="x7" data-se="x" aria-label="Fermer"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button><div class="h"><span>${esc(D.T)}</span><span>${se.o?'':cap(n.toLocaleDateString('fr-FR',{weekday:'long'}))+' '+nth(n)+' '+moN(n)}</span></div><div class="t">${money(D.v)}</div><div class="s">${nCo(D.L,D.cl)}</div>${D.has&&!hid&&gp?`<div class="up7${gp<0?' dn':''}">${gp>0?'+':'−'}${eur(Math.abs(gp))}</div>`:''}<div class="ft"><div class="nv"><button data-se="o" data-v="1" aria-label="Période d’avant"${D.has?'':' disabled'}><svg viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg></button><span id="seaG"></span><button data-se="o" data-v="-1" aria-label="Période d’après"${se.o?'':' disabled'}><svg viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></button></div><div class="tr7"><div><small>${N}</small><b>${D.has?money(D.p):'–'}</b>${se.o?'':'<i>au même jour</i>'}</div><div><small>Bénéfice</small><b class="o">${hid?'•••':eur(D.ben)}</b></div><button data-se="top"><small>Le plus vendu</small><b>${D.top.length?esc((x=>x?x.ic+' ':'')(E.items.find(i=>i.name===D.top[0][0])))+esc(D.top[0][0]):'–'}</b></button></div><button class="d" data-se="d"><span><b>${esc(se.m==='w'?dayW2(c.a):c.L)}</b><small>${c.f?'À venir':plural(c.L0.length,'commande')}</small></span><strong>${c.f?'':money(c.v)}</strong></button></div>`;
+  b.innerHTML=`<div class="sc">${seaSvg('i',D.C,se.j)}</div><div class="sg7" role="group" aria-label="Période">${[['w','Semaine'],['m','Mois'],['y','Année']].map(([v,t])=>`<button data-se="m" data-v="${v}" aria-pressed="${v===se.m}">${t}</button>`).join('')}</div><button class="x7" data-se="x" aria-label="Fermer"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button><div class="h"><span>${esc(D.T)}</span><span>${se.o?'':cap(n.toLocaleDateString('fr-FR',{weekday:'long'}))+' '+nth(n)+' '+moN(n)}</span></div><div class="t">${mA(D.v)}</div><div class="s">${nCo(D.L,D.cl)}</div>${D.has&&!hid&&gp?`<div class="up7${gp<0?' dn':''}">${gp>0?'+':'−'}${(role?mA(Math.abs(gp)):eur(Math.abs(gp)))}</div>`:''}<div class="ft"><div class="nv"><button data-se="o" data-v="1" aria-label="Période d’avant"${D.has?'':' disabled'}><svg viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg></button><span id="seaG"></span><button data-se="o" data-v="-1" aria-label="Période d’après"${se.o?'':' disabled'}><svg viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></button></div><div class="tr7"><div><small>${N}</small><b>${D.has?mA(D.p):'–'}</b>${se.o?'':'<i>au même jour</i>'}</div>${role?acSea(D,c):`<div><small>Bénéfice</small><b class="o">${hid?'•••':eur(D.ben)}</b></div><button data-se="top"><small>Le plus vendu</small><b>${D.top.length?esc((x=>x?x.ic+' ':'')(E.items.find(i=>i.name===D.top[0][0])))+esc(D.top[0][0]):'–'}</b></button>`}</div><button class="d" data-se="d"><span><b>${esc(se.m==='w'?dayW2(c.a):c.L)}</b><small>${c.f?'À venir':wA(c.L0.length)}</small></span><strong>${c.f?'':mA(c.v)}</strong></button></div>`;
   if(se.m==='m'&&!se.o&&g)$('seaG').append(g);
 }
 function seaGest(b){
   let x0=null,y0=0,mv=false;b.addEventListener('pointerdown',e=>{x0=e.target.closest('#goalZone')?null:e.clientX;y0=e.clientY;mv=false});
   b.addEventListener('pointerup',e=>{if(x0==null)return;const d=e.clientX-x0,v=e.clientY-y0;x0=null;if(Math.abs(d)>55&&Math.abs(d)>Math.abs(v)*1.6){mv=true;setTimeout(()=>mv=false,60);seaGo(d>0?1:-1)}else if(v>110&&Math.abs(d)<60){mv=true;setTimeout(()=>mv=false,60);seaShut()}});
   b.addEventListener('click',e=>{const t=e.target.closest('[data-se]');if(!t||mv)return;const a=t.dataset.se;if(a==='x')return seaShut();if(a==='m'){se={m:t.dataset.v,o:0,j:null};return seaDraw()}if(a==='o')return seaGo(+t.dataset.v);if(a==='j'){se.j=+t.dataset.i;return seaDraw()}
-    const D=seaD(se.m,se.o),c=D.C[se.j];if(a==='d')return c.f||shOpen(se.m==='w'?dayW2(c.a):c.L,c.L0);if(a==='top')shTop(D)});
+    const D=seaD(se.m,se.o),c=D.C[se.j];if(a==='d')return c.f||shOpen(se.m==='w'?dayW2(c.a):c.L,c.L0);if(a==='top')(role?acTop:shTop)(D)});
 }
 const seaGo=k=>{if(k>0&&!seaD(se.m,se.o).has||se.o+k<0)return;se.o+=k;se.j=null;seaDraw()};
 // ---- la feuille du bas : les commandes d'un jour, une semaine jour par jour, les produits
 function sheet(h,fill){let b=$('SHT');if(!b){b=el('div','');b.id='SHT';document.body.append(b);b.addEventListener('click',e=>{if(e.target===b||e.target.closest('[data-shx]'))shX()})}const z=$('prodZ');if(z)$('chX').append(z);b.innerHTML=`<div class="fe" role="dialog">${h}<button class="link md" data-shx>Fermer</button></div>`;b.hidden=false;if(fill)fill(b.querySelector('.fe'))}
 const shX=()=>{const z=$('prodZ');if(z)$('chX').append(z);const b=$('SHT');if(b){b.hidden=true;b.innerHTML=''}};
-const shHd=(t,L)=>`<div class="bh9"><div><h2>${esc(t)}</h2><small>${plural(L.length,'commande')}</small></div><strong>${money(sum(L))}</strong></div>`,shLi=o=>`<li><span>${esc(who(o))}<em>${esc(inOf(o)||'Sans produit')}</em></span><strong>${money(o.amount)}</strong></li>`;
-function shOpen(t,L){const D=[...groupBy(L,dayOf)].sort((a,b)=>b[0]-a[0]);sheet(shHd(t,L)+(L.length?D.map(([d,o])=>(D.length>1?`<h3>${esc(dayW2(d))}<b>${money(sum(o))}</b></h3>`:'')+`<ul>${o.slice().reverse().map(shLi).join('')}</ul>`).join(''):'<p class="hint">Pas de commande.</p>'))}
-function shWeek(a){const A=new Date(a),B=groupBy(orders.filter(o=>o.date>=a&&o.date<dU(A.getFullYear(),A.getMonth(),A.getDate()+7)),dayOf),R=[0,1,2,3,4,5,6].map(i=>dU(A.getFullYear(),A.getMonth(),A.getDate()+i)).map(t=>[t,B.get(t)||[]]),L=R.flatMap(x=>x[1]),m=Math.max(1,...R.map(x=>sum(x[1]))),hid=get('hide')==='1';
-  sheet(shHd(label(a,'week'),L)+R.map(([t,o])=>{const d=new Date(t),v=sum(o),f=t>Date.now();return`<button class="rw9${v===m?' m9':''}${f?' n9':''}" data-dt="${t}"${o.length?'':' disabled'}><span>${cap(d.toLocaleDateString('fr-FR',{weekday:'long'}))} ${nth(d)}</span><u><i style="width:${hid?0:(v/m*100).toFixed(0)}%"></i></u><b>${f?'à venir':v?money(v):'–'}</b></button>`}).join(''),f=>f.querySelectorAll('[data-dt]').forEach(b=>b.onclick=()=>shOpen(dayW2(+b.dataset.dt),B.get(+b.dataset.dt)||[])))}
-function shTop(D){const s=D.v||1;sheet(`<div class="bh9"><div><h2>Le plus vendu</h2><small>${esc(D.T)}</small></div></div>${D.top.map(([k,v])=>`<div class="rw9"><span>${esc((x=>x?x.ic+' ':'')(E.items.find(i=>i.name===k))+k)}</span><u><i style="width:${get('hide')==='1'?0:(v/D.top[0][1]*100).toFixed(0)}%"></i></u><b>${money(v)}</b></div>`).join('')||'<p class="hint">Rien pour l’instant.</p>'}`,f=>{const z=$('prodZ');if(z)f.insertBefore(z,f.lastChild)})}
+const shHd=(t,L)=>`<div class="bh9"><div><h2>${esc(t)}</h2><small>${wA(L.length)}</small></div><strong>${mA(sum(L))}</strong></div>`,shLi=o=>role?acLi(o):`<li><span>${esc(who(o))}<em>${esc(inOf(o)||'Sans produit')}</em></span><strong>${mA(o.amount)}</strong></li>`;
+function shOpen(t,L){const D=[...groupBy(L,dayOf)].sort((a,b)=>b[0]-a[0]);sheet(shHd(t,L)+(L.length?D.map(([d,o])=>(D.length>1?`<h3>${esc(dayW2(d))}<b>${mA(sum(o))}</b></h3>`:'')+`<ul>${o.slice().reverse().map(shLi).join('')}</ul>`).join(''):'<p class="hint">Pas de commande.</p>'))}
+function shWeek(a){const A=new Date(a),B=groupBy(oA().filter(o=>o.date>=a&&o.date<dU(A.getFullYear(),A.getMonth(),A.getDate()+7)),dayOf),R=[0,1,2,3,4,5,6].map(i=>dU(A.getFullYear(),A.getMonth(),A.getDate()+i)).map(t=>[t,B.get(t)||[]]),L=R.flatMap(x=>x[1]),m=Math.max(1,...R.map(x=>sum(x[1]))),hid=get('hide')==='1';
+  sheet(shHd(label(a,'week'),L)+R.map(([t,o])=>{const d=new Date(t),v=sum(o),f=t>Date.now();return`<button class="rw9${v===m?' m9':''}${f?' n9':''}" data-dt="${t}"${o.length?'':' disabled'}><span>${cap(d.toLocaleDateString('fr-FR',{weekday:'long'}))} ${nth(d)}</span><u><i style="width:${hid?0:(v/m*100).toFixed(0)}%"></i></u><b>${f?'à venir':v?mA(v):'–'}</b></button>`}).join(''),f=>f.querySelectorAll('[data-dt]').forEach(b=>b.onclick=()=>shOpen(dayW2(+b.dataset.dt),B.get(+b.dataset.dt)||[])))}
+function shTop(D){const s=D.v||1;sheet(`<div class="bh9"><div><h2>Le plus vendu</h2><small>${esc(D.T)}</small></div></div>${D.top.map(([k,v])=>`<div class="rw9"><span>${esc((x=>x?x.ic+' ':'')(E.items.find(i=>i.name===k))+k)}</span><u><i style="width:${get('hide')==='1'?0:(v/D.top[0][1]*100).toFixed(0)}%"></i></u><b>${mA(v)}</b></div>`).join('')||'<p class="hint">Rien pour l’instant.</p>'}`,f=>{const z=$('prodZ');if(z)f.insertBefore(z,f.lastChild)})}
 // ---- le calendrier
 function calD(){
-  const z=$('calK');if(!z)return;const n=new Date(),T=dayOf(n),a=dU(n.getFullYear(),n.getMonth()-ca.o,1),A=new Date(a),b=dU(A.getFullYear(),A.getMonth()+1,1),B=groupBy(orders,dayOf),v=t=>sum(B.get(t)||[]),hid=get('hide')==='1',D=[];for(let x=a;x<b;){D.push(x);const q=new Date(x);x=dU(q.getFullYear(),q.getMonth(),q.getDate()+1)}
+  const z=$('calK');if(!z)return;const n=new Date(),T=dayOf(n),a=dU(n.getFullYear(),n.getMonth()-ca.o,1),A=new Date(a),b=dU(A.getFullYear(),A.getMonth()+1,1),B=groupBy(oA(),dayOf),v=t=>sum(B.get(t)||[]),hid=get('hide')==='1',D=[];for(let x=a;x<b;){D.push(x);const q=new Date(x);x=dU(q.getFullYear(),q.getMonth(),q.getDate()+1)}
   const m=Math.max(1,...D.map(v));if(!ca.d||ca.d<a||ca.d>=b){const w=D.filter(t=>t<=T&&v(t));ca.d=D.includes(T)&&v(T)?T:w.length?w[w.length-1]:D.includes(T)?T:D[0]}
   let h='';const f=startOf(a,'week');for(let w=f;w<b;){const q=new Date(w),R=[0,1,2,3,4,5,6].map(i=>dU(q.getFullYear(),q.getMonth(),q.getDate()+i)),s=R.reduce((x,t)=>plus(x,v(t)),0),now=R.includes(T);
-    h+=`<div class="r6${now?' c6':''}">${R.map(t=>t<a||t>=b?'<span></span>':`<button class="d6${t===ca.d?' z6':''}${t>T?' f6':''}" data-ca="d" data-t="${t}" aria-label="${esc(dayW2(t)+' : '+money(v(t)))}">${v(t)&&!hid?`<i style="height:${Math.max(10,v(t)/m*100).toFixed(0)}%"></i>`:''}<b>${new Date(t).getDate()}</b></button>`).join('')}<button class="e6" data-ca="w" data-t="${w}"${s?'':' disabled'}>${s?money(Math.round(s)).replace(/,00/,''):'–'}</button></div>`;w=dU(q.getFullYear(),q.getMonth(),q.getDate()+7)}
-  const L=B.get(ca.d)||[],o=orders.length&&orders.some(x=>x.date<a),dd=new Date(ca.d);
-  z.innerHTML=`<div class="t6"><button data-ca="o" data-v="1" aria-label="Mois d’avant"${o?'':' disabled'}><svg viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg></button><h3>${cap(moN(A))}${year(A)}</h3><button data-ca="o" data-v="-1" aria-label="Mois d’après"${ca.o?'':' disabled'}><svg viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></button><strong>${money(D.reduce((x,t)=>plus(x,v(t)),0))}</strong></div><div class="l6">${[...'LMMJVSD'].map(x=>`<span>${x}</span>`).join('')}<span></span></div>${h}<button class="j6" data-ca="l"${L.length?'':' disabled'}><span>${cap(dd.toLocaleDateString('fr-FR',{weekday:'long'}))} ${nth(dd)}, ${L.length?plural(L.length,'commande'):'rien'}</span><strong>${L.length?money(sum(L)):''}</strong>${L.length?GO:''}</button>`;
+    h+=`<div class="r6${now?' c6':''}">${R.map(t=>t<a||t>=b?'<span></span>':`<button class="d6${t===ca.d?' z6':''}${t>T?' f6':''}" data-ca="d" data-t="${t}" aria-label="${esc(dayW2(t)+' : '+mA(v(t)))}">${v(t)&&!hid?`<i style="height:${Math.max(10,v(t)/m*100).toFixed(0)}%"></i>`:''}<b>${new Date(t).getDate()}</b></button>`).join('')}<button class="e6" data-ca="w" data-t="${w}"${s?'':' disabled'}>${s?mA(Math.round(s)).replace(/,00/,''):'–'}</button></div>`;w=dU(q.getFullYear(),q.getMonth(),q.getDate()+7)}
+  const L=B.get(ca.d)||[],o=oA().some(x=>x.date<a),dd=new Date(ca.d);
+  z.innerHTML=`<div class="t6"><button data-ca="o" data-v="1" aria-label="Mois d’avant"${o?'':' disabled'}><svg viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg></button><h3>${cap(moN(A))}${year(A)}</h3><button data-ca="o" data-v="-1" aria-label="Mois d’après"${ca.o?'':' disabled'}><svg viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></button><strong>${mA(D.reduce((x,t)=>plus(x,v(t)),0))}</strong></div><div class="l6">${[...'LMMJVSD'].map(x=>`<span>${x}</span>`).join('')}<span></span></div>${h}<button class="j6" data-ca="l"${L.length?'':' disabled'}><span>${cap(dd.toLocaleDateString('fr-FR',{weekday:'long'}))} ${nth(dd)}, ${L.length?wA(L.length):'rien'}</span><strong>${L.length?mA(sum(L)):''}</strong>${L.length?GO:''}</button>`;
 }
 function calInit(){
   const S=$('stats'),B=S.querySelector('.k.big'),D=[...S.querySelectorAll('details.k')],X=el('div',''),a=el('div',''),c=el('div','');X.id='chX';X.hidden=true;a.id='seaK';c.id='calK';B.before(a,c);
@@ -5385,7 +5397,7 @@ function calInit(){
   X.append(B,...D,$('calB'),$('rapB'),pz);S.append(X);
   // Meilleurs clients va dans Clients, Mes promos dans Mon compte
   const t=D.find(d=>d.contains($('top')));if(t)$('cjH').after(t);
-  c.addEventListener('click',e=>{const q=e.target.closest('[data-ca]');if(!q)return;const k=q.dataset.ca;if(k==='o'){ca.o=Math.max(0,ca.o+(+q.dataset.v));ca.d=0;return calD()}if(k==='d'){ca.d=+q.dataset.t;return calD()}if(k==='w')return shWeek(+q.dataset.t);shOpen(dayW2(ca.d),orders.filter(o=>dayOf(o.date)===ca.d))});
+  c.addEventListener('click',e=>{const q=e.target.closest('[data-ca]');if(!q)return;const k=q.dataset.ca;if(k==='o'){ca.o=Math.max(0,ca.o+(+q.dataset.v));ca.d=0;return calD()}if(k==='d'){ca.d=+q.dataset.t;return calD()}if(k==='w')return shWeek(+q.dataset.t);shOpen(dayW2(ca.d),oA().filter(o=>dayOf(o.date)===ca.d))});
 }
 calInit();
 const cpt0=VIEW.compte;VIEW.compte=C=>cpt0(C)+`<div class="g6 g3">${tile('diamant','Ce qui rapporte','data-a="ch46" data-v="rap"')}${tile('promo','Mes promos','data-a="ch46" data-v="pro"')}${tile('calc','Mes calculs','data-a="ch46" data-v="cal"')}</div>`;
@@ -5400,7 +5412,120 @@ function stTick(p,C){
 }
 // ce qui se met à jour quand une donnée change
 const rend0=render;render=function(){rend0();if(!$('stats').hidden){seaCard();calD()}if($('IMM')&&!$('IMM').hidden)seaDraw()};
+// ======== Mon activité : la mer et le calendrier de Mes chiffres, avec seulement ce que l'employé a fait lui-même ========
+const acP=(p=me())=>payOn(p.id)&&payOf(p.id).act!=='t';
+// ce qu'il a gagné, jour par jour : sa part de chaque stock au fur et à mesure des ventes, plus le reste de sa paie
+function acPay(p){
+  const L=[];lotsP(p.id).forEach(x=>{const D=Object.keys(x.d).sort();let s=0;D.forEach((t,i)=>{const v=x.z&&i===D.length-1?r2(x.v-s):r2(x.v*x.d[t]);s=r2(s+v);if(v>0)L.push({date:dtime(t)+432e5,amount:v,n9:lotNm(x.k),x9:pc(x.d[t])+' du stock vendu',l9:[]})})});
+  const a=account(p);a.D.forEach(d=>{if((!a.hide||d.ok)&&d.v)L.push({date:dtime(d.k)+432e5,amount:d.v,n9:'Ma journée',x9:d.parts.map(y=>y[0]).join(', '),l9:[]})});a.adj.forEach(x=>{if(!isLot(x.id))L.push({date:x.t,amount:x.v,n9:x.v<0?'Retenue':'Prime',x9:x.n||'',l9:[]})});
+  return L.sort((x,y)=>x.date-y.date);
+}
+const acW=p=>{if(!acP(p))return work(p);const D=new Map();acPay(p).forEach(o=>{const d=dayOf(o.date);D.set(d,r2((D.get(d)||0)+o.amount))});return work(p,D)};
+function acO(p=me()){
+  if(acP(p))return acPay(p);
+  const l=p.job==='l',L=[];E.ev.forEach(e=>{if(e.del)return;const q=(t,v,n)=>L.push({date:t,amount:r2(v),n9:n,l9:(e.lines||[]).filter(x=>!x.m)});
+    if(e.k==='order'){if(e.st!=='ok')return;if(!l)return q(atK(e),1,nmC(e));if(e.to===p.id&&e.am)q(atK(e),e.am,nmC(e))}else if(l&&e.k==='sale'&&e.by===p.id){const v=tot(e.lines.map(x=>x.m?0:x.v||0));if(v)q(e.t,v,'Vente')}});
+  return L.sort((a,b)=>a.date-b.date);
+}
+const oA=()=>role?acO():orders,mA=v=>role?isS()&&!acP()?nb(v):eur(v):money(v),wA=n=>role&&acP()?(n?'gagnés':'rien'):plural(n,isL()?'vente':'commande');
+function acSea(D,c){const W=work(me()),r=W.ever('d'),k={w:7,m:30,y:365}[se.m],d=new Set(D.L.map(o=>dayOf(o.date))).size;
+  if(acP()){const p=me(),O=lotOpen(lotsP(p.id)),a=account(p);return`<div><small>À recevoir</small><b class="o">${eur(r2(lotTot(O)+Math.max(0,a.hide?a.due:a.all)))}</b></div><button data-se="top"><small>Mes stocks</small><b>${O.length?plural(O.length,'stock'):'–'}</b></button>`}
+  return`<div><small>${'Ton record'}</small><b class="o">${r.v?mA(r.v):'–'}</b></div><button data-se="top"><small>${isL()?'Le plus vendu':'Le plus préparé'}</small><b>${D.top.length?esc(item(D.top[0][0]).ic+' '+item(D.top[0][0]).name):'–'}</b></button>`}
+const acTop=D=>acP()?sheet(`<div class="bh9"><div><h2>Mes stocks</h2><small>Ma paie, stock par stock</small></div></div>${lotsP(role).slice(0,20).map(lotRow).join('')||'<p class="hint">Pas encore de stock.</p>'}`,f=>f.querySelectorAll('.lpB[data-id]').forEach(b=>b.onclick=()=>ACT.lpO({id:b.dataset.id}))):sheet(`<div class="bh9"><div><h2>${isL()?'Le plus vendu':'Le plus préparé'}</h2><small>${esc(D.T)}</small></div></div>${D.top.map(([k,v])=>{const n=r3(D.L.reduce((a,o)=>a+tot3(o.l9,k),0));return`<div class="rw9"><span>${esc(item(k).ic+' '+item(k).name)}</span><u><i style="width:${(v/D.top[0][1]*100).toFixed(0)}%"></i></u><b>${esc(lotQ(k,n))}</b></div>`}).join('')||'<p class="hint">Rien pour l’instant.</p>'}`);
+const tot3=(L,k)=>L.reduce((a,x)=>a+(x.p===k?x.n:0),0),acLi=o=>`<li><span>${esc(o.n9)}<em>${esc(o.x9!=null?o.x9:o.l9.map(x=>item(x.p).name+' '+lotQ(x.p,x.n)).join(', ')||'Sans produit')}</em></span>${isL()||o.x9!=null?`<strong>${eur(o.amount)}</strong>`:''}</li>`;
+// la mer et le calendrier sont les mêmes objets que ceux du patron : ils changent seulement de place
+const seaH=$('seaK').parentNode,seaN=$('chX')&&$('chX').parentNode===seaH?$('chX'):null,SK9=$('seaK'),CK9=$('calK');
+function acHome(){if(SK9.parentNode!==seaH){seaH.insertBefore(SK9,seaN);seaH.insertBefore(CK9,seaN)}}
+const draw9=draw;draw=function(t){draw9(t);const z=$('acK');if(z&&role){z.append(SK9,CK9);seaCard();calD()}else if(!role)acHome()};
+
+// ======== Version 47 : la paie par stock. Un prix par stock et par employé, dans la fiche de paie de chacun (E.pay[x].lots) ========
+// Chacun ne reçoit que sa propre fiche : son prix et l'avancement du stock. Jamais un prix d'achat, un bénéfice, ni la paie d'un autre
+const lotNm=k=>{const d=new Date(dtime(k));return'Stock du '+nth(d)+' '+d.toLocaleDateString('fr-FR',{month:'long'})},lotId=(a,k)=>a+k.replace(/-/g,''),isLot=id=>/^(lot|lp)\d{8}$/.test(id);
+function clnL(o){const r={};o=plO(o);Object.keys(o).filter(k=>DAY.test(k)).sort().slice(-60).forEach(k=>{const x=plO(o[k]),v=r2(okN(x.v));if(!(v>0))return;r[k]={v,f:Math.max(0,Math.min(1,okN(x.f))),P:(Array.isArray(x.P)?x.P:[]).slice(0,40).map(y=>({p:okS(y&&y.p,40),n:Math.max(0,okN(y&&y.n)),l:Math.max(0,okN(y&&y.l))})).filter(y=>y.p),...(x.z===1&&{z:1}),...(q=>q.length&&{d:Object.fromEntries(q)})(Object.entries(plO(x.d)).filter(([t,n])=>DAY.test(t)&&okN(n)>0).sort().slice(-120).map(([t,n])=>[t,Math.min(1,okN(n))]))}});return r}
+const pyK=P=>P?canon({r:P.rules,h:!!P.hide,l:Object.fromEntries(Object.entries(P.lots||{}).map(([k,x])=>[k,x.v]))}):'';
+// tous les stocks, avec ce qui est vraiment vendu. f : la part vendue, z : fini
+function lotAll(){
+  const Z=lots();return Z.L.map(l=>{const P=l.it.map(i=>({p:i.p,n:i.n,l:Math.max(0,i.left)})).filter(x=>x.n>0),w=P.map(x=>pkW(item(x.p))),pk=P.length&&w.every(x=>x>0),z=!l.left;
+    const a=P.reduce((s,x,i)=>s+(pk?x.n/w[i]:1),0),b=P.reduce((s,x,i)=>s+(pk?x.l/w[i]:x.l/x.n),0);const d={};if(a)Z.X.forEach(x=>{if(x.lt!==l.d||!(x.n>0))return;const i=P.findIndex(y=>y.p===x.p);if(i<0)return;const t=dkey(x.t);d[t]=(d[t]||0)+(pk?x.n/w[i]:x.n/P[i].n)/a});Object.keys(d).forEach(t=>{d[t]=Math.round(d[t]*1e4)/1e4;if(!d[t])delete d[t]});return{k:dkey(l.d),P,z,d,e:l.left?l.end:l.b,no:l.no,noS:l.left&&l.noS,f:z?1:a?Math.round(Math.max(0,Math.min(.99,1-b/a))*1000)/1000:0}}).filter(x=>x.P.length);
+}
+const lotSnap=(x,l)=>({v:x.v,f:l.f,P:l.P,...(l.z&&{z:1}),...(l.d&&Object.keys(l.d).length&&{d:l.d})});
+// les stocks payés à quelqu'un : en cours, finis, payés
+function lotsP(id,A){
+  const S=clnL(payOf(id).lots),K=Object.keys(S);if(!K.length)return[];const M=LOCK()?null:new Map((A||lotAll()).map(l=>[l.k,l]));
+  return K.map(k=>{const l=M&&M.get(k),x=l?lotSnap(S[k],l):S[k],a=ledOf(id,lotId('lot',k)),b=ledOf(id,lotId('lp',k)),on=a&&!a.del,pd=on&&b&&!b.del?b.st:'';if(M&&!l&&!on)return null;
+    return{k,v:on?a.v:x.v,f:x.f,z:!!x.z,P:x.P,d:x.d||{},st:!on?x.z?'fini':'cours':pd||'du'}}).filter(x=>x).sort((a,b)=>a.k<b.k?1:-1);
+}
+const lotOpen=L=>L.filter(x=>x.st==='cours'||x.st==='fini'),lotTot=(L,s)=>tot(L.filter(x=>!s||x.st===s).map(x=>x.v)),lotFin=()=>{const A=E.people.some(p=>payOf(p.id).lots)?lotAll():[];return E.people.flatMap(p=>lotsP(p.id,A).filter(x=>x.st==='fini').map(x=>[p,x]))};
+const pc=f=>Math.round(f*100)+' %',lotQ=(p,n)=>{const i=item(p),w=pkW(i);return w?nb(Math.round(n/w*10)/10)+' paquet'+(n/w>=2?'s':''):qt(p,n)};
+const LST={cours:'En cours de vente',fini:'Fini, à recevoir',du:'Confirmé, à recevoir',wait:'Payé, à confirmer',ok:'✓ Reçu',no:'Pas reçu'};
+// ---- le patron tient à jour l'avancement que chacun voit
+let lotT0=0;
+function lotSync(){clearTimeout(lotT0);if(!NET||NET.kind!=='b'||role)return;lotT0=setTimeout(()=>{
+  if(!NET||NET.kind!=='b'||!live||role||!Object.values(E.pay).some(P=>P.lots))return;const M=new Map(lotAll().map(l=>[l.k,l]));let ch=false;
+  Object.values(E.pay).forEach(P=>{if(!P.lots)return;const S=clnL(P.lots),N={};Object.keys(S).forEach(k=>{const l=M.get(k);N[k]=l?lotSnap(S[k],l):S[k]});if(canon(N)!==canon(S)){P.lots=N;ch=true}});if(ch)saveE();
+},1200)}
+// ---- ce que voit l'employé, sous le sablier
+const lotRow=x=>`<button class="lpB" data-a="lpO" data-id="${x.k}"><span class="a">${lotNm(x.k)}<b>${eur(x.v)}</b></span><u><i style="width:${(x.f*100).toFixed(1)}%"></i></u><span class="c">${x.st==='cours'?pc(x.f)+' vendu':LST[x.st]}<em>Voir ${GO}</em></span></button>`;
+function lotHz(){
+  if(!role){const A=lotAll(),t=tot(E.people.flatMap(p=>lotOpen(lotsP(p.id,A)).map(x=>x.v)));return t?`<span class="lpG"><small>Paies à prévoir</small><b>${eur(t)}</b></span>`:''}
+  const O=lotOpen(lotsP(role)),c=O.filter(x=>x.st==='cours'),n=O.length;if(!n)return'';
+  return`<span class="lpG"><small>${c.length?'Ta paie en cours':'Ta paie à recevoir'}</small><b>${eur(lotTot(O))}</b></span>`;
+}
+// la case du sablier, courte : la carte doit se voir tout de suite
+function hzCard(S){
+  const im=`<span class="sbl"><img src="${window.IM.o_sablier}" alt=""></span>`,G=lotHz();
+  if(!S)return`<div class="hz sm7"><button class="hzA" data-a="hzO">${im}<span class="hzT">${G||'<small>Avant la paie</small>'}<span class="ql">${isL()?'Le stock s’affichera dès que '+esc(chefN())+' aura ouvert l’application.':'Ajoute du stock pour lancer le sablier.'}</span></span></button></div>`;
+  const q=S.left<=0?'Tout est vendu':(S.n!=null?nb(S.n):Math.round(S.left*100)+' %')+' à vendre'+(S.D==null?'':S.D<1?', moins d’un jour':', environ '+plural(S.D,'jour'));
+  return`<div class="hz sm7"><button class="hzA" data-a="hzO" aria-label="Voir les détails">${im}<span class="hzT">${G||`<small>Avant la paie</small><span class="lpG"><b>${S.left<=0?'Fini':Math.round((1-S.left)*100)+' %'}</b></span>`}<span class="ql">${q}</span></span><span class="go7">${GO}</span></button><div class="ch7">${S.L.slice(0,4).map(x=>`<button data-a="hzO" data-id="${x.i.id}"><span><em>${esc(x.i.ic)}</em>${esc(x.i.name)}<b>${x.l>0?esc(x.t.replace(/ paquets?$/,'')):'Vide'}</b></span><u><i style="width:${(x.r*100).toFixed(1)}%"></i></u></button>`).join('')}</div></div>`;
+}
+const lotBen=(l,pay)=>l.no?'<p class="wt" style="margin:8px 0">Il manque un prix d’achat : je ne peux pas calculer ton bénéfice.</p>':`<div class="bn7"><span>${l.z?'Ton bénéfice':'Bénéfice prévu'}<b>${eur(l.e)}</b></span><span>Paies<b data-bp>− ${eur(pay)}</b></span><span>Il te reste<b data-br class="${r2(l.e-pay)<0?'wt':'yes'}">${eur(r2(l.e-pay))}</b></span></div>${l.noS?'<p class="tip wt">Il manque un prix de vente : ton bénéfice sera plus haut.</p>':''}`;
+ACT.hzO=d=>{
+  const S=eqStock(calc()),X=S?S.L.filter(x=>!d.id||x.i.id===d.id):[],has=l=>!d.id||l.P.some(y=>y.p===d.id),A=role?[]:lotAll().filter(l=>!l.z&&has(l)).reverse(),M=role?lotOpen(lotsP(role)).filter(has):[];
+  sheet(`<div class="bh9"><div><h2>${d.id&&X[0]?esc(X[0].i.ic+' '+X[0].i.name):'Avant la paie'}</h2><small>${X.length===1?X[0].l>0?'Reste '+esc(X[0].t)+' sur '+esc(X[0].tb):'Tout est vendu':S?Math.round((1-S.left)*100)+' % déjà vendu':''}</small></div>${role&&M.length?`<strong>${eur(lotTot(M))}</strong>`:''}</div>`
+  +X.map(x=>`<div class="lpP"><span>${esc(x.i.name)}</span><b>${Math.round((1-x.r)*100)} % vendu</b><u><i style="width:${((1-x.r)*100).toFixed(1)}%"></i></u></div>`).join('')
+  +(role?M.length?'<h3>Ta paie, stock par stock</h3>'+M.map(lotRow).join(''):'':(A.length?'<h3>Stock par stock</h3>':'')+A.slice(0,8).map(l=>`<div class="lpB st7"><span class="a">${lotNm(l.k)}<b>${pc(l.f)}</b></span>${lotBen(l,tot(E.people.map(p=>(lotsP(p.id,[l]).find(x=>x.k===l.k)||{v:0}).v)))}</div>`).join('')+'<button class="main" data-pz>Régler les paies</button>'),
+  f=>{f.querySelectorAll('.lpB[data-id]').forEach(b=>b.onclick=()=>ACT.lpO({id:b.dataset.id}));const z=f.querySelector('[data-pz]');if(z)z.onclick=()=>{shX();ACT.see({v:'paie'})}});
+};
+const lotMine=p=>{const L=lotsP(p.id),O=lotOpen(L),D=L.filter(x=>!O.includes(x));if(!L.length)return'';return`<div class="k lpK"><div class="hh"><h2>Mes stocks</h2>${O.length?`<strong>${eur(lotTot(O))}</strong>`:''}</div>${O.length?'<p class="tip" style="margin:2px 0 6px">Ce que tu touches quand tout est vendu.</p>':''}${[...O.filter(x=>x.st==='fini'),...O.filter(x=>x.st==='cours'),...D.slice(0,V.lpA?60:3)].map(lotRow).join('')}${D.length>3&&!V.lpA?'<button class="link md" data-a="lpA">Voir les anciens</button>':''}</div>`};
+ACT.lpA=()=>{V.lpA=1;keepIn(0)};
+ACT.lpO=d=>{
+  const id=role||V.id,x=lotsP(id).find(y=>y.k===d.id);if(!x)return;const m=!!role,T={cours:m?'Tu seras payé quand tout sera vendu.':'À payer quand tout sera vendu.',fini:m?'Tout est vendu. '+chefN()+' doit te payer.':'Tout est vendu : tu peux le payer.',du:'Confirmé, il reste à payer.',wait:m?'Confirme que tu as bien reçu l’argent dans « Ma paie ».':'Payé. Il n’a pas encore confirmé.',ok:'Payé et reçu.',no:m?'Tu as dit que tu ne l’as pas reçu.':'Il dit qu’il ne l’a pas reçu.'};
+  sheet(`<div class="lpS"><img src="${window.IM.o_sablier}" alt=""><div><h2>${lotNm(x.k)}</h2><small>${m?'Ta paie':'Paie '+esc(deN(pname(id)))}</small><strong>${eur(x.v)}</strong></div></div><p class="lpT">${esc(T[x.st])}</p><div class="lpP"><span>Déjà vendu</span><b>${pc(x.f)}</b><u><i style="width:${(x.f*100).toFixed(1)}%"></i></u></div><ul>${x.P.map(y=>{const i=item(y.p);return`<li><span>${esc(i.ic+' '+i.name)}<em>sur ${esc(lotQ(y.p,y.n))}</em></span><span>${y.l>0?'reste '+esc(lotQ(y.p,y.l)):'Tout vendu'}</span></li>`}).join('')}</ul>`);
+};
+// ---- le patron met ses prix, stock par stock
+function lotBoss(){
+  const T=E.people.filter(p=>!p.off);if(!T.length)return'';const A=lotAll().sort((a,b)=>a.k<b.k?1:-1),M=new Map(T.map(p=>[p.id,new Map(lotsP(p.id,A).map(x=>[x.k,x]))])),of=k=>T.map(p=>[p,M.get(p.id).get(k)]),due=l=>l.z&&of(l.k).some(([,x])=>x&&['fini','du','no'].includes(x.st));
+  const F=A.filter(due),R=A.filter(l=>!l.z),Z=A.filter(l=>l.z&&!due(l)),vis=[...F,...R.slice(0,V.lpR?99:4),...(V.lpF?Z.slice(0,20):[])],pend=tot(R.flatMap(l=>of(l.k).map(([,x])=>x&&x.st==='cours'?x.v:0)));V.lp=V.lp||{};
+  const card=l=>{
+    const W=of(l.k),ed=W.some(([,x])=>!x||x.st==='cours'||x.st==='fini'),pr=!W.some(([,x])=>x)&&A.find(y=>y.k<l.k&&T.some(p=>M.get(p.id).get(y.k)));
+    return`<div class="k lpK" data-lk="${l.k}" data-e="${l.e}"><div class="hh"><h2>${lotNm(l.k)}</h2><strong>${l.z?'Fini':pc(l.f)}</strong></div><u class="lpU"><i style="width:${(l.f*100).toFixed(1)}%"></i></u><p class="tip" style="margin:7px 0 4px">${l.P.slice(0,4).map(x=>esc(item(x.p).ic+' '+(l.z?lotQ(x.p,x.n):lotQ(x.p,x.l).replace(/ paquets?$/,'')+' sur '+lotQ(x.p,x.n)))).join(', ')}${l.P.length>4?'…':''}</p>${lotBen(l,tot(W.map(([p,x])=>{const t=V.lp[l.k+'|'+p.id],v=t!=null&&(!x||x.st==='cours'||x.st==='fini')?amt(t):x?x.v:0;return v>0?v:0})))}${W.map(([p,x])=>{const s=x&&x.st,i=l.k+'|'+p.id,fx=x&&s!=='cours'&&s!=='fini';
+      return`<div class="lpE"><span>${esc(p.name)}${fx?`<small class="${s==='no'?'wt':''}">${{du:'Confirmé, reste à payer',wait:'Payé, à confirmer par '+esc(p.name),ok:'✓ Reçu',no:'Dit ne pas avoir reçu'}[s]}</small>`:''}</span>${fx?`<strong data-fx="${x.v}">${eur(x.v)}</strong>`:`<label><input data-lp="${i}" inputmode="decimal" autocomplete="off" placeholder="0" aria-label="Paie ${esc(deN(p.name))}, ${lotNm(l.k)}" value="${esc(V.lp[i]!=null?V.lp[i]:x?sv(x.v):'')}">€</label>`}${x&&s!=='ok'&&s!=='wait'?`<button class="${l.z?'main':''}" data-a="lpY" data-id="${l.k}" data-p="${p.id}">${s==='no'?'Repayer':'Payer'}</button>`:''}</div>`}).join('')}${pr?`<button class="link md" data-a="lpC" data-id="${l.k}" data-v="${pr.k}">Mêmes prix que le ${lotNm(pr.k).replace('S','s')}</button>`:''}${ed?`<button class="${l.z?'':'main'}" data-a="lpV" data-id="${l.k}" style="margin-top:10px">Enregistrer les prix</button>`:''}<p class="note" role="status" id="lpM${l.k}"></p></div>`};
+  return`<div class="k lpH"><h2>Paie par stock</h2><p class="hint" style="margin:4px 0 0">Écris ce que chacun gagne sur un stock. Il le voit sous son sablier.</p>${pend?`<div class="hh" style="margin-top:10px"><span>Sur les stocks en cours</span><strong>${eur(pend)}</strong></div>`:''}<p class="tip" style="margin:12px 0 6px">Dans « Mon activité », ils voient :</p>${segs([['p','Leur paie'],['t','Leur travail']],T.every(p=>payOf(p.id).act==='t')?'t':'p','acM')}</div>${vis.map(card).join('')||'<div class="k"><p class="hint">Aucun stock en cours. Ajoute du stock pour lui donner un prix.</p></div>'}${R.length>4&&!V.lpR?`<button class="link md" data-a="lpX" data-v="lpR">Voir les ${R.length} stocks en cours</button>`:''}${Z.length?`<button class="link md" data-a="lpX" data-v="lpF">${V.lpF?'Cacher les stocks finis':'Voir les stocks finis'}</button>`:''}`;
+}
+document.addEventListener('input',e=>{const t=e.target;if(t&&t.dataset&&t.dataset.lp&&V.lp){V.lp[t.dataset.lp]=t.value;const B=t.closest('[data-lk]'),a=B.querySelector('[data-bp]');if(a){const y=tot([...B.querySelectorAll('[data-lp]')].map(i=>amt(i.value)).filter(v=>v>0))+tot([...B.querySelectorAll('[data-fx]')].map(i=>+i.dataset.fx)),z=B.querySelector('[data-br]'),w=r2(+B.dataset.e-y);a.textContent='− '+eur(y);z.textContent=eur(w);z.className=w<0?'wt':'yes'}}});
+ACT.lpX=d=>{V[d.v]=!V[d.v];keepIn(0)};
+ACT.lpC=d=>{E.people.forEach(p=>{const x=clnL(payOf(p.id).lots)[d.v];if(x&&!p.off)V.lp[d.id+'|'+p.id]=sv(x.v)});keepIn(0);$('lpM'+d.id).textContent='Vérifie, puis touche « Enregistrer les prix ».'};
+// lit les prix écrits sur une carte. Renvoie faux si un montant est mal écrit
+function lotRead(k){
+  const l=lotAll().find(x=>x.k===k),B=document.querySelector(`[data-lk="${k}"]`);if(!l||!B)return null;const N=[];
+  for(const i of B.querySelectorAll('[data-lp]')){const v=amt(i.value);if(!(v>=0)){$('lpM'+k).textContent='Vérifie le montant : écris par exemple 150 ou 150,50.';i.focus();return null}N.push([i.dataset.lp.split('|')[1],r2(v)])}
+  const was=JSON.stringify(E.pay),sw=[];let ch=0;
+  N.forEach(([id,v])=>{const P=E.pay[id]||{rules:[]},L=clnL(P.lots),old=L[k]?L[k].v:0;if(old===v)return;ch++;const first=!Object.keys(L).length;if(v)L[k]=lotSnap({v},l);else delete L[k];
+    const r=ruleAt(P,dkey(Date.now())),T=dkey(Date.now());let R=P.rules;if(first&&v&&r&&!r.man){R=[...R.filter(x=>x.from<T),{from:T,r:{man:true}}];sw.push(pname(id))}
+    E.pay[id]={...P,rules:R};if(Object.keys(L).length)E.pay[id].lots=L;else delete E.pay[id].lots});
+  Object.keys(V.lp||{}).forEach(x=>{if(x.startsWith(k+'|'))delete V.lp[x]});return{ch,sw,back(){E.pay=JSON.parse(was)}};
+}
+ACT.lpV=d=>{const a=document.activeElement;if(a&&a.blur)a.blur();const R=lotRead(d.id);if(!R)return;if(!R.ch)return $('lpM'+d.id).textContent='Rien n’a changé.';keepIn();undoL(R.sw.length?R.sw.join(' et ')+' : payé par stock. L’ancien calcul s’arrête aujourd’hui.':'Prix enregistrés.',R.back)};
+ACT.lpY=d=>{
+  const a=document.activeElement;if(a&&a.blur)a.blur();const p=d.p,k=d.id,R=lotRead(k);if(!R)return;const x=lotsP(p).find(y=>y.k===k);if(!x||x.st==='ok'||x.st==='wait'){R.ch?keepIn():0;return}
+  const ia=lotId('lot',k),ib=lotId('lp',k),put=o=>{const i=E.led.findIndex(y=>y.p===p&&y.id===o.id),w=i>=0?E.led[i]:null;if(i>=0)E.led[i]=o;else E.led.push(o);return()=>{const j=E.led.findIndex(y=>y.p===p&&y.id===o.id);if(j>=0)E.led[j]=w||{...o,del:Date.now()}}},t=Date.now();
+  const u=ledOf(p,ia),A=u&&!u.del?null:put({id:ia,p,k:'adj',v:x.v,n:lotNm(k),t}),B=put({id:ib,p,k:'paid',v:x.v,t,st:'wait'});keepIn();undoL(eur(x.v)+' payés à '+pname(p)+'.',()=>{B();if(A)A()});
+};
+const ldx0=ACT.ldx;ACT.ldx=d=>{if(!isLot(d.id))return ldx0(d);const p=V.id,k=d.id.slice(-8),L=['lot'+k,'lp'+k].map(i=>ledOf(p,i)).filter(x=>x&&!x.del);V.md=null;L.forEach(x=>x.del=Date.now());keepIn();undoL('Paie du stock supprimée.',()=>L.forEach(x=>{const y=ledOf(p,x.id);if(y)delete y.del}))};
+ACT.acM=d=>{E.people.forEach(p=>{if(p.off)return;const P=E.pay[p.id]||{rules:[]};if(d.v==='t')P.act='t';else delete P.act;E.pay[p.id]=P});keepIn()};
 loadTk();render();
+// l'application s'ouvre sur la page Équipe, dès qu'il y a une équipe
+if(role&&$('join').hidden||!$('home').hidden&&E.people.some(p=>!p.off))go('crew');
 </script>
 </body>
 </html>
