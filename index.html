@@ -755,6 +755,9 @@ body.vlO{overflow:hidden}#VL,#IMM{position:fixed;inset:0;z-index:60;overflow:hid
 #SHT .im9.g{display:block;position:relative}#SHT .im9.g>span{position:absolute;inset:0;display:grid;place-items:center}#SHT .im9.g img{display:block;width:100%!important;height:auto!important;max-width:none;margin:0;border-radius:20px}#SHT .im9.t{display:flex;align-items:center;justify-content:center;overflow:visible}#SHT .im9.t img{height:100%!important;width:auto!important;max-width:none;max-height:none;margin:0;border-radius:18px}
 #clients .ct3 a,.ct2 a{line-height:1.12;white-space:normal;text-align:center}
 #hist#hist .ct3 a,#hist#hist .ct2 a{white-space:normal!important;overflow-wrap:normal;line-height:1.12!important;text-align:center!important;padding-left:4px!important;padding-right:4px!important;font-size:14.5px!important}
+.da9{display:flex;gap:7px;margin:0 0 10px}.da9 button,#SHT .da9 button{flex:1 1 0;width:auto;min-height:44px;margin:0;padding:0 8px;border:0;border-radius:15px;background:rgba(8,40,48,.9);box-shadow:none;color:#e6f1f1;font:600 15.5px Inter,-apple-system,system-ui,sans-serif;white-space:nowrap}#SHT .da9 button{background:rgba(255,255,255,.08)}.da9 button[aria-pressed=true],#SHT .da9 button[aria-pressed=true]{background:#fff;color:#0b2f38}#home .da9+input,#SHT .da9+input{display:block;width:100%;min-height:48px;margin:0 0 10px;border-radius:15px}
+#home .daN{margin:0 0 10px;padding:12px 15px;border-radius:17px;background:rgba(8,32,40,.94);color:#ffd88f;font:600 16px/1.4 Inter,-apple-system,system-ui,sans-serif}
+#home#home#home #later[hidden]{display:none!important}
 </style>
 </head>
 <body>
@@ -1775,11 +1778,11 @@ const typeBack=t=>{if($('tel').value||$('other').value||cart.length)return;clear
 const newId=()=>{let id=Date.now();while(orders.some(o=>o.id===id))id++;return id};
 $('save').onclick=()=>{
   reread();const f=readForm();if(!f||askF(f,!fixing,'save'))return;if(fixing)return saveFix(f);const {tel,name,lines}=f,v=f.amount,id=newId(),pre=lines.length?uid():'';
-  orders.push({id,date:Date.now(),ch:0,tel,amount:v,...(name&&{name}),...(pre&&{lines,pre}),...(f.of&&{of:f.of}),...(f.fr!=null&&{fr:f.fr})});
-  const was=typedNow(),ok=persist();if(ok){if(f.keep)tr9(()=>prAdd(lines,v,f.fr));tr9(()=>gSaved(tel,name));clearForm();if(pre){addEv(pre,lines,Date.now(),'ok',nextNo());saveE()}}tr9(render);
-  $('msg').textContent=ok?'Commande enregistrée. ':'Impossible d’enregistrer sur cet appareil.';
+  const t9=lateT();orders.push({id,date:t9,ch:0,tel,amount:v,...(name&&{name}),...(pre&&{lines,pre}),...(f.of&&{of:f.of}),...(f.fr!=null&&{fr:f.fr})});
+  if(LATE)orders.sort((a,b)=>a.date-b.date);const was=typedNow(),ok=persist();if(ok){if(f.keep)tr9(()=>prAdd(lines,v,f.fr));tr9(()=>gSaved(tel,name));clearForm();if(pre){addEv(pre,lines,t9,'ok',nextNo());saveE()}}tr9(render);
+  $('msg').textContent=ok?LATE?'Commande enregistrée pour '+daN(LATE)+'. ':'Commande enregistrée. ':'Impossible d’enregistrer sur cet appareil.';
   if(ok){const b=el('button','Annuler',()=>{reread();orders=orders.filter(o=>o.id!==id);const done=persist();if(done){evDel([pre],1);unSaved(tel,name);typeBack(was)}render();$('msg').textContent=done?'Commande annulée. Corrige si tu veux, puis enregistre.':'Impossible d’annuler. Réessaie.'}),
-    d=el('button','Pas payé',()=>{reread();const o=orders.find(x=>x.id===id);if(o){o.due=1;o.ch=0;persist();render();$('msg').textContent='Noté dans « On te doit ».'}});b.className=d.className='undo';$('msg').append(b,...(crOn()?[d]:[]));enSoon(pre||id,v,undoH)}
+    d=el('button','Pas payé',()=>{reread();const o=orders.find(x=>x.id===id);if(o){o.due=1;o.ch=0;persist();render();$('msg').textContent='Noté dans « On te doit ».'}});b.className=d.className='undo';$('msg').append(b,...(crOn()?[d]:[]));if(!LATE)enSoon(pre||id,v,undoH)}
 };
 $('later').onclick=()=>{
   reread();const f=readForm();if(!f||askF(f,false,'later'))return;
@@ -2584,6 +2587,7 @@ function purse(C,i,self){
   const p=per(i)||me(),s=p.job==='s',w=(s?C.sentW:C.wait)[i]||0,owe=r2(holds(C,p)-w),S=stockers(),t=s?null:takerOf(),to=t?role===t.id?'à te donner':'à donner à '+t.name:role?'à donner à '+chefN():'à te donner';
   return `<div class="k hero"><b>${eur(Math.abs(owe))}</b><small>${owe<0?'donnés en trop':esc(to)}</small>${w?`<small class="wt">${eur(w)} en attente de confirmation</small>`:''}${owe>0&&self&&!s&&S.length>1?`<div class="chips" style="justify-content:center;margin-top:12px">${S.map(x=>`<button data-a="rc" data-id="${x.id}" aria-pressed="${x.id===t.id}">${esc(x.name)}</button>`).join('')}</div>`:''}${owe>0&&(self||!role)?`<div class="row" style="margin-bottom:0"><input id="eqM" inputmode="decimal" autocomplete="off" aria-label="Montant" value="${(owe%1?owe.toFixed(2):String(owe)).replace('.',',')}"><button class="main" data-a="cash" data-id="${i}">${role?'J’ai donné':'J’ai reçu'}</button></div><p class="note" id="eqMm" role="status"></p>`:''}</div>`;
 }
+const askOk=e=>isM(e)&&!e.rc&&e.st==='wait'&&!e.del&&!(potOn()&&(per(e.to)||{}).job==='s');
 const askM=e=>`<div class="k ask"><label>${esc(pname(e.to))} dit t’avoir donné ${eur(e.v)}</label><div class="g"><button class="main" data-a="yes" data-id="${e.id}">Oui, reçu</button><button data-a="no" data-id="${e.id}">Non</button></div></div>`;
 const VIEW={
 moi(C){
@@ -2638,7 +2642,7 @@ rec(C){
   return head+hero3('Livrées aujourd’hui',nb(n),(cmd.length+nv.length?nb(cmd.length+nv.length)+(cmd.length+nv.length>1?' nouvelles':' nouvelle'):all?'Tout est donné':'Les commandes')+'<br>'+(ch.length?nb(ch.length)+(D0&&chT[0]==='C'?' chez '+esc(D0.name):' en livraison'):all?'':'arrivent ici'),W)
     +(cmd.length+nv.length?`<div class="k"><h2>Nouvelles commandes : ${cmd.length+nv.length}</h2>${cut(cmd,'aw').map(e=>`<div class="cm"><div class="cl1"><span><b>${esc(nmC(e))}${what(e)?', '+what(e):''}</b>${what(e)?'':'<small class="wt">Produits à préciser : demande à '+esc(chefN())+'</small>'}${e.nr?`<small class="no">${esc(pname(e.nr))} ne l’a pas</small>`:''}${old(e.t)}</span></div>${V.cq===e.id?`<p class="tip" style="margin:8px 0 6px">À qui tu la donnes ?</p><div class="chips">${Dr.map(x=>`<button data-a="cGo" data-to="${x.id}" data-id="${e.id}">${esc(x.name)}</button>`).join('')}<button data-a="cX">Annuler</button></div>`:`<button class="main" data-a="cGo" data-id="${e.id}">${D0?'Donner à '+esc(D0.name):Dr.length?'Donner au livreur':'Mettre en livraison'}</button>`}${V.ce&&V.ce[0]===e.id?`<p class="no blk" role="alert" style="margin-top:8px">${esc(V.ce[1])}</p>`:''}</div>`).join('')}${more(cmd,'aw')}${cut(nv,'an').map(e=>`<div class="cm"><div class="cl1"><span><b>${esc(nmC(e))}, ${what(e)}</b><small class="yes">✓ ${esc(pname(e.to))} l’a déjà sur lui</small></span><button class="ad" data-a="cMore" data-id="${e.id}" aria-label="Donner quand même à ${esc(pname(e.to))}">+ Donner</button></div>${V.ce&&V.ce[0]===e.id?`<p class="no blk" role="alert" style="margin-top:8px">${esc(V.ce[1])}</p>`:''}</div>`).join('')}${more(nv,'an')}${shortT()&&!V.ce?`<p class="wt" style="margin:10px 0 0">${esc(shortT())}</p>`:''}</div>`:'')
     +(ch.length?`<div class="k"><h2>${chT}${ch.length}</h2>${cut(ch,'ar').map(e=>`<div class="cm ln"><button class="cl1" data-a="fxT" data-id="${e.id}" aria-expanded="${V.fx===e.id}"><span><b>${esc(nmC(e))}${what(e)?', '+what(e):''}</b>${chT[0]==='C'?'':`<small>${e.to?esc(pname(e.to)):'Avec '+esc(chefN())}</small>`}${old(e.out)}</span>${e.am>0?`<span>${eur(e.am)}</span>`:''}</button>${V.fx===e.id?`<div class="sub2" style="margin-top:8px"><button class="go2" data-a="cBack" data-id="${e.id}">Reprendre cette commande</button></div>`:''}</div>`).join('')}${more(ch,'ar')}</div>`:'')
-    +(hold||mny.length||sw?`<div class="k"><div class="hh"><h2>Dans le pot</h2><strong>${eur(o1)}</strong></div>${mny.map(e=>`<div class="cm"><b>${esc(pname(e.to))} te donne ${eur(e.v)}</b><div class="g" style="margin-top:8px"><button class="main" style="margin:0" data-a="yes" data-id="${e.id}">Je les ai</button><button data-a="no" data-id="${e.id}">Non</button></div></div>`).join('')}${sw?`<p class="tip wt" style="margin:6px 0 0">${eur(sw)} donnés : ${esc(chefN())} doit confirmer</p>`:''}${o1>0?V.pg?`<div class="row" style="margin:10px 0 0"><input id="eqM" inputmode="decimal" autocomplete="off" aria-label="Montant" value="${n1(o1,1)}"><button class="main" data-a="cash" data-id="${p.id}">J’ai donné</button></div>`:`<button class="link md" data-a="pgO">${esc(chefN())} prend l’argent</button>`:''}<p class="note" id="eqMm" role="status"></p></div>`:'')
+    +(mny.length||!potM()&&(hold||sw)?`<div class="k"><div class="hh"><h2>Dans le pot</h2><strong>${eur(o1)}</strong></div>${mny.map(e=>`<div class="cm"><b>${esc(pname(e.to))} te donne ${eur(e.v)}</b><div class="g" style="margin-top:8px"><button class="main" style="margin:0" data-a="yes" data-id="${e.id}">Je les ai</button><button data-a="no" data-id="${e.id}">Non</button></div></div>`).join('')}${sw&&!potM()?`<p class="tip wt" style="margin:6px 0 0">${eur(sw)} donnés : ${esc(chefN())} doit confirmer</p>`:''}${o1>0&&!potM()?V.pg?`<div class="row" style="margin:10px 0 0"><input id="eqM" inputmode="decimal" autocomplete="off" aria-label="Montant" value="${n1(o1,1)}"><button class="main" data-a="cash" data-id="${p.id}">J’ai donné</button></div>`:`<button class="link md" data-a="pgO">${esc(chefN())} prend l’argent</button>`:''}<p class="note" id="eqMm" role="status"></p></div>`:'')
     +note+(giv.length?`<button class="k lk2" data-a="go" data-v="stats">${TRK}<span>Donné aujourd’hui${giv.slice(0,4).map(e=>`<small class="${e.st==='no'?'no':'wt'}">${e.st==='no'?'Refusé par '+esc(byWho(e.to)):'En attente '+esc(ofWho(e.to))} : ${esc(say(e.lines.filter(x=>!x.m)))}</small>`).join('')}</span>${GO}</button>`:'')+(lowS.length?`<button class="k lk2" data-a="go" data-v="hist">${BOX}<span>Bientôt fini<small class="wt">${esc(lowS.slice(0,4).map(x=>x.i.name).join(', '))}${lowS.length>4?'…':''}</small></span>${GO}</button>`:'')
     +(n?`<div class="k"><h2>Déjà livrées : ${n}</h2>${cut(ok,'ad').map(e=>`<div class="o ok"><span>${esc(nmC(e))}<small>${[what(e),hour(e.at)].filter(x=>x).join(' · ')}</small></span><i aria-label="Livrée">✓</i></div>`).join('')}${more(ok,'ad')}</div>`:'');
 },
@@ -2784,7 +2788,7 @@ over(C){
   const {bad,fx,owe,over,low1}=checks(C),P=E.people.filter(p=>!p.off),pend=E.ev.filter(e=>e.rc&&e.st==='wait'&&!e.del),bang='<em class="bang" role="img" aria-label="Attention">!</em>';
   return ttl('Équipe',NET?'<em class="netS" id="netS"></em>':'')+`<div class="vd n2 ${bad.length?'x':'y'}" style="--d:var(--tb)"><b>${bad.length?'Produits : à vérifier':'Produits : tout est bon'}</b>${bad.length?bang:''}${bad.slice(0,6).map((x,j)=>`<button class="rgB" data-a="see" data-v="regle" data-id="${esc(fx[j])}"><span>${esc(x)}</span><b>Régler</b></button>`).join('')}</div>
 <div class="vd n2 ${owe.length||over.length?'o':'y'}" style="--d:var(${owe.length||over.length?'--to':'--tg'})"><b>${owe.length?'Argent à récupérer':over.length?'Argent : à vérifier':'Argent : tout est bon'}</b>${owe.length?`<strong class="vv">${eur(tot(owe.map(x=>x[1])))}</strong>`:over.length?bang:''}${over.map(([p,n])=>`<button class="rgB" data-a="see" data-v="argent" data-id="${p.id}"><span>${esc(p.name)} : ${eur(n)} donnés en trop</span><b>Régler</b></button>`).join('')}${owe.map(([p,n])=>`<div class="owR"><button class="rgB" data-a="see" data-v="argent" data-id="${p.id}"><span>${esc(p.name)}${owe.length>1?' : '+eur(n):''}</span><b>Détail</b></button><button class="pri" data-a="cashA" data-id="${p.id}">Tout reçu</button></div>`).join('')}${pend.map(e=>`<small>${esc(pname(e.to))} dit avoir donné ${eur(e.v)} à ${esc(pname(e.rc))} : à confirmer</small>`).join('')}</div>`+
-E.ev.filter(e=>isM(e)&&!e.rc&&e.st==='wait'&&!e.del).map(askM).join('')+VIEW.todo()+VIEW.jour(C)+
+E.ev.filter(askOk).map(askM).join('')+VIEW.todo()+VIEW.jour(C)+
 `<div class="k">${P.map(p=>{const l=p.job==='l';return `<button class="cr" data-a="see" data-v="bilan" data-id="${p.id}"><i>${esc([...p.name][0]||'?').toUpperCase()}</i><span>${esc(p.name)}<small>${l?total(Object.fromEntries(Object.entries(C.l[p.id]).filter(x=>x[1]>0)))+(C.cash[p.id]>=.005?'':' sur lui'):'Donné : '+total(C.give)}</small></span><strong>${l?eur(Math.max(0,holds(C,p))):holds(C,p)>0?eur(holds(C,p)):''}</strong><em>${GO}</em></button>`}).join('')||'<p class="hint">Ajoute ton équipe dans Réglages.</p>'}</div>
 <button class="k lk2" data-a="see" data-v="jours">${EUR}<span>Mes journées<small>Tes clients et l’équipe, sans doublon</small></span>${GO}</button>
 <button class="k lk2" data-a="see" data-v="stock">${BOX}<span>Mon stock${low1.length?`<small class="wt">Bientôt vide : ${esc(low1.map(i=>i.name).join(', '))}</small>`:''}</span><strong>${total(C.s,'<br>')}</strong>${GO}</button>
@@ -3727,7 +3731,7 @@ function diag(R){
     if(K.bad.length)ok(plural(K.bad.length,'produit')+' à vérifier : '+esc(K.bad.slice(0,3).join(' ; ')),'Voir l’équipe',()=>{aideOff();go('crew')});K.over.forEach(([p,n])=>ok(esc(p.name)+' a donné '+eur(n)+' en trop.','Voir '+p.name,()=>{aideOff();go('crew')}));
     if(nP.length)ok('Prix d’achat à remplir : '+esc(nP.map(i=>i.name).join(', '))+'. Sans lui, le bénéfice est faux.','Mes prix',()=>{aideOff();go('crew');ACT.see({v:'prices'})});if(nS.length)ok('Prix de vente à remplir : '+esc(nS.map(i=>i.name).join(', '))+'.','Mes prix',()=>{aideOff();go('crew');ACT.see({v:'prices'})});
     if(!cp.start)ok('Ton compte n’est pas commencé : écris combien tu as.','Écrire combien j’ai',()=>{aideOff();ACT.cpt({v:'1'})});
-    if(E.ev.some(e=>isM(e)&&!e.rc&&e.st==='wait'&&!e.del))ok('De l’argent attend ta confirmation.','Voir',()=>{aideOff();go('crew')});
+    if(E.ev.some(askOk))ok('De l’argent attend ta confirmation.','Voir',()=>{aideOff();go('crew')});
     if(!DEMO&&orders.length&&(!sv0||daysAgo(sv0)>14))ok(sv0?'Ta dernière sauvegarde a '+daysAgo(sv0)+' jours.':'Tu n’as pas encore de sauvegarde.','Faire ma sauvegarde',()=>{aideOff();openD('saveB')});
     if(!DEMO&&!NET&&CLOUD&&E.people.length&&E.ev.length)ok('Ton équipe n’est pas en ligne sur ce téléphone.','Voir mon équipe',()=>{aideOff();$('equipe').click()});
   }else{
@@ -4637,7 +4641,7 @@ const bare2=(p,o)=>p==='conf/equipe'?{id:o.id,jobs:o.jobs,give:o.give,add:o.add,
 const keepLocal=()=>{quiet=true;const ok=saveE();quiet=false;return ok};
 let todo=0,busy=false;
 // ce qu'il y avait sur le telephone de l'employe avant la liaison : sert a reconnaitre ce qu'il note trop tot
-let base0=null;const evP9=p=>/^(stock|commandes|boxes)\//.test(p),base9=()=>{base0=new Map();docs().forEach((o,p)=>base0.set(p,canon(o)))};
+let base0=null;const evP9=p=>/^(stock|commandes|boxes)\//.test(p),base9=()=>{const m=new Map();docs().forEach((o,p)=>m.set(p,canon(o)));base0=m};
 function push(){
   if(NET&&CLOUD&&!live&&base0&&LOCK()){E.un=E.un||{};docs().forEach((o,p)=>{if(evP9(p)&&!base0.has(p))E.un[p]='n'});keepLocal();return}
   if(!NET||!CLOUD||!live)return;
@@ -4820,7 +4824,7 @@ $('jGo').onclick=async()=>{
 $('outB').onclick=()=>{if($('outB').dataset.a){forget();$('outB').dataset.a='';go('join');joinForm()}else{$('outB').dataset.a=1;$('outB').textContent='Touche encore pour te déconnecter'}};
 const fresh0=()=>!DEMO&&!NET&&!get('qui')&&!orders.length&&!contacts.length&&!E.ev.length&&!E.items.length;
 function netStart(){
-  if(!NET||!CLOUD)return;if(LOCK()){role=NET.pid;if(!live)tr9(base9)}
+  if(!NET||!CLOUD)return;if(LOCK()){role=NET.pid;setTimeout(()=>{if(!live)tr9(base9)})}
   CLOUD.onAuth(uid=>{if(!NET)return;if(uid===NET.uid){if(!live)listen()}else if(!uid&&!live){if(LOCK())kicked();else{netSay='Reconnecte-toi : Réglages, Mon équipe.';NET=null;set('reseau','');show()}}});
 }
 // Vérifie les vraies règles de sécurité, avec trois faux comptes effacés ensuite
@@ -5254,7 +5258,7 @@ const isL=()=>!!role&&me().job==='l',isS=()=>!!role&&me().job==='s';
 const missW=()=>LOCK()&&NET.job==='s'&&DR.e?DR.e.W.filter(w=>!E.ev.some(e=>e.id===w.id)):[];let geT9=0,said9='';
 function getMiss(){if(!live||!CLOUD||Date.now()-geT9<5000)return;const L=missW().slice(0,20);if(!L.length)return;geT9=Date.now();Promise.all(L.map(w=>CLOUD.get('commandes/'+w.id).then(d=>{if(d){take('commandes/'+w.id,d);return''}return'Commande '+w.no+' : pas encore envoyée par '+chefN()+'. Il doit ouvrir son application.'},e=>'Commande '+w.no+' : refusée ('+String(e&&e.code||'réseau').slice(0,30)+')'))).then(r=>{const m=r.find(x=>x);if(m)netSay=m;keepLocal();show();if(m&&m!==said9){said9=m;notify('⚠️','Commande pas reçue',m,null)}})}
 function dirO(){
-  const L=E.ev.filter(e=>e.k==='order'&&!e.del&&(e.st==='wait'||e.st==='road')).map(e=>({id:e.id,no:e.no||0,nm:nmC(e),st:e.st,to:e.to||'',o:e.out||0,t:e.t,l:e.lines||[],e}));
+  const L=E.ev.filter(e=>e.k==='order'&&!e.del&&(e.st==='wait'||e.st==='road')&&!isLate(e)).map(e=>({id:e.id,no:e.no||0,nm:nmC(e),st:e.st,to:e.to||'',o:e.out||0,t:e.t,l:e.lines||[],e}));
   let R=L;{const M=missW();if(M.length){R=[...L,...M.map(w=>({...w,nm:w.nm||'Commande '+w.no,st:'wait',to:'',o:0,l:[]}))];setTimeout(getMiss,300)}}if(isL()){const m=L.filter(x=>x.st==='road'&&x.to===role);R=[...m,...(LOCK()?(DR.e?DR.e.W:[]).filter(w=>!m.some(x=>x.id===w.id)).map(w=>({...w,nm:w.nm||'Commande '+w.no,st:'wait',to:'',o:0,l:[]})):L.filter(x=>x.st==='wait'))]}
   const run=x=>{const r=x.st==='road'&&x.to&&DR.r[x.to];return r&&r.id===x.id?r:null};R.forEach(x=>x.r=run(x));
   R.sort((a,b)=>(a.st==='road'?0:1)-(b.st==='road'?0:1)||(a.r?0:1)-(b.r?0:1)||(a.o||a.t)-(b.o||b.t));
@@ -5347,7 +5351,7 @@ const tile=(k,t,a,n)=>`<button class="vt ti" ${a}>${n?`<em>${n===true?'':n}</em>
 function eqPriv(C,O){
   const w=O.filter(x=>x.st==='wait').length,r=O.filter(x=>x.st==='road').length,cof=(im,s,b,l,a)=>`<button class="vt cof ${im}" ${a}><span class="tx"><small>${s}</small><b${b.length>9?' class="lg"':''}>${b}</b></span><img src="${window.IM['o_'+im]}" alt=""><span class="lk">${l}${GO}</span></button>`,E1=(d)=>`data-a="eqT" data-v="${d}"`,S1=v=>`data-a="see" data-v="${v}"`;
   if(!role){
-    const {bad,fx,owe,over}=checks(C),pend=E.ev.filter(e=>e.rc&&e.st==='wait'&&!e.del),al=(noDir&&NET?'<div class="k"><p class="hint wt" style="margin:0">Ton équipe ne voit pas encore le sablier ni la carte : il faut publier les nouvelles règles dans Firebase, puis rouvrir l’application.</p></div>':'')+(bad.length?`<div class="vd n2 x" style="--d:var(--tb)"><b>Produits : à vérifier</b>${bad.slice(0,6).map((x,j)=>`<button class="rgB" data-a="see" data-v="regle" data-id="${esc(fx[j])}"><span>${esc(x)}</span><b>Régler</b></button>`).join('')}</div>`:'')+(over.length?`<div class="vd n2 o" style="--d:var(--to)"><b>Argent : à vérifier</b>${over.map(([p,n])=>`<button class="rgB" data-a="see" data-v="argent" data-id="${p.id}"><span>${esc(p.name)} : ${eur(n)} donnés en trop</span><b>Régler</b></button>`).join('')}</div>`:'')+(pend.length?`<div class="k">${pend.map(e=>`<p style="margin:2px 0">${esc(pname(e.to))} dit avoir donné ${eur(e.v)} à ${esc(pname(e.rc))} : à confirmer</p>`).join('')}</div>`:'')+E.ev.filter(e=>isM(e)&&!e.rc&&e.st==='wait'&&!e.del).map(askM).join('')+VIEW.todo()+VIEW.jour(C);
+    const {bad,fx,owe,over}=checks(C),pend=E.ev.filter(e=>e.rc&&e.st==='wait'&&!e.del),al=(noDir&&NET?'<div class="k"><p class="hint wt" style="margin:0">Ton équipe ne voit pas encore le sablier ni la carte : il faut publier les nouvelles règles dans Firebase, puis rouvrir l’application.</p></div>':'')+(bad.length?`<div class="vd n2 x" style="--d:var(--tb)"><b>Produits : à vérifier</b>${bad.slice(0,6).map((x,j)=>`<button class="rgB" data-a="see" data-v="regle" data-id="${esc(fx[j])}"><span>${esc(x)}</span><b>Régler</b></button>`).join('')}</div>`:'')+(over.length?`<div class="vd n2 o" style="--d:var(--to)"><b>Argent : à vérifier</b>${over.map(([p,n])=>`<button class="rgB" data-a="see" data-v="argent" data-id="${p.id}"><span>${esc(p.name)} : ${eur(n)} donnés en trop</span><b>Régler</b></button>`).join('')}</div>`:'')+(pend.length?`<div class="k">${pend.map(e=>`<p style="margin:2px 0">${esc(pname(e.to))} dit avoir donné ${eur(e.v)} à ${esc(pname(e.rc))} : à confirmer</p>`).join('')}</div>`:'')+E.ev.filter(askOk).map(askM).join('')+VIEW.todo()+VIEW.jour(C);
     const out=Object.keys(gone(dayOf(Date.now())).all).length;
     return`<div class="prv">${LCK}Toi seul le vois</div>${geA()}${al}${arCard(cof)}<div class="g6">${tile('paie','Paie et comptes',S1('paie'),owe.length>0||lotFin().length>0)}${tile('stock','Mon stock',S1('stock'))}${tile('prix','Mes prix',S1('prices'))}${tile('parti','Parti du stock',S1('out'),out)}${tile('note','Historique',S1('histo'))}${tile('place','À leur place',S1('place'))}</div>`;
   }
@@ -5545,7 +5549,7 @@ const jdT=()=>{const g=dayG();return g?`<button data-se="jd"><small>Ma journée<
 const jdO=()=>{const g=dayG();if(g)sheet(`<div class="jd9"><div><span>Ma journée</span><b>${g.v?'+ '+eur(g.v):eur(0)}</b><small>${g.v?'Gagné aujourd’hui':'Ça monte à chaque vente'}</small></div>${g.s>0?`<i style="--p:${Math.min(100,g.s*100).toFixed(1)}"><b>${pc(g.s)}<em>de ma paie</em></b></i>`:''}<ul>${g.L.slice(0,8).map(o=>`<li><span>${esc(o.n9)}<em>${esc(o.x9||'')}</em></span><strong>${eur(o.amount)}</strong></li>`).join('')}</ul></div>`)};
 // Mon activité : seulement la mer et le calendrier. Les records et les notes ont chacun leur page, depuis Équipe
 // toutes ses commandes, avec où elles en sont. Pas seulement celles d'aujourd'hui : à minuit, rien ne disparaît
-const st9=e=>E.un&&E.un[evPath(e)]?['Pas encore envoyée','wt']:e.st==='ok'?['Livrée','yes']:e.st==='road'?['En route','wt']:['À préparer',''];
+const st9=e=>E.un&&E.un[evPath(e)]?['Pas encore envoyée','wt']:e.st==='ok'?['Livrée','yes']:e.st==='road'?['En route','wt']:isLate(e)?['Déjà livrée, sera comptée quand '+chefN()+' ouvre son application','wt']:['À préparer',''];
 function cm9(){
   const L=E.ev.filter(e=>e.k==='order'&&!e.del&&e.by===role).sort((a,b)=>b.t-a.t).slice(0,60);if(!L.length)return'';let d0='',h='';
   L.forEach(e=>{const d=eq_dayName(e.t),[t,c]=st9(e),nm=e.cl||(e.ci&&fiG(e.ci)||{}).nm||'Commande '+(e.no||'');if(d!==d0){const D=L.filter(x=>eq_dayName(x.t)===d);h+=(d0?'</ul></div>':'')+`<div class="k"><h2 class="cap">${d} : ${plural(D.length,'commande')}</h2><ul>`;d0=d}h+=`<li><span>${esc(nm)}<em>${hour(e.t)}, ${say9(e.lines).replace(/<br>/g,', ')}</em><em class="${c}">${t}</em></span><strong>${e.am>0&&geS()?eur(e.am):''}</strong></li>`});
@@ -5718,7 +5722,10 @@ function cleanPot(o){o=plO(o);return okN(o.t)>0?{t:1,...(okN(o.g)>0&&{g:r2(o.g)}
 // E.px : le reste du pot, envoyé seulement dans la paie du stockeur, donc jamais au livreur. X : ventes sans produit, jour par jour. w : ventes des stocks pas encore finis
 function cleanPx(o){o=plO(o);const X={};Object.entries(plO(o.X)).forEach(([d,v])=>{if(DAY.test(d)&&okN(v)>0)X[d]=r2(v)});const w=okN(o.w);return Object.keys(X).length||w>0?{...(Object.keys(X).length&&{X}),...(w>0&&{w:r2(w)})}:null}
 const pxX=()=>E.px&&E.px.X||{};
-const potS=()=>stockers()[0]||null,potOn=()=>role?isS()&&!!(E.pot&&E.pot.t):!!potS(),potM=()=>!!role&&potOn();
+// des « function » : la page se dessine dès l'ouverture, avant que tout le reste soit lu
+function potS(){return E.people.find(p=>p.job==='s'&&!p.off)||null}
+function potOn(){return role?me().job==='s'&&!!(E.pot&&E.pot.t):!!potS()}
+function potM(){return!!role&&potOn()}
 // tout ce que l'équipe a vendu. Le même calcul chez le patron et chez le stockeur
 const potL=()=>E.pot?E.ev.filter(e=>e.k==='order'&&!e.del&&e.st==='ok'&&e.va>0).map(e=>({date:atK(e),amount:e.va,n9:nmC(e),l9:(e.lines||[]).filter(x=>!x.m)})).sort((a,b)=>a.date-b.date):[];
 const potV=()=>r2(tot(potL().map(x=>x.amount))+tot(Object.values(pxX()))),potJ=()=>r2(tot(potL().filter(x=>dayOf(x.date)===dayOf(Date.now())).map(x=>x.amount))+(pxX()[dkey(Date.now())]||0)),potW=()=>Math.min(potV(),E.px&&E.px.w||0),potA9=()=>[...potL(),...Object.entries(pxX()).map(([d,v])=>({date:dtime(d)+432e5,amount:v,n9:'Autres ventes',l9:[]}))].sort((a,b)=>a.date-b.date);
@@ -5819,10 +5826,10 @@ function ingest(){
   if(LOCK()||role||!E.ge)return;loadW();let hit=false;const has=new Set([...waitL.map(o=>o.id),...orders.map(o=>o.pre)]);
   E.ev.forEach(e=>{if(e.k!=='order'||e.del||!e.by||has.has(e.id)||RM.g[e.id])return;if(e.ci&&!keyOf(e.ci)&&Date.now()-e.t<2e4&&!noGe){clearTimeout(inT);inT=setTimeout(ingest,4000);return}RM.g[e.id]=Date.now();hit=true;const k=keyOf(e.ci),c=k&&clients().find(x=>x.k===k),nm=e.cl||'Client de '+pname(e.by),L=e.lines.map(x=>{const i=item(x.p),y={p:x.p,n:x.n,l:i.name,...(x.q&&{q:x.q}),...(i.u==='kg'&&{w:1})};if(x.x){const fx=x.x.map(z=>{const g=(i.f||[]).find(q=>q.n===z[2]&&(q.t||'')===z[1])||(i.f||[]).find(q=>q.n===z[2]);return g?{k:z[0],n:g.n,v:g.v,...(g.t&&{t:g.t})}:null});if(fx.every(z=>z))y.fx=fx}y.v=auto(y);return y});
     waitL.push({id:e.id,t:e.t,no:[...waitL,...orders].some(o=>o.no===e.no)?nextNo():e.no||nextNo(),tel:c?c.tel:'',name:c?c.name:nm,amount:r2(e.am>0?e.am:tot(L.map(x=>x.v||0))),lines:L,by:e.by});if(!k&&e.ci)RM.i[key(waitL[waitL.length-1])]=e.ci;
-    const o=waitL[waitL.length-1];const d=dbF(o);if(d)RM.u.push([o.id,d]);if(Date.now()-e.t<6*36e5)notify('🛒',pname(e.by)+' a noté une commande',who(o)+', '+eur(o.amount),null)});
+    const o=waitL[waitL.length-1];const d=dbF(o);if(d)RM.u.push([o.id,d]);if(Date.now()-e.t<6*36e5)notify('🛒',pname(e.by)+' a noté une commande'+(isLate(e)?' d’un jour passé':''),who(o)+', '+eur(o.amount),null)});
   // il a annulé la sienne avant qu'elle parte : elle quitte aussi la liste du patron
   const off=waitL.filter(o=>o.by&&RM.g[o.id]&&(e=>e&&e.del&&e.st==='wait')(evOf(o.id)));if(off.length){waitL=waitL.filter(o=>!off.includes(o));RM.u=RM.u.filter(z=>!off.some(o=>o.id===z[0]));hit=true;notify('↩️',pname(off[0].by)+' a annulé sa commande',who(off[0]),null)}
-  Object.keys(RM.g).forEach(i=>{if(RM.g[i]<Date.now()-90*864e5)delete RM.g[i]});if(hit){saveW();saveRM();settle();saveE();render();geUp();dbAuto()}
+  Object.keys(RM.g).forEach(i=>{if(RM.g[i]<Date.now()-90*864e5)delete RM.g[i]});if(hit){saveW();saveRM();settle();saveE();daIn();settle();render();geUp();dbAuto()}
 }
 // ---- la même commande notée deux fois : même client, mêmes produits, à moins de trois heures
 const TR3=108e5,lnK=L=>canon((L||[]).map(x=>[x.p,r3(x.n)]).sort((a,b)=>a[0]<b[0]?-1:1)),oAny=id=>waitL.find(o=>o.id===id)||orders.find(o=>o.pre===id),oT=o=>o.t||o.date;
@@ -5873,18 +5880,19 @@ function clN(){
 // ---- le stockeur note une commande et l'envoie en ville
 let SC=null;const scO=()=>items().flatMap(i=>i.f&&i.f.length?i.f.map((f,j)=>({id:i.id+'.'+j,i,n:f.n,v:f.v,f,t:i.name+(i.f.length>1?', '+(f.t||wT(f.n,i.u==='kg')):'')})):[i.u==='kg'?i.pw&&i.ps?{id:i.id,i,n:i.pw,v:i.ps,q:1,t:i.name+', la part'}:{id:i.id,i,n:.25,v:r2(i.sell/4),t:i.name+', 250 g'}:{id:i.id,i,n:1,v:i.sell,t:i.name}]);
 const scL=()=>{const M=new Map();scO().forEach(o=>{const k=SC.c[o.id];if(!(k>0))return;const x=M.get(o.i.id)||{p:o.i.id,n:0};x.n=r3(x.n+k*o.n);if(o.q)x.q=k;if(o.f)(x.x=x.x||[]).push([k,o.f.t||'',o.f.n]);M.set(o.i.id,x)});return[...M.values()]},scV=()=>r2(scO().reduce((a,o)=>a+(SC.c[o.id]||0)*(o.v||0),0));
-function scF(){if(!SC)SC={nm:'',c:{},n:{},cid:''};scD()}
+function scF(d){if(!SC)SC={nm:'',c:{},n:{},cid:'',d:typeof d==='string'?d:'',o:0};scD()}
 function scD(m){
   const F=fiAll(),q=plain(SC.nm),hit=F.filter(([,f])=>plain(f.nm)===q),sg=q&&!SC.cid?F.filter(([,f])=>plain(f.nm).startsWith(q)).slice(0,6):!q?F.map(([c,f])=>[c,f,Math.max(0,...E.ev.filter(e=>e.ci===c).map(e=>e.t))]).sort((a,b)=>b[2]-a[2]).slice(0,8):[],v=scV();
-  sheet(`<div class="su pr9"><h2>Nouvelle commande</h2><h4>Pour qui ?</h4><input data-nm maxlength="20" autocomplete="off" autocapitalize="words" placeholder="Prénom" aria-label="Prénom du client" value="${esc(SC.nm)}"><div class="ch9 sg9">${sg.map(([c,f])=>`<button data-ci="${c}">${esc(f.nm)}${rmA(f)?', '+esc(rmA(f)):''}</button>`).join('')}</div><span class="st lf" data-nw>${q&&!SC.cid&&!hit.length?'Nouveau client : il sera ajouté avec son adresse.':''}</span><h4>Il prend quoi ?</h4>${scO().map(o=>{const k=SC.c[o.id]||0;return`<div class="r9 sc9${k?' on':''}"><i>${esc(o.i.ic)}</i><span>${esc(o.t)}<small>${o.v?eur(o.v):''}</small></span>${k?`<button data-mi="${o.id}" aria-label="Un de moins">−</button><b>${k}</b>`:''}<button class="p" data-pl="${o.id}" aria-label="Un de plus">+</button></div>`}).join('')}<h4>Où ?</h4>${adr9(SC.n)}<span class="st wt" role="status" data-m>${m||''}</span><button class="main vi9" data-gs><span>Envoyer en ville</span><b>${v?eur(v):''}</b></button></div>`,f=>{
+  sheet(`<div class="su pr9"><h2>Nouvelle commande</h2><h4>C’était quand ?</h4>${daH(SC.d,SC.o)}<h4>Pour qui ?</h4><input data-nm maxlength="20" autocomplete="off" autocapitalize="words" placeholder="Prénom" aria-label="Prénom du client" value="${esc(SC.nm)}"><div class="ch9 sg9">${sg.map(([c,f])=>`<button data-ci="${c}">${esc(f.nm)}${rmA(f)?', '+esc(rmA(f)):''}</button>`).join('')}</div><span class="st lf" data-nw>${q&&!SC.cid&&!hit.length?'Nouveau client : il sera ajouté avec son adresse.':''}</span><h4>Il prend quoi ?</h4>${scO().map(o=>{const k=SC.c[o.id]||0;return`<div class="r9 sc9${k?' on':''}"><i>${esc(o.i.ic)}</i><span>${esc(o.t)}<small>${o.v?eur(o.v):''}</small></span>${k?`<button data-mi="${o.id}" aria-label="Un de moins">−</button><b>${k}</b>`:''}<button class="p" data-pl="${o.id}" aria-label="Un de plus">+</button></div>`}).join('')}<h4>Où ?</h4>${adr9(SC.n)}<span class="st wt" role="status" data-m>${m||''}</span><button class="main vi9" data-gs><span>${SC.d||SC.o?'Déjà livrée '+(SC.d?daN(SC.d):''):'Envoyer en ville'}</span><b>${v?eur(v):''}</b></button></div>`,f=>{
     adrW(f);const rd=()=>{SC.nm=f.querySelector('[data-nm]').value.replace(/\s+/g,' ').trim();SC.n=adrG(f)},re=()=>{rd();const y=f.scrollTop;scD();const n=document.querySelector('#SHT .fe');if(n)n.scrollTop=y},N=f.querySelector('[data-nm]'),tk=c=>{const g=fiG(c);SC.nm=g.nm;SC.cid=c;SC.n=clnN(g)||{};const y=f.scrollTop;scD();const n=document.querySelector('#SHT .fe');if(n)n.scrollTop=y};
+    daW(f,SC.d,(k,o)=>{rd();SC.d=k;SC.o=o;re()});
     N.oninput=()=>{SC.cid='';f.querySelector('[data-nw]').textContent=N.value.trim()&&!F.some(([,g])=>plain(g.nm).startsWith(plain(N.value)))?'Nouveau client : il sera ajouté avec son adresse.':'';const s=f.querySelector('.sg9'),q2=plain(N.value);s.querySelectorAll('button').forEach(b=>b.hidden=!!q2&&!plain(b.textContent).startsWith(q2))};N.onchange=()=>{rd();const h=F.filter(([,g])=>plain(g.nm)===plain(N.value));if(h.length===1&&SC.cid!==h[0][0]){const g=clnN(fiG(h[0][0]))||{};SC.cid=h[0][0];f.querySelectorAll('.cc [data-k]').forEach(i=>{if(!i.value&&g[i.dataset.k])i.value=g[i.dataset.k]});rd()}};
     f.querySelectorAll('[data-ci]').forEach(b=>b.onclick=()=>{rd();tk(b.dataset.ci)});f.querySelectorAll('[data-pl]').forEach(b=>b.onclick=()=>{SC.c[b.dataset.pl]=(SC.c[b.dataset.pl]||0)+1;re()});f.querySelectorAll('[data-mi]').forEach(b=>b.onclick=()=>{SC.c[b.dataset.mi]=Math.max(0,(SC.c[b.dataset.mi]||0)-1);re()});
-    f.querySelector('[data-gs]').onclick=()=>{rd();const L=scL(),e_=t=>{f.querySelector('[data-m]').textContent=t};if(!SC.nm||/\d{3}/.test(SC.nm))return e_('Écris un prénom, sans numéro.');if(!L.length)return e_('Touche ce qu’il prend.');if(/(?:\+?\d[\s.\-]?){9,}/.test(SC.n.x||''))return e_('Pas de numéro dans la remarque.');
-      const nm=clT({name:SC.nm}),t=Date.now(),s=E.ev.find(x=>x.k==='order'&&!x.del&&Math.abs(x.t-t)<TR3&&(SC.cid&&x.ci===SC.cid||x.cl&&plain(x.cl)===plain(nm))&&lnK(x.lines)===lnK(L));if(s&&!SC.ok){SC.ok=1;return e_((s.by?'Tu l’as':chefN()+' l’a')+' déjà notée à '+hour(s.t)+'. Si c’est une autre commande, touche encore « Envoyer en ville ».')}
+    f.querySelector('[data-gs]').onclick=()=>{rd();const L=scL(),e_=t=>{f.querySelector('[data-m]').textContent=t};if(!SC.nm||/\d{3}/.test(SC.nm))return e_('Écris un prénom, sans numéro.');if(!L.length)return e_('Touche ce qu’il prend.');if(SC.o&&!SC.d)return e_('Choisis le jour de la commande.');if(/(?:\+?\d[\s.\-]?){9,}/.test(SC.n.x||''))return e_('Pas de numéro dans la remarque.');
+      const nm=clT({name:SC.nm}),dy=SC.d,t=dy?daT(dy):Date.now(),s=E.ev.find(x=>x.k==='order'&&!x.del&&Math.abs(x.t-t)<TR3&&(SC.cid&&x.ci===SC.cid||x.cl&&plain(x.cl)===plain(nm))&&lnK(x.lines)===lnK(L));if(s&&!SC.ok){SC.ok=1;return e_((s.by?'Tu l’as':chefN()+' l’a')+' déjà notée à '+hour(s.t)+'. Si c’est une autre commande, touche encore le bouton.')}
       const id=uid(),ci=SC.cid||'c'+uid(),old=fiG(ci),n=clnN(SC.n),am=scV(),no=Math.max(0,...E.ev.map(x=>x.no||0))+1;E.ev.push({id,t,by:role,k:'order',no,st:'wait',lines:L,cl:nm,ci,...(am>0&&{am})});if(!saveE())return e_('Impossible d’enregistrer sur cet appareil.');
       if(n||!old)fiSave(ci,{nm:old?old.nm:SC.nm.slice(0,24),...(n||{}),M:old&&old.M||[]});if(LOCK()&&CLOUD&&live&&n)setTimeout(()=>CLOUD.set('notes/'+id,n,true).catch(()=>{}),1200);
-      SC=null;shX();show(1);vlDraw();offer('Commande '+no+' envoyée en ville.',()=>{const x=evOf(id);if(x&&x.st==='wait'){x.del=Date.now();saveE();show(1);vlDraw()}else offer('Trop tard : elle est déjà donnée au livreur.',()=>{},'OK')});enSoon(id,am,()=>$('undoB').click())};
+      SC=null;shX();show(1);vlDraw();offer(dy?'Commande de '+nm+' enregistrée pour '+daN(dy)+'.':'Commande '+no+' envoyée en ville.',()=>{const x=evOf(id);if(x&&x.st==='wait'){x.del=Date.now();saveE();show(1);vlDraw()}else offer(dy?'Trop tard : elle est déjà comptée chez '+chefN()+'.':'Trop tard : elle est déjà donnée au livreur.',()=>{},'OK')});if(!dy)enSoon(id,am,()=>$('undoB').click())};
   });
 }
 ACT.scF=scF;
@@ -6062,8 +6070,32 @@ function hoInit(){
   const k0=takeUI;takeUI=function(){const z=$('qtyZ');$('takeZ').append(z);k0();$('li9').replaceChildren(...cart.filter(c=>items().some(i=>i.id===c.p)).map(c=>hoRow(item(c.p),c)));const r=document.querySelector('#li9 .cur');if(z.children.length)r?r.after(z):$('li9').prepend(z)};
   document.documentElement.style.setProperty('--ville','url('+window.IM[hms()]+')');takeUI();client();hoSum();
 }
+// ======== Noter une commande en retard : hier, ou un autre jour. Elle compte pour ce jour-là ========
+// Elle est rangée à 23 h 30 passées de 30,777 s : c'est aussi à ça que le patron reconnaît une commande en retard notée par son stockeur
+let LATE='';
+const daD=k=>k==='h'?dkey(plusD(dayOf(Date.now()),-1)):k,daOk=k=>/^\d{4}-\d\d-\d\d$/.test(k)&&k<dkey(Date.now())&&k>dkey(plusD(dayOf(Date.now()),-366)),daT=k=>{const [y,m,d]=k.split('-').map(Number);return new Date(y,m-1,d,23,30,30,777).getTime()};
+const daN=k=>k===daD('h')?'hier':'le '+dayName(daT(k)),lateT=()=>LATE&&daOk(LATE)?daT(LATE):Date.now(),isLate=e=>!!e&&!!e.by&&e.k==='order'&&e.t%6e4===30777&&dayOf(e.t)<dayOf(Date.now());
+// trois boutons : aujourd'hui, hier, un autre jour
+const daH=(k,o)=>`<div class="da9" role="group" aria-label="Le jour de la commande"><button data-da="" aria-pressed="${!k&&!o}">Aujourd’hui</button><button data-da="h" aria-pressed="${k===daD('h')&&!o}">Hier</button><button data-da="d" aria-pressed="${!!o||!!k&&k!==daD('h')}">Autre jour</button></div>${o||k&&k!==daD('h')?`<input type="date" data-dd aria-label="Le jour" max="${daD('h')}" min="${dkey(plusD(dayOf(Date.now()),-365))}" value="${k}">`:''}`;
+const daW=(f,k,set)=>{f.querySelectorAll('[data-da]').forEach(b=>b.onclick=()=>{const v=b.dataset.da;v==='d'?set(k&&k!==daD('h')?k:'',1):set(v?daD(v):'',0)});const i=f.querySelector('[data-dd]');if(i)i.onchange=()=>set(daOk(i.value)?i.value:'',1)};
+let daO=0;
+function daUI(){const z=$('daZ');if(!z)return;z.hidden=!!fixing;z.innerHTML=daH(LATE,daO)+(daO&&!LATE?'<p class="daN">Choisis le jour.</p>':'');daW(z,LATE,(k,o)=>{LATE=k;daO=o;daUI();hoSum()});$('later').hidden=!!LATE||!!daO||!!fixing}
+const daOff=()=>{if(LATE||daO){LATE='';daO=0;daUI();hoSum()}};
+function daInit(){
+  const z=el('div','');z.id='daZ';$('save').before(z);daUI();
+  const h0=hoSum;hoSum=function(){h0();if(!$('daZ'))return;$('daZ').hidden=!!fixing;if(LATE&&!fixing){const s=$('save');s.textContent=s.textContent.replace('C’est livré','C’est livré '+daN(LATE))}$('later').hidden=!!LATE||!!daO||!!fixing};hoSum();
+  const g0=go;go=function(v,...a){if(v!=='home')daOff();return g0(v,...a)};
+  document.addEventListener('visibilitychange',()=>{if(document.hidden)daX=Date.now();else if(daX&&Date.now()-daX>3e5)daOff()});
+  // un jour choisi mais pas écrit : on ne range pas au hasard
+  $('save').addEventListener('click',e=>{if(daO&&!LATE&&!fixing){e.stopImmediatePropagation();e.preventDefault();$('msg').textContent='Choisis le jour de la commande.'}},true);
+}
+let daX=0;
+// chez le patron : ce que le stockeur a noté en retard est déjà livré. Deux étapes, comme une vraie remise
+function daIn(){
+  if(LOCK()||role)return;E.ev.filter(e=>isLate(e)&&!e.del&&e.st==='wait'&&waitL.some(o=>o.id===e.id)).forEach(e=>{e.st='road';e.out=e.t;e.pb=e.by;saveE();e.st='ok';e.at=e.t+1;e.db=0;saveE()});
+}
 
-hoInit();geInit();enInit();
+hoInit();geInit();enInit();daInit();
 loadTk();render();
 // l'application s'ouvre sur la page Équipe, dès qu'il y a une équipe
 if(role&&$('join').hidden||!$('home').hidden&&E.people.some(p=>!p.off))go('crew');
