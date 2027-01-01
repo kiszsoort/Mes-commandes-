@@ -4636,15 +4636,18 @@ function take(p,data){
 const bare2=(p,o)=>p==='conf/equipe'?{id:o.id,jobs:o.jobs,give:o.give,add:o.add,chef:o.chef,...(o.mots&&{mots:o.mots}),...(o.pot&&{pot:o.pot}),...(o.ge===1&&{ge:1})}:bare(o);
 const keepLocal=()=>{quiet=true;const ok=saveE();quiet=false;return ok};
 let todo=0,busy=false;
+// ce qu'il y avait sur le telephone de l'employe avant la liaison : sert a reconnaitre ce qu'il note trop tot
+let base0=null;const evP9=p=>/^(stock|commandes|boxes)\//.test(p),base9=()=>{base0=new Map();docs().forEach((o,p)=>base0.set(p,canon(o)))};
 function push(){
+  if(NET&&CLOUD&&!live&&base0&&LOCK()){E.un=E.un||{};docs().forEach((o,p)=>{if(evP9(p)&&!base0.has(p))E.un[p]='n'});keepLocal();return}
   if(!NET||!CLOUD||!live)return;
   docs().forEach((o,p)=>tr9(()=>{
-    const j=canon(o),was=last.get(p);if(j===was)return;last.set(p,j);
+    const j=canon(o),was=last.get(p);if(j===was)return;last.set(p,j);if(LOCK()&&E.un&&E.un[p]==='r'&&o.del){delete E.un[p];return}
     const stamp=/^(boxes|stock|commandes|paie)/.test(p);E.un=E.un||{};let job;
     if(!was||E.un[p]==='n'){E.un[p]='n';job=CLOUD.set(p,o,stamp)}
     else{const a=JSON.parse(was),ch={},gone=Object.keys(a).filter(k=>!(k in o));Object.keys(o).forEach(k=>{if(canon(o[k])!==canon(a[k]))ch[k]=o[k]});E.un[p]='c';job=CLOUD.patch(p,ch,gone,stamp)}
     todo++;netUI();
-    job.then(()=>{if(E.un)delete E.un[p]},e=>{if(/^(commandes|paie)\//.test(p)&&NET&&NET.kind==='b'&&/permission/.test(String(e&&e.code))){const bad=()=>{if(p[0]==='c'){noCmd=true;netSay='Commande refusée par Firebase : envoie une capture';netUI()}else noPay=true;last.delete(p);if(E.un)E.un[p]='n'};return p[0]==='c'?CLOUD.get(p).then(d=>{if(!d)return bad();if(E.un)delete E.un[p];take(p,d);keepLocal();settle();told1('Déjà changé sur un autre téléphone.')},bad):bad()}if(E.un)delete E.un[p];return again(p,true)}).then(()=>{todo--;keepLocal();netUI();if(noCmd&&!$('liv').hidden)livDraw()});
+    job.then(()=>{if(E.un)delete E.un[p]},e=>{if(/^(commandes|paie)\//.test(p)&&NET&&NET.kind==='b'&&/permission/.test(String(e&&e.code))){const bad=()=>{if(p[0]==='c'){noCmd=true;netSay='Commande refusée par Firebase : envoie une capture';netUI()}else noPay=true;last.delete(p);if(E.un)E.un[p]='n'};return p[0]==='c'?CLOUD.get(p).then(d=>{if(!d)return bad();if(E.un)delete E.un[p];take(p,d);keepLocal();settle();told1('Déjà changé sur un autre téléphone.')},bad):bad()}if(LOCK()&&evP9(p)&&E.un&&E.un[p]==='n')return CLOUD.get(p).then(d=>{if(d){delete E.un[p];take(p,d)}else{E.un[p]='r';last.delete(p);told1('Pas encore envoyé. C’est gardé ici et ça repartira.')}},()=>{E.un[p]='r';last.delete(p)});if(E.un)delete E.un[p];return again(p,true)}).then(()=>{todo--;keepLocal();netUI();if(noCmd&&!$('liv').hidden)livDraw()});
   }));
   keepLocal();
 }
@@ -4757,14 +4760,14 @@ function boxes(){
 // Démarre l'écoute, selon ce que chacun a le droit de voir
 function listen(){
   subs.forEach(f=>f());subs=[];heard.clear();live=true;
-  docs().forEach((o,p)=>{if(!(E.un&&E.un[p]))last.set(p,canon(o))});
+  docs().forEach((o,p)=>{if(!(E.un&&E.un[p]))last.set(p,base0&&LOCK()&&evP9(p)&&base0.get(p)||canon(o))});if(base0){base0=null;if(LOCK())setTimeout(()=>tr9(push),50)}
   subs.push(CLOUD.doc('conf/equipe',(d,c)=>{if(d){take('conf/equipe',d);keepLocal();show()}},()=>{}));
   hear('people');hear('items');
   if(NET.kind==='b'){hear('stock',1);hear('commandes',1);hear('paie',1);subs.push(CLOUD.col('members',null,l=>{l.forEach(c=>{if(c.gone)delete members[c.id];else members[c.id]=c.data});netUI()},()=>{}))}
   else{subs.push(CLOUD.doc('members/'+NET.uid,(d,c)=>{if(d?!d.on:!c)kicked()},()=>{}));hear(`paie/${NET.pid}/l`,1);
     subs.push(CLOUD.doc('paie/'+NET.pid,(d,c)=>{const was=E.pay[NET.pid];if(!d&&c)return;take('paie/'+NET.pid,d);const now=E.pay[NET.pid];keepLocal();navUI(me());show();if(!c&&now&&pyK(was)!==pyK(now)&&(now.rules.length||now.lots))notify('💼',was&&(was.rules.length||was.lots)?'Ta paie a changé':'Ta paie est réglée','Touche pour voir comment tu es payé',()=>{go('crew');V.how=true;draw()})},()=>{}));
     if(NET.job==='s'){hear('stock',1);hear('commandes',1)}else{hear(`boxes/${NET.pid}/give`,1);hear(`boxes/${NET.pid}/sale`,1);hear('commandes')}}
-  boxes();tr9(dirHear);tr9(fiHear);setTimeout(reSend,4000);Object.keys(E.un||{}).forEach(p=>{if(E.un[p]==='n')CLOUD.get(p).then(d=>{if(d){delete E.un[p];take(p,d);keepLocal()}else push()},()=>{if(/^(commandes|paie)\//.test(p)&&live)push()});else delete E.un[p]});
+  boxes();tr9(dirHear);tr9(fiHear);setTimeout(reSend,4000);Object.keys(E.un||{}).forEach(p=>{if(E.un[p]==='n'||E.un[p]==='r')CLOUD.get(p).then(d=>{if(d){delete E.un[p];take(p,d);keepLocal()}else push()},()=>{if(/^(commandes|paie)\//.test(p)&&live)push()});else delete E.un[p]});
   netUI();
 }
 let asked=0,holdT=0;const HOLD=new Map();
@@ -4817,7 +4820,7 @@ $('jGo').onclick=async()=>{
 $('outB').onclick=()=>{if($('outB').dataset.a){forget();$('outB').dataset.a='';go('join');joinForm()}else{$('outB').dataset.a=1;$('outB').textContent='Touche encore pour te déconnecter'}};
 const fresh0=()=>!DEMO&&!NET&&!get('qui')&&!orders.length&&!contacts.length&&!E.ev.length&&!E.items.length;
 function netStart(){
-  if(!NET||!CLOUD)return;if(LOCK())role=NET.pid;
+  if(!NET||!CLOUD)return;if(LOCK()){role=NET.pid;if(!live)tr9(base9)}
   CLOUD.onAuth(uid=>{if(!NET)return;if(uid===NET.uid){if(!live)listen()}else if(!uid&&!live){if(LOCK())kicked();else{netSay='Reconnecte-toi : Réglages, Mon équipe.';NET=null;set('reseau','');show()}}});
 }
 // Vérifie les vraies règles de sécurité, avec trois faux comptes effacés ensuite
@@ -5541,7 +5544,14 @@ function dayG(p=me()){
 const jdT=()=>{const g=dayG();return g?`<button data-se="jd"><small>Ma journée</small><b class="o">${g.v?'+ '+eur(g.v):eur(0)}</b><i>${g.s>0?pc(g.s)+' de ma paie':g.v?'gagné':'pas de vente'}</i></button>`:''};
 const jdO=()=>{const g=dayG();if(g)sheet(`<div class="jd9"><div><span>Ma journée</span><b>${g.v?'+ '+eur(g.v):eur(0)}</b><small>${g.v?'Gagné aujourd’hui':'Ça monte à chaque vente'}</small></div>${g.s>0?`<i style="--p:${Math.min(100,g.s*100).toFixed(1)}"><b>${pc(g.s)}<em>de ma paie</em></b></i>`:''}<ul>${g.L.slice(0,8).map(o=>`<li><span>${esc(o.n9)}<em>${esc(o.x9||'')}</em></span><strong>${eur(o.amount)}</strong></li>`).join('')}</ul></div>`)};
 // Mon activité : seulement la mer et le calendrier. Les records et les notes ont chacun leur page, depuis Équipe
-const moi9=VIEW.moi;VIEW.moi=C=>{const h=moi9(C),i=h.indexOf('<div class="k"><h2>Mes records</h2>'),j=h.indexOf('<h2 class="ov">Ce que j’ai noté</h2>');if(i<0||j<0)return h;return V.r9==='act'?ttl('Mes records','',1)+h.slice(i,j):V.r9==='notes'?ttl('Mes notes','',1)+h.slice(j).replace('<h2 class="ov">Ce que j’ai noté</h2>',''):h.slice(0,i)};
+// toutes ses commandes, avec où elles en sont. Pas seulement celles d'aujourd'hui : à minuit, rien ne disparaît
+const st9=e=>E.un&&E.un[evPath(e)]?['Pas encore envoyée','wt']:e.st==='ok'?['Livrée','yes']:e.st==='road'?['En route','wt']:['À préparer',''];
+function cm9(){
+  const L=E.ev.filter(e=>e.k==='order'&&!e.del&&e.by===role).sort((a,b)=>b.t-a.t).slice(0,60);if(!L.length)return'';let d0='',h='';
+  L.forEach(e=>{const d=eq_dayName(e.t),[t,c]=st9(e),nm=e.cl||(e.ci&&fiG(e.ci)||{}).nm||'Commande '+(e.no||'');if(d!==d0){const D=L.filter(x=>eq_dayName(x.t)===d);h+=(d0?'</ul></div>':'')+`<div class="k"><h2 class="cap">${d} : ${plural(D.length,'commande')}</h2><ul>`;d0=d}h+=`<li><span>${esc(nm)}<em>${hour(e.t)}, ${say9(e.lines).replace(/<br>/g,', ')}</em><em class="${c}">${t}</em></span><strong>${e.am>0&&geS()?eur(e.am):''}</strong></li>`});
+  return h+'</ul></div>';
+}
+const moi9=VIEW.moi;VIEW.moi=C=>{const p0=V.p;if(V.r9==='notes')V.p='a';const h=moi9(C);if(V.r9==='notes'){if(p0===undefined)delete V.p;else V.p=p0}const i=h.indexOf('<div class="k"><h2>Mes records</h2>'),j=h.indexOf('<h2 class="ov">Ce que j’ai noté</h2>');if(i<0||j<0)return h;return V.r9==='act'?ttl('Mes records','',1)+h.slice(i,j):V.r9==='notes'?(c=>ttl('Mes notes','',1)+(c?c+h.slice(j).replace('<h2 class="ov">Ce que j’ai noté</h2>','').replace('<div class="k"><p class="hint">Rien pour l’instant.</p></div>',''):h.slice(j).replace('<h2 class="ov">Ce que j’ai noté</h2>','')))(cm9()):h.slice(0,i)};
 const draw9=draw;draw=function(t){draw9(t);const z=$('acK');if(z&&role){z.append(SK9,CK9);seaCard();calD()}else if(!role)acHome()};
 
 // ======== Version 47 : la paie par stock. Un prix par stock et par employé, dans la fiche de paie de chacun (E.pay[x].lots) ========
@@ -5800,7 +5810,7 @@ function fiHear(){
       if(!cache&&(fiR||was)&&nw.length)notify('💬','Remarque sur '+f.nm,nw[nw.length-1].x.slice(0,80),()=>fiO(c.id));FI[c.id]=f;if(LOCK())return;
       if(!okN(c.data.by)&&c.data.by===0)return;let k=keyOf(c.id);if(!k){const s=clients().filter(x=>plain(x.name)===plain(f.nm));k=s.length===1?s[0].k:'n:'+plain(f.nm);if(!s.length){contacts.push({tel:'',name:f.nm,date:Date.now()});saveContacts()}if(RM.i[k]&&RM.i[k]!==c.id){const old=RM.i[k];RM.m[c.id]=mrg(RM.m[old],f.M);delete RM.m[old]}RM.i[k]=c.id}
       const n=clnN(f);if(n)RM.k[k]=n;else delete RM.k[k];RM.m[c.id]=mrg(RM.m[c.id],f.M)});
-    if(!cache)fiR=true;if(t9)saveTI();if(h){saveFI();if(!LOCK()){saveRM();noteSync()}geUp()}if(!LOCK()&&!cache){ingest();fiSync()}},e=>{if(e&&e.code==='permission-denied'){noGe=true;geUp()}}));
+    if(!cache){if(!fiR)fiRe();fiR=true}if(t9)saveTI();if(h){saveFI();if(!LOCK()){saveRM();noteSync()}geUp()}if(!LOCK()&&!cache){ingest();fiSync()}},e=>{if(e&&e.code==='permission-denied'){noGe=true;geUp()}}));
 }
 const geUp=()=>{if(!$('crew').hidden&&(!$('SHT')||$('SHT').hidden))show();vlDraw()};
 // une commande notée par le stockeur devient une vraie commande chez le patron, une seule fois
@@ -5831,8 +5841,10 @@ let dbT=0;const dbAuto=()=>{clearTimeout(dbT);dbT=setTimeout(()=>{if(role||LOCK(
 ACT.dbO=()=>dbO();
 // ---- la fiche d'un client : son adresse, et les remarques de chacun
 const lvl=c=>{const k=keyOf(c),l=cl9().find(x=>x.k===k);if(!l||role||LOCK())return[];const d=r2(tot(l.list.filter(o=>o.due).map(o=>o.amount))),A=[];if(d)A.push('Te doit '+eur(d)+'.');if(l.list.length>1)A.push(l.list.length+' commandes.');if(l.seen&&daysAgo(l.seen)>=30)A.push('Pas vu depuis '+daysAgo(l.seen)+' jours.');return A};
+let fiP={};try{fiP=plO(JSON.parse(get('fichesp')))}catch(e){}
+const fiPx=c=>{delete fiP[c];set('fichesp',JSON.stringify(fiP))},fiRe=()=>{if(LOCK()&&CLOUD&&live)Object.keys(fiP).forEach(c=>{const o=cleanFi(FI[c]);if(!o)return fiPx(c);CLOUD.set('fiches/'+c,{...o,by:NET.pid},true).then(()=>fiPx(c)).catch(()=>{})})};
 function fiSave(cid,f){
-  if(LOCK()){const o=cleanFi(f);if(!o)return false;FI[cid]=o;saveFI();if(CLOUD&&live)CLOUD.set('fiches/'+cid,{...o,by:NET.pid},true).catch(e=>{told1(e&&e.code==='permission-denied'?'Refusé : '+chefN()+' doit publier les nouvelles règles.':'Pas envoyé. Réessaie avec internet.')});return true}
+  if(LOCK()){const o=cleanFi(f);if(!o)return false;FI[cid]=o;saveFI();fiP[cid]=1;set('fichesp',JSON.stringify(fiP));if(CLOUD&&live)CLOUD.set('fiches/'+cid,{...o,by:NET.pid},true).then(()=>fiPx(cid)).catch(e=>{told1(e&&e.code==='permission-denied'?'Refusé : '+chefN()+' doit publier les nouvelles règles.':'Pas envoyé. Réessaie avec internet.')});return true}
   const k=keyOf(cid),n=clnN(f);if(n)RM.k[k]=n;else delete RM.k[k];RM.m[cid]=mrg([],f.M||[]);const ok=saveRM();fiSync();noteSync();return ok;
 }
 const adr9=(n,D)=>`<div class="cc">${[['a','Adresse',90,'Ex. 7 rue Léon 75012',1],['r','Arrondissement',24,'Ex. 12e'],['c','Code',20,''],['x','Remarque pour la livraison',90,'Ex. 3e étage',1]].map(([k,t,m,h,l])=>`<label class="${l?'lg':''}"><small>${t}</small><input data-k="${k}" maxlength="${m}" autocomplete="off" placeholder="${h}" value="${esc(n[k]||'')}"></label>`).join('')}</div>`,adrW=f=>{const i=f.querySelector('[data-k=a]'),z=f.querySelector('[data-k=r]');let own=!!z.value&&z.value!==rmA({a:i.value});z.addEventListener('input',()=>own=!!z.value.trim());i.addEventListener('input',()=>{if(!own){const t=rmA({a:i.value});z.value=t&&t!==i.value.trim()||/^\d/.test(i.value.trim())?t:''}})},adrG=f=>{const v={};f.querySelectorAll('.cc [data-k]').forEach(i=>v[i.dataset.k]=i.value);return clnN(v)||{}};
@@ -5866,7 +5878,7 @@ function scD(m){
   const F=fiAll(),q=plain(SC.nm),hit=F.filter(([,f])=>plain(f.nm)===q),sg=q&&!SC.cid?F.filter(([,f])=>plain(f.nm).startsWith(q)).slice(0,6):!q?F.map(([c,f])=>[c,f,Math.max(0,...E.ev.filter(e=>e.ci===c).map(e=>e.t))]).sort((a,b)=>b[2]-a[2]).slice(0,8):[],v=scV();
   sheet(`<div class="su pr9"><h2>Nouvelle commande</h2><h4>Pour qui ?</h4><input data-nm maxlength="20" autocomplete="off" autocapitalize="words" placeholder="Prénom" aria-label="Prénom du client" value="${esc(SC.nm)}"><div class="ch9 sg9">${sg.map(([c,f])=>`<button data-ci="${c}">${esc(f.nm)}${rmA(f)?', '+esc(rmA(f)):''}</button>`).join('')}</div><span class="st lf" data-nw>${q&&!SC.cid&&!hit.length?'Nouveau client : il sera ajouté avec son adresse.':''}</span><h4>Il prend quoi ?</h4>${scO().map(o=>{const k=SC.c[o.id]||0;return`<div class="r9 sc9${k?' on':''}"><i>${esc(o.i.ic)}</i><span>${esc(o.t)}<small>${o.v?eur(o.v):''}</small></span>${k?`<button data-mi="${o.id}" aria-label="Un de moins">−</button><b>${k}</b>`:''}<button class="p" data-pl="${o.id}" aria-label="Un de plus">+</button></div>`}).join('')}<h4>Où ?</h4>${adr9(SC.n)}<span class="st wt" role="status" data-m>${m||''}</span><button class="main vi9" data-gs><span>Envoyer en ville</span><b>${v?eur(v):''}</b></button></div>`,f=>{
     adrW(f);const rd=()=>{SC.nm=f.querySelector('[data-nm]').value.replace(/\s+/g,' ').trim();SC.n=adrG(f)},re=()=>{rd();const y=f.scrollTop;scD();const n=document.querySelector('#SHT .fe');if(n)n.scrollTop=y},N=f.querySelector('[data-nm]'),tk=c=>{const g=fiG(c);SC.nm=g.nm;SC.cid=c;SC.n=clnN(g)||{};const y=f.scrollTop;scD();const n=document.querySelector('#SHT .fe');if(n)n.scrollTop=y};
-    N.oninput=()=>{SC.cid='';f.querySelector('[data-nw]').textContent=N.value.trim()&&!F.some(([,g])=>plain(g.nm).startsWith(plain(N.value)))?'Nouveau client : il sera ajouté avec son adresse.':'';const s=f.querySelector('.sg9'),q2=plain(N.value);s.querySelectorAll('button').forEach(b=>b.hidden=!!q2&&!plain(b.textContent).startsWith(q2))};N.onchange=()=>{const h=F.filter(([,g])=>plain(g.nm)===plain(N.value));if(h.length===1)return rd(),tk(h[0][0]);re()};
+    N.oninput=()=>{SC.cid='';f.querySelector('[data-nw]').textContent=N.value.trim()&&!F.some(([,g])=>plain(g.nm).startsWith(plain(N.value)))?'Nouveau client : il sera ajouté avec son adresse.':'';const s=f.querySelector('.sg9'),q2=plain(N.value);s.querySelectorAll('button').forEach(b=>b.hidden=!!q2&&!plain(b.textContent).startsWith(q2))};N.onchange=()=>{rd();const h=F.filter(([,g])=>plain(g.nm)===plain(N.value));if(h.length===1&&SC.cid!==h[0][0]){const g=clnN(fiG(h[0][0]))||{};SC.cid=h[0][0];f.querySelectorAll('.cc [data-k]').forEach(i=>{if(!i.value&&g[i.dataset.k])i.value=g[i.dataset.k]});rd()}};
     f.querySelectorAll('[data-ci]').forEach(b=>b.onclick=()=>{rd();tk(b.dataset.ci)});f.querySelectorAll('[data-pl]').forEach(b=>b.onclick=()=>{SC.c[b.dataset.pl]=(SC.c[b.dataset.pl]||0)+1;re()});f.querySelectorAll('[data-mi]').forEach(b=>b.onclick=()=>{SC.c[b.dataset.mi]=Math.max(0,(SC.c[b.dataset.mi]||0)-1);re()});
     f.querySelector('[data-gs]').onclick=()=>{rd();const L=scL(),e_=t=>{f.querySelector('[data-m]').textContent=t};if(!SC.nm||/\d{3}/.test(SC.nm))return e_('Écris un prénom, sans numéro.');if(!L.length)return e_('Touche ce qu’il prend.');if(/(?:\+?\d[\s.\-]?){9,}/.test(SC.n.x||''))return e_('Pas de numéro dans la remarque.');
       const nm=clT({name:SC.nm}),t=Date.now(),s=E.ev.find(x=>x.k==='order'&&!x.del&&Math.abs(x.t-t)<TR3&&(SC.cid&&x.ci===SC.cid||x.cl&&plain(x.cl)===plain(nm))&&lnK(x.lines)===lnK(L));if(s&&!SC.ok){SC.ok=1;return e_((s.by?'Tu l’as':chefN()+' l’a')+' déjà notée à '+hour(s.t)+'. Si c’est une autre commande, touche encore « Envoyer en ville ».')}
@@ -5876,7 +5888,9 @@ function scD(m){
   });
 }
 ACT.scF=scF;
-const geB=()=>geS()?`<div class="vt jr9"><span>Aujourd’hui<small>${(j=>j.n?plural(j.n,'commande')+' livrée'+(j.n>1?'s':''):'Rien de livré pour l’instant')(jrG())}</small></span><b>${eur(jrG().v)}</b></div><div class="ge9"><button class="vt" data-a="scF"><b>Nouvelle commande</b><small>Envoyer en ville</small></button><button class="vt" data-a="fiL"><b>Clients</b><small>Adresses, remarques</small></button></div>`:'';
+// ce qui attend encore de partir
+const un9=()=>LOCK()?E.ev.filter(e=>e.by===role&&!e.del&&E.un&&E.un[evPath(e)]&&Date.now()-e.t>15e3).length:0;
+const geB=()=>geS()?(n=>n?`<div class="k"><p class="hint wt" style="margin:0">${n>1?n+' notes ne sont pas encore parties':'Une note n’est pas encore partie'}. Rien n’est perdu : garde l’application ouverte avec internet.</p></div>`:'')(un9())+`<div class="vt jr9"><span>Aujourd’hui<small>${(j=>j.n?plural(j.n,'commande')+' livrée'+(j.n>1?'s':''):'Rien de livré pour l’instant')(jrG())}</small></span><b>${eur(jrG().v)}</b></div><div class="ge9"><button class="vt" data-a="scF"><b>Nouvelle commande</b><small>Envoyer en ville</small></button><button class="vt" data-a="fiL"><b>Clients</b><small>Adresses, remarques</small></button></div>`:'';
 // ---- chez le patron : l'interrupteur, et les alertes
 const geA=()=>(E.ge&&NET&&noGe?'<div class="k"><p class="hint wt" style="margin:0">Ton stockeur ne peut pas encore noter de commandes : il faut publier les nouvelles règles dans Firebase, puis rouvrir l’application.</p></div>':'')+(dbL().length?`<div class="vd n2 o" style="--d:var(--to)"><b>Même commande notée deux fois ?</b><button class="rgB" data-a="dbO"><span>${esc(who(oAny(dbL()[0][0])))}</span><b>Regarder</b></button></div>`:'');
 function geInit(){geRdy=true;const z=$('clZ');if(!z)return;const l=el('label','');l.className='sw';l.style.marginTop='14px';l.innerHTML='<span>Mon stockeur gère avec moi<small style="display:block;font-weight:400">Il voit les prénoms, les adresses, les remarques, le prix des commandes et le total du jour. Il peut noter une commande et l’envoyer en ville. Jamais les numéros, ni ton bénéfice.</small></span><input type="checkbox" role="switch" id="geI" aria-label="Mon stockeur gère avec moi">';z.append(l);const i=$('geI'),f=()=>{i.checked=E.ge===1};f();$('opt').addEventListener('pointerenter',f);i.onchange=()=>{if(LOCK())return f();if(i.checked){E.ge=1;set('clnom','1');$('clS').checked=true}else delete E.ge;geFix();clFix();saveE();if(E.ge&&!fiR&&live)fiHear();fiSync();offer(i.checked?'C’est allumé pour ton stockeur.':'C’est éteint. Ses fiches s’effacent.',()=>{},'OK')}}
