@@ -890,6 +890,8 @@ nav button[hidden]{display:none!important}nav button.agDot{position:relative}nav
 #crew .agR8{position:absolute;left:14px;top:14px;width:auto;height:46px;min-height:0;margin:0;padding:0 16px 0 12px;border:0;border-radius:23px;background:rgba(255,255,255,.13);color:#ffdca6;display:flex;align-items:center;gap:7px;font:700 16.5px U,Inter,sans-serif;box-shadow:none}.agR8 svg{width:19px;height:19px;margin:0;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
 #crew .agB8{position:absolute;left:14px;right:14px;bottom:14px;width:auto;height:120px;margin:0;padding:12px 16px;border:1.2px solid rgba(246,196,140,.5);border-radius:23px;background:rgba(255,255,255,.09);color:#fff;text-align:left;box-shadow:none;display:block}.agB8 span{display:flex;justify-content:space-between;align-items:baseline}.agB8 i{font:600 16.5px/22px Inter,-apple-system,sans-serif;color:#fff}.agB8 b{font:700 19px/22px U,Inter,sans-serif;color:#ffdca6}.agB8 u{display:block;height:13px;margin:8px 0 7px;border-radius:7px;background:rgba(0,0,0,.45);overflow:hidden;text-decoration:none}.agB8 s{display:block;height:100%;border-radius:7px;background:linear-gradient(90deg,#d99a4a,#ffe0a8)}.agB8 em{display:block;font:500 15px/20px Inter,-apple-system,sans-serif;font-style:normal;color:#e6efef}
 @media(max-width:360px){.agB8 em{font-size:14px}.agP>p{font-size:16px}}
+
+.ptH{margin:2px 0 10px!important;text-align:center;color:#fff}.ptM{margin-top:16px;border-top:1px solid rgba(255,255,255,.14);padding-top:14px}.ptM h2{margin:0!important;font:700 20px/25px U,Inter,sans-serif!important;color:#fff!important;text-align:left}
 </style>
 </head>
 <body>
@@ -2382,7 +2384,7 @@ const keepCat=()=>{const j=catNow();if(j!==cat0&&realSet('essai-p',j)){cat0=j;if
 // Le prénom seulement, jamais le numéro. Rien n'est gardé après 2 jours
 // Crédit : éteint au départ, sauf si des clients doivent déjà de l'argent
 const crOn=()=>{const v=get('credit');return v?v==='1':orders.some(o=>o.due)};
-const clOn=()=>get('clnom')==='1',clT=o=>{const n=String(o.name||'').trim().split(/\s+/)[0],x=0;return n&&!/\d/.test(n)?n.slice(0,20):''};
+const clOn=()=>get('clnom')==='1',clT=o=>{const w0=String(o.name||'').trim();if(isA4(w0))return w0.slice(0,24).trim();const n=w0.split(/\s+/)[0],x=0;return n&&!/\d/.test(n)?n.slice(0,20):''};
 setTimeout(()=>clSoon(),1500);setTimeout(()=>{const c=$('crS'),f=()=>c.checked=crOn();f();$('opt').addEventListener('pointerenter',f);c.onchange=()=>{set('credit',c.checked?'1':'0');render()};const i=$('clS');i.checked=clOn();i.onchange=()=>{set('clnom',i.checked?'1':'0');loadW();saveE();offer(i.checked?'Ton équipe voit le prénom sur les commandes.':'Ton équipe ne voit plus les prénoms.',()=>{},'OK')}});
 // am : ce que le livreur doit demander au client pour cette commande (0 si le client paie plus tard, ou si l'argent est déjà chez le patron)
 function clFix(){
@@ -2730,7 +2732,7 @@ moi(C){
   return ttl('Mon activité',tagOf(p))+`<div id="acK"></div>`+`
 <div class="k"><h2>Mes records</h2><ul>${d.v?li('En un jour<em class="cap">'+dayW(d.at)+'</em>',W.u(d.v))+li('En une semaine<em>'+(w.at===startOf(now,'week')?'Cette semaine':esc(label(w.at,'week')))+'</em>',W.u(w.v)):`<li><span>${l?'Ton premier record arrive avec ta première vente.':'Ton premier record arrive avec ta première commande livrée.'}</span></li>`}${(l||ap)&&W.avg?li('Ma moyenne par jour',eur(W.avg)):''}${l&&best?li('Ce que je vends le mieux',esc(item(best[0]).ic+' '+item(best[0]).name),'wr'):''}</ul></div>
 ${segs([['d','Aujourd’hui'],['w','Semaine'],['m','Mois'],['a','Tout']],p3,'per')}
-<div class="k"><h2>${potM()?'Vendu ensemble':ap?'Gagné':l?'Vendu':'Livré'} ${what} : ${l||ap?eur(n):nb(n)}</h2>${cmp?`<p style="margin:0">${cmp}</p><div class="br"><i style="flex:none;width:${Math.min(100,Math.max(0,n/b.v*100)).toFixed(1)}%"></i></div>`:''}${l?'':`<h2 style="margin-top:14px">Donné ${what}</h2>`}<ul>${Object.entries(o).map(([q,x])=>li(esc(item(q).ic+' '+item(q).name),qt(q,x))).join('')||`<li><span>${l?'Pas encore de vente.':'Rien de donné.'}</span></li>`}</ul></div>
+<div class="k"><h2>${potM()?'Vendu':ap?'Gagné':l?'Vendu':'Livré'} ${what} : ${l||ap?eur(n):nb(n)}</h2>${cmp?`<p style="margin:0">${cmp}</p><div class="br"><i style="flex:none;width:${Math.min(100,Math.max(0,n/b.v*100)).toFixed(1)}%"></i></div>`:''}${l?'':`<h2 style="margin-top:14px">Donné ${what}</h2>`}<ul>${Object.entries(o).map(([q,x])=>li(esc(item(q).ic+' '+item(q).name),qt(q,x))).join('')||`<li><span>${l?'Pas encore de vente.':'Rien de donné.'}</span></li>`}</ul></div>
 <h2 class="ov">Ce que j’ai noté</h2>`+byDay(mine,C)+(mine.length?'<p class="soon">Touche une ligne pour la corriger ou la supprimer.</p>':'')+(!l?drivers().map(x=>`<button class="link md" data-a="see" data-v="bilan" data-id="${x.id}">Bilan de ${esc(x.name)} ›</button>`).join(''):'');
 },
 sur(C){
@@ -3318,7 +3320,7 @@ function cleanCp(v){
   return o;
 }
 let cp={mv:[]};function loadCp(){try{cp=cleanCp(JSON.parse(get('compte')))}catch(e){cp={mv:[]}}}loadCp();
-const saveCp=()=>set('compte',JSON.stringify(cp));
+const saveCp=()=>{const k=set('compte',JSON.stringify(cp));if(k)pxSo();return k};
 // Tout ce qui entre et sort. Une commande payée plus tard compte le jour où elle est payée
 function flows(){
   const F=[],add=(t,v,k,ic,name,sub,id)=>{v=r2(v);if(v)F.push({t,v,k,ic,name,sub,id})};
@@ -4379,7 +4381,11 @@ function modUI(){
 // Nouvelle version en ligne : proposer de recharger, sans jamais couper une saisie
 let tagV='',tagT=Date.now();
 const verTag=()=>fetch(location.pathname,{method:'HEAD',cache:'no-store'}).then(q=>q.ok?q.headers.get('etag')||'':'').catch(()=>'');
-if(/^https/.test(location.protocol)){verTag().then(t=>tagV=t);document.addEventListener('visibilitychange',()=>{if(document.hidden||Date.now()-tagT<6e5)return;tagT=Date.now();verTag().then(t=>{if(!t)return;if(!tagV)tagV=t;else if(t!==tagV&&!undoFn&&$('pin').hidden)offer('Une nouvelle version est prête.',()=>location.reload(),'Mettre à jour')})})}
+const verNew=()=>fetch(location.pathname,{cache:'reload'}).then(q=>q.ok?q.text():'').catch(()=>'').then(()=>setTimeout(()=>location.reload(),300));
+if(/^https/.test(location.protocol)){let wV=0;const say5=()=>{if(LOCK()&&!todo&&!busy9()&&$('pin').hidden&&wV){wV=0;return verNew()}if(!undoFn&&$('pin').hidden)offer('Une nouvelle version est prête.',verNew,'Mettre à jour')};
+  // ce téléphone a pu s'ouvrir sur une vieille copie : on compare avec la date du fichier en ligne
+  verTag().then(t=>tagV=t);setTimeout(()=>fetch(location.pathname,{method:'HEAD',cache:'no-store'}).then(q=>{const a=Date.parse(q.headers.get('last-modified')||''),b=Date.parse(document.lastModified||'');if(q.ok&&a>0&&b>0&&a-b>9e4){wV=1;say5()}}).catch(()=>{}),6e3);
+  document.addEventListener('visibilitychange',()=>{if(document.hidden||Date.now()-tagT<6e4)return;tagT=Date.now();verTag().then(t=>{if(!t)return;if(!tagV)tagV=t;else if(t!==tagV){wV=1;say5()}})})}
 // En ligne : chaque appareil garde sa copie, Firebase fait passer les changements
 const CFG={apiKey:'AIzaSyB0JHE7rG1sp7Bz2idbR2_flOB66Zjtde4',authDomain:'equipe-2ff1b.firebaseapp.com',projectId:'equipe-2ff1b',storageBucket:'equipe-2ff1b.firebasestorage.app',messagingSenderId:'782739825837',appId:'1:782739825837:web:bccd7a217ae08d9a935224'};
 const CLOUD=DEMO||!window.makeCloud?null:(()=>{try{return makeCloud(CFG,window.EMU)}catch(e){return null}})();
@@ -4441,11 +4447,11 @@ function push(){
   if(!NET||!CLOUD||!live)return;
   docs().forEach((o,p)=>tr9(()=>{
     const j=canon(o),was=last.get(p);if(j===was)return;last.set(p,j);if(LOCK()&&E.un&&E.un[p]==='r'&&o.del){delete E.un[p];return}
-    const stamp=/^(boxes|stock|commandes|paie)/.test(p);E.un=E.un||{};let job;
+    const stamp=/^(boxes|stock|commandes|paie)/.test(p);E.un=E.un||{};let job,uN=null;
     if(!was||E.un[p]==='n'){E.un[p]='n';if(LOCK()&&/^commandes\//.test(p)&&(o.st!=='wait'||o.del))CLOUD.set(p,Object.fromEntries(['t','by','k','no','lines','cl','ci','am'].filter(k=>k in o).map(k=>[k,o[k]]).concat([['st','wait']])),stamp).catch(()=>{});job=CLOUD.set(p,o,stamp)}
-    else{const a=JSON.parse(was),ch={},gone=Object.keys(a).filter(k=>!(k in o));Object.keys(o).forEach(k=>{if(canon(o[k])!==canon(a[k]))ch[k]=o[k]});E.un[p]='c';job=CLOUD.patch(p,ch,gone,stamp)}
+    else{const a=JSON.parse(was),ch={},gone=Object.keys(a).filter(k=>!(k in o));Object.keys(o).forEach(k=>{if(canon(o[k])!==canon(a[k]))ch[k]=o[k]});E.un[p]='c';if(/^(boxes|stock|commandes|items|people)\//.test(p)){E.uc=E.uc||{};const u0=E.uc[p]||{c:{},g:[],b:a.st};uN={t:Date.now(),c:{...u0.c,...ch},g:[...new Set([...u0.g,...gone])].filter(k=>!(k in ch)),b:u0.b};gone.forEach(k=>delete uN.c[k]);E.uc[p]=uN}job=CLOUD.patch(p,ch,gone,stamp)}
     todo++;netUI();
-    job.then(()=>{if(E.un)delete E.un[p]},e=>{if(/^(commandes|paie)\//.test(p)&&NET&&NET.kind==='b'&&/permission/.test(String(e&&e.code))){const bad=()=>{if(p[0]==='c'){noCmd=true;netSay='Commande refusée par Firebase : envoie une capture';netUI()}else noPay=true;last.delete(p);if(E.un)E.un[p]='n'};return p[0]==='c'?CLOUD.get(p).then(d=>{if(!d)return bad();if(E.un)delete E.un[p];take(p,d);keepLocal();settle();told1('Déjà changé sur un autre téléphone.')},bad):bad()}if(LOCK()&&evP9(p)&&E.un&&E.un[p]==='n')return CLOUD.get(p).then(d=>{if(d){delete E.un[p];take(p,d)}else{E.un[p]='r';last.delete(p);told1('Pas encore envoyé. C’est gardé ici et ça repartira.')}},()=>{E.un[p]='r';last.delete(p)});if(E.un)delete E.un[p];return again(p,true)}).then(()=>{todo--;keepLocal();netUI();if(noCmd&&!$('liv').hidden)livDraw()});
+    job.then(()=>{if(E.un)delete E.un[p];if(uN&&E.uc&&E.uc[p]===uN)delete E.uc[p]},e=>{if(uN&&E.uc&&E.uc[p]===uN)delete E.uc[p];if(/^(commandes|paie)\//.test(p)&&NET&&NET.kind==='b'&&/permission/.test(String(e&&e.code))){const bad=()=>{if(p[0]==='c'){noCmd=true;netSay='Commande refusée par Firebase : envoie une capture';netUI()}else noPay=true;last.delete(p);if(E.un)E.un[p]='n'};return p[0]==='c'?CLOUD.get(p).then(d=>{if(!d)return bad();if(E.un)delete E.un[p];take(p,d);keepLocal();settle();told1('Déjà changé sur un autre téléphone.')},bad):bad()}if(LOCK()&&evP9(p)&&E.un&&E.un[p]==='n')return CLOUD.get(p).then(d=>{if(d){delete E.un[p];take(p,d)}else{E.un[p]='r';last.delete(p);told1('Pas encore envoyé. C’est gardé ici et ça repartira.')}},()=>{E.un[p]='r';last.delete(p)});if(E.un)delete E.un[p];return again(p,true)}).then(()=>{todo--;keepLocal();netUI();if(noCmd&&!$('liv').hidden)livDraw()});
   }));
   keepLocal();
 }
@@ -4460,9 +4466,29 @@ function show(force){
   late=false;const y=scrollY,f=a&&a.id==='eqIn';draw();scrollTo(0,y);if(f&&$('eqIn'))$('eqIn').focus();netUI();
 }
 $('crew').addEventListener('focusout',()=>setTimeout(()=>{if(late)show()},250));
-const netText=()=>netSay||(!navigator.onLine?'Pas de réseau : tout est gardé et partira après.':todo?'Envoi en cours…':!live?'Connexion…':'En direct');
-function netUI(){const n=$('netS');if(!n)return;n.textContent=netText();n.className='netS '+(netSay||!navigator.onLine?'warn':live&&!todo?'ok':'')}
+const netText=()=>netSay||(!navigator.onLine?'Pas de réseau : tout est gardé et partira après.':badC?'Connexion…':todo?'Envoi en cours…':!live?'Connexion…':'En direct');
+function netUI(){const n=$('netS');if(!n)return;n.textContent=netText();n.className='netS '+(netSay||!navigator.onLine?'warn':live&&!todo&&!badC?'ok':'')}
 addEventListener('online',netUI);addEventListener('offline',netUI);
+// ---- la liaison, tenue en vie. Après une veille ou une coupure, le moteur attend parfois une minute avant de réessayer : ici on le réveille tout de suite
+var badC=false,kT5=0,puB=0,puN=0,toT5=0,tkT5=Date.now(),lisN=0,hK=new Map(),ucP=new Set();
+function netK(){const t=Date.now();if(!NET||!live||!navigator.onLine||t-kT5<1500)return;kT5=t;try{dispatchEvent(new Event('online'))}catch(e){}}
+// le pouls : une toute petite lecture, pour savoir si la liaison répond vraiment
+function pouls(){
+  if(document.hidden||!NET||!live||!CLOUD||puB&&Date.now()-puB<12e3)return;const n=++puN,bad=()=>{if(n!==puN)return;if(!badC){badC=true;netUI()}netK()},p=LOCK()?'people/'+NET.pid:E.people.length?'people/'+E.people[0].id:'conf/equipe';puB=Date.now();
+  const w=setTimeout(bad,5e3);CLOUD.get(p).then(()=>{clearTimeout(w);if(n!==puN)return;puB=0;if(badC){badC=false;netUI()}ucGo()},e=>{clearTimeout(w);if(n!==puN)return;puB=0;if(!/permission/.test(String(e&&e.code)))bad()});
+}
+function wake5(){if(document.hidden)return;kT5=0;netK();puB=0;setTimeout(pouls,400)}
+document.addEventListener('visibilitychange',wake5);addEventListener('pageshow',e=>{if(e.persisted)wake5()});addEventListener('focus',()=>{if(Date.now()-kT5>2e4)wake5()});
+setInterval(()=>{const t=Date.now();if(!document.hidden&&t-tkT5>7e3)wake5();tkT5=t;if(!todo)toT5=0;else if(!toT5)toT5=t;else if(t-toT5>6e3&&t-kT5>12e3)netK()},2e3);setInterval(pouls,25e3);
+// une écoute qui tombe repart toute seule, de plus en plus doucement. Un refus : trois essais, pas plus
+function subR(f,on){let k=0;const G=lisN,go=()=>{const t=Date.now();subs.push(f(e=>{if(on)on(e);if(Date.now()-t>6e4)k=0;if(e&&e.code==='permission-denied'&&k>=3)return;setTimeout(()=>{if(NET&&live&&G===lisN)go()},Math.min(3e4,1500*2**k++))}))};go()}
+// une modification partie en même temps que l'application se fermait : on vérifie qu'elle est arrivée, sinon on la renvoie
+function ucGo(){
+  const U=E.uc||{};[...ucP].forEach(p=>{const u=U[p];ucP.delete(p);if(!u)return;if(Date.now()-u.t>6048e5){delete U[p];return}
+    CLOUD.get(p).then(d=>{if((E.uc||{})[p]!==u)return;delete E.uc[p];if(!d)return keepLocal();const has=Object.keys(u.c).every(k=>canon(d[k])===canon(u.c[k]))&&u.g.every(k=>!(k in d)),fin=o=>{take(p,o);keepLocal();if(!LOCK()&&p[0]==='c')settle(true);render();show()};
+      // entre-temps, un autre a fait avancer la commande : c'est lui qui a raison
+      if(has||p[0]==='c'&&u.b&&d.st!==u.b||d.del)return fin(d);const n={...d,...u.c};u.g.forEach(k=>delete n[k]);return CLOUD.patch(p,u.c,u.g,/^(boxes|stock|commandes|paie)/.test(p)).then(()=>fin(n),()=>again(p))},()=>{ucP.add(p)})});
+}
 // Ce que chacun doit savoir quand quelque chose change chez un autre
 function newsPay(a,e){
   const m=LOCK(),born=!a&&!e.del,A=()=>go('crew'),turn=x=>e.st===x&&a&&a.st!==x;if(e.del)return null;
@@ -4489,7 +4515,7 @@ function newsOf(a,e){
     if(!had)return null;
     if(a.st==='ok'&&e.st==='ok'&&canon(a.lines)!==canon(e.lines))return['✏️',n+' corrigée',L,H];
     if(e.st==='wait'&&a.st==='wait'&&canon(a.lines)!==canon(e.lines))return['✏️',n+' changée',L,H];
-    if(turn('wait'))return e.nr?['⚠️',nm(e.nr)+' a un souci, commande '+(e.no||''),'Le patron décide.',H]:['↩️',n+' revient au magasin',L,H];
+    if(turn('wait'))return e.nr?['⚠️',nm(e.nr)+' a un souci, commande '+(e.no||''),'À toi ou à '+chefN()+' de décider.',H]:['↩️',n+' revient au magasin',L,H];
     if(turn('road')&&a.st==='wait'&&e.pb!==m.id)return['🛵',n+(e.to?' remise à '+nm(e.to):' en livraison'),'Par '+chefN()+'. Le stock a baissé.',H];
     if(turn('road')&&a.st==='ok')return['↩️',n+' : pas livrée finalement',L,H];
     if(e.st==='road'&&e.got&&!a.got&&e.to)return['✅',nm(e.to)+' a bien reçu la commande '+(e.no||''),L,H];
@@ -4546,9 +4572,9 @@ function hear(p,since){
     if(p.endsWith('/sale'))noSale=false;if(p==='people')boxes();
     if(p.startsWith('paie')){if(!cache)noPay=false;navUI(role&&me())}
     if(p==='commandes'){noCmd=false;if(!cache)cmdOk=true}
-    if(hit){keepLocal();show();if(!LOCK()){clearTimeout(autoT);autoT=setTimeout(autoFix,300)}}else netUI();if(news.length&&p==='commandes'&&!first){news.forEach(([a,e])=>{const x=HOLD.get(e.id);HOLD.set(e.id,x?[x[0],e]:[a,e])});clearTimeout(holdT);holdT=setTimeout(()=>{const L=[...HOLD.values()].map(([a,e])=>[a,evOf(e.id)||e]).filter(([a,e])=>!a||canon(a)!==canon(e));HOLD.clear();if(L.length){tellNews(L,false);lowNews()}},700)}else if(news.length){tellNews(news,first);lowNews()}else if(isE&&!lowWas)lowNews();if(!cache)first=false;
+    if(hit){keepLocal();show();if(!LOCK()){clearTimeout(autoT);autoT=setTimeout(autoFix,300)}}else netUI();if(news.length&&p==='commandes'&&!first){news.forEach(([a,e])=>{const x=HOLD.get(e.id);HOLD.set(e.id,x?[x[0],e]:[a,e])});clearTimeout(holdT);holdT=setTimeout(()=>{const L=[...HOLD.values()].map(([a,e])=>[a,evOf(e.id)||e]).filter(([a,e])=>!a||canon(a)!==canon(e));HOLD.clear();if(L.length){tellNews(L,false);lowNews()}},700)}else if(news.length){tellNews(news,first);lowNews()}else if(isE&&!lowWas)lowNews();if(!cache){first=false;hK.delete(p);if(badC){badC=false;netUI()}}
     if(p==='commandes')settle(!cache,1);
-  },e=>{if(p==='commandes'&&NET&&NET.kind==='b'&&e&&e.code==='permission-denied')noCmd=true;if(p.startsWith('paie')){if(NET&&NET.kind==='b'&&e&&e.code==='permission-denied'){noPay=true;show()}return}if(p.endsWith('/sale')&&NET&&NET.job==='s'){noSale=true;show();return}heard.delete(p);if(e&&e.code==='permission-denied')check1()},only));
+  },e=>{{const k=hK.get(p)||0,G=lisN;if(!(e&&e.code==='permission-denied'&&k>=3)){hK.set(p,k+1);setTimeout(()=>{if(NET&&live&&G===lisN){heard.delete(p);hear(p,since)}},Math.min(3e4,1500*2**k))}}if(p==='commandes'&&NET&&NET.kind==='b'&&e&&e.code==='permission-denied')noCmd=true;if(p.startsWith('paie')){if(NET&&NET.kind==='b'&&e&&e.code==='permission-denied'){noPay=true;show()}return}if(p.endsWith('/sale')&&NET&&NET.job==='s'){noSale=true;show();return}heard.delete(p);if(e&&e.code==='permission-denied')check1()},only));
 }
 function boxes(){
   if(NET.kind==='b')E.people.forEach(x=>hear(`paie/${x.id}/l`,1));
@@ -4557,22 +4583,22 @@ function boxes(){
 }
 // Démarre l'écoute, selon ce que chacun a le droit de voir
 function listen(){
-  subs.forEach(f=>f());subs=[];heard.clear();live=true;
-  docs().forEach((o,p)=>{if(!(E.un&&E.un[p]))last.set(p,base0&&LOCK()&&evP9(p)&&base0.get(p)||canon(o))});if(base0){base0=null;if(LOCK())setTimeout(()=>tr9(push),50)}
-  subs.push(CLOUD.doc('conf/equipe',(d,c)=>{if(d){take('conf/equipe',d);keepLocal();show()}},()=>{}));
+  subs.forEach(f=>f());subs=[];heard.clear();hK.clear();lisN++;live=true;badC=false;ucP=new Set(Object.keys(E.uc||{}));
+  docs().forEach((o,p)=>{if(!(E.un&&E.un[p]&&E.un[p]!=='c'))last.set(p,base0&&LOCK()&&evP9(p)&&base0.get(p)||canon(o))});if(base0){base0=null;if(LOCK())setTimeout(()=>tr9(push),50)}
+  subR(h=>CLOUD.doc('conf/equipe',(d,c)=>{if(d){take('conf/equipe',d);keepLocal();show()}},h));
   hear('people');hear('items');
-  if(NET.kind==='b'){hear('stock',1);hear('commandes',1);hear('paie',1);subs.push(CLOUD.col('members',null,l=>{l.forEach(c=>{if(c.gone)delete members[c.id];else members[c.id]=c.data});netUI()},()=>{}))}
-  else{subs.push(CLOUD.doc('members/'+NET.uid,(d,c)=>{if(d?!d.on:!c)kicked();else if(d&&!c)jobNew(d)},()=>{}));hear(`paie/${NET.pid}/l`,1);
-    subs.push(CLOUD.doc('paie/'+NET.pid,(d,c)=>{const was=E.pay[NET.pid];if(!d&&c)return;take('paie/'+NET.pid,d);const now=E.pay[NET.pid];keepLocal();navUI(me());show();if(!c&&now&&pyK(was)!==pyK(now)&&(now.rules.length||now.lots))notify('💼',was&&(was.rules.length||was.lots)?'Ta paie a changé':'Ta paie est réglée','Touche pour voir comment tu es payé',()=>{go('crew');V.how=true;draw()})},()=>{}));
+  if(NET.kind==='b'){hear('stock',1);hear('commandes',1);hear('paie',1);subR(h=>CLOUD.col('members',null,l=>{l.forEach(c=>{if(c.gone)delete members[c.id];else members[c.id]=c.data});netUI()},h))}
+  else{subR(h=>CLOUD.doc('members/'+NET.uid,(d,c)=>{if(d?!d.on:!c)kicked();else if(d&&!c)jobNew(d)},h));hear(`paie/${NET.pid}/l`,1);
+    subR(h=>CLOUD.doc('paie/'+NET.pid,(d,c)=>{const was=E.pay[NET.pid];if(!d&&c)return;take('paie/'+NET.pid,d);const now=E.pay[NET.pid];keepLocal();navUI(me());show();if(!c&&now&&pyK(was)!==pyK(now)&&(now.rules.length||now.lots))notify('💼',was&&(was.rules.length||was.lots)?'Ta paie a changé':'Ta paie est réglée','Touche pour voir comment tu es payé',()=>{go('crew');V.how=true;draw()})},h));
     if(NET.job==='s'){hear('stock',1);hear('commandes',1)}else{hear(`boxes/${NET.pid}/give`,1);hear(`boxes/${NET.pid}/sale`,1);hear('commandes')}}
-  boxes();tr9(dirHear);tr9(fiHear);setTimeout(reSend,4000);Object.keys(E.un||{}).forEach(p=>{if(E.un[p]==='n'||E.un[p]==='r')CLOUD.get(p).then(d=>{if(d){delete E.un[p];take(p,d);keepLocal()}else push()},()=>{if(/^(commandes|paie)\//.test(p)&&live)push()});else delete E.un[p]});
+  boxes();tr9(dirHear);tr9(fiHear);setTimeout(reSend,4000);tr9(ucGo);Object.keys(E.un||{}).forEach(p=>{if(E.un[p]==='n'||E.un[p]==='r')CLOUD.get(p).then(d=>{if(d){delete E.un[p];take(p,d);keepLocal()}else push()},()=>{if(/^(commandes|paie)\//.test(p)&&live)push()});else delete E.un[p]});
   netUI();
 }
 let asked=0,holdT=0;const HOLD=new Map();
 // une commande en cours qui n'est jamais arrivée en ligne repart toute seule
 function reSend(){if(!NET||!live||!CLOUD||NET.kind==='b'&&role)return;const B=NET.kind==='b';if(B){loadW();waitL.forEach(o=>{if(!evOf(o.id)&&o.lines)addEv(o.id,o.lines,o.t,'wait',o.no)});tr9(clFix)}const L=E.ev.filter(e=>(B||e.by===NET.pid)&&(B&&e.k==='order'&&!e.del&&(e.st==='wait'||e.st==='road')||(e.lines||[]).some(x=>x.x))).slice(-250);Promise.all(L.map(e=>CLOUD.get(evPath(e)).then(d=>{const p=evPath(e);if(d){if((e.k!=='order'||d.st==='wait')&&(e.lines||[]).some(x=>x.x)&&!(d.lines||[]).some(x=>x&&x.x)){const o=safe(p,d);if(o){last.set(p,canon(bare(o)));if(E.un)delete E.un[p];return 1}}return 0}last.delete(p);if(E.un)delete E.un[p];return 1},e=>{netSay='Envoi des commandes refusé ('+String(e&&e.code||'réseau').slice(0,30)+')';return 0}))).then(r=>{if(r.some(x=>x))noCmd=false;saveE();show()})}
 function check1(){if(!LOCK()||asked)return;asked=1;CLOUD.get('members/'+NET.uid).then(d=>{asked=0;if(!d||!d.on)kicked()},()=>{asked=0})}
-function forget(){setTimeout(wSync);subs.forEach(f=>f());subs=[];noteS.forEach(f=>f());noteS.clear();DR={e:null,r:{},n:{}};saveDR();FI={};saveFI();TI={};saveTI();live=false;last.clear();NET=null;netSay='';set('reseau','');role=null;E=crew0();E.people=[];E.items=[];fixE();keepLocal();CLOUD.signOut().catch(()=>{})}
+function forget(){setTimeout(wSync);lisN++;subs.forEach(f=>f());subs=[];noteS.forEach(f=>f());noteS.clear();DR={e:null,r:{},n:{}};saveDR();FI={};saveFI();TI={};saveTI();live=false;last.clear();NET=null;netSay='';set('reseau','');role=null;E=crew0();E.people=[];E.items=[];fixE();keepLocal();CLOUD.signOut().catch(()=>{})}
 function kicked(){const n=chefN();forget();go('join');joinForm();$('jM').textContent='Ton accès a été coupé. Demande à '+n+'.'}
 const netErr=e=>{const c=String(e&&e.code||'');return /network|unavailable/.test(c)?'Pas de réseau. Réessaie quand tu as internet.':/too-many/.test(c)?'Trop d’essais. Attends quelques minutes.':/invalid-cred|wrong-pass|user-not|invalid-login/.test(c)?'Identifiant ou code incorrect.':/already-in-use/.test(c)?'Cet accès existe déjà. Touche « J’ai déjà un code ».':/weak/.test(c)?'Code trop court.':/permission/.test(c)?'Accès refusé. Les règles ne sont pas encore en place.':'Ça n’a pas marché. Réessaie.'+(c?' ('+c.replace('auth/','')+')':'')};
 // Le patron met l'équipe en ligne
@@ -5068,7 +5094,7 @@ const pctE=C=>{const S=eqStock(C),P=eqLocal(C).P.map(x=>({p:x.p,l:x.b>0?Math.rou
 function pubDir(){clearTimeout(pubT);pubT=setTimeout(()=>{
   if(!NET||!live||noDir||!CLOUD||NET.kind==='m'&&NET.job!=='s')return;const e=pctE(calc()),W=E.ev.filter(x=>x.k==='order'&&!x.del&&x.st==='wait').sort((a,b)=>a.t-b.t).slice(0,60).map(x=>({id:x.id,no:x.no||0,nm:x.cl||'',t:x.t}));if(NET.kind==='m')missW().forEach(w=>W.push(w));const X9=tr9(cxX)||null,k=canon({P:e.P,W,X:X9});
   if(k===pubW||DR.e&&canon({P:DR.e.P,W:DR.e.W,X:NET.kind==='m'?DR.e.X||null:null})===k)return;pubW=k;CLOUD.set('direct/etat',{P:e.P,W,D:X9},true).catch(x=>{pubW='';if(x&&x.code==='permission-denied')noDir=true});
-},1500)}
+},450)}
 // ce que le livreur reçoit : l'adresse, et les dernières remarques du client
 const nt9=id=>{const n=rmOf(id),k=rmKey(id),M=E.ge&&k?cleanM9(RM.m[RM.i[k]]).filter(m=>!m.d).slice(-3).map(m=>m.x):[];return clnN({...(n||{}),x:[n&&n.x,...M].filter(x=>x).join('. ')})};
 function noteSync(){
@@ -5084,7 +5110,7 @@ function noteHear(){
 }
 function dirHear(){
   noDir=false;pubW='';noteS.forEach(f=>f());noteS.clear();
-  subs.push(CLOUD.col('direct',null,L=>{let h=false;L.forEach(c=>{if(c.id.startsWith('ztest'))return;if(c.id==='etat'){DR.e=c.gone?null:clnE(c.data);h=true;return}const r=c.gone?null:clnR(c.data),o=DR.r[c.id];if(canon(o?{id:o.id,f:o.f,t:o.t,m:o.m}:0)===canon(r||0))return;if(r)DR.r[c.id]=r;else delete DR.r[c.id];h=true});if(h){saveDR();dirUp()}},e=>{if(e&&e.code==='permission-denied')noDir=true}));
+  subR(h5=>CLOUD.col('direct',null,L=>{let h=false;L.forEach(c=>{if(c.id.startsWith('ztest'))return;if(c.id==='etat'){DR.e=c.gone?null:clnE(c.data);h=true;return}const r=c.gone?null:clnR(c.data),o=DR.r[c.id];if(canon(o?{id:o.id,f:o.f,t:o.t,m:o.m}:0)===canon(r||0))return;if(r)DR.r[c.id]=r;else delete DR.r[c.id];h=true});if(h){saveDR();dirUp();setTimeout(()=>tr9(soUI),60)}},h5),e=>{if(e&&e.code==='permission-denied')noDir=true});
   pubDir();noteSync();noteHear();
 }
 const dirUp=()=>{if(!$('crew').hidden&&(V.v==='eq'||$('acK')))show();vlDraw()};
@@ -5151,7 +5177,7 @@ function eqPriv(C,O){
   }
   const p=me(),W=work(p),l=p.job==='l',on=payOn(p.id),a=on&&account(p),d=W.ever('d'),h=r2(holds(C,p)-(l?C.wait[p.id]||0:C.sentW[p.id]||0));
   const hd=on?cof(l?'sacoche':'tresor',...(payOf(p.id).lots?['Reçu ce mois-ci',eur(tot(a.led.filter(x=>x.k==='paid'&&x.st==='ok'&&x.t>=startOf(Date.now(),'month')).map(x=>x.v)))]:['Ma paie',eur(Math.max(0,a.hide?a.due:a.all))]),'Voir le détail',S1('cpt')):cof(l?'sacoche':'tresor','Mon record',d.v?W.u(d.v):'Bientôt',l&&h>0?'À rendre '+eur(h):'Mon activité',E1(l&&h>0?'rendu':'act'));
-  return potM()||on?`<div class="prv">${LCK}${potM()?'Nos ventes et mon coffre':'Ton coin à toi'}</div>${geB()}${potM()?arCard(cof):hd}`:`<div class="prv"></div>${geB()}`;
+  return potM()||on?`<div class="prv">${LCK}${potM()?'Notre pot':'Ton coin à toi'}</div>${geB()}${potM()?arCard(cof):hd}`:`<div class="prv"></div>${geB()}`;
 }
 VIEW.eq=C=>{
   const O=dirO(),S=eqStock(C),w=O.filter(x=>x.st==='wait').length,r=O.filter(x=>x.st==='road').length,nmMe=role?me().name:chefN(),seen_=Number(get('vlN'))||0;
@@ -5497,7 +5523,7 @@ function cofT(D){
 }
 ACT.cofO=()=>{
   const D=cofD(),t=cofT(D);
-  sheet(`<div class="su"><span class="st" style="text-align:left;margin:0">Mon coffre</span><div class="lg7">${eur(D.v)}</div><img class="bi" src="${window.IM['n_coffre'+(D.g?D.n:0)]}" alt="" style="width:88%;margin:4px auto 10px">${D.g?`<div class="ro" style="justify-content:space-between;font-weight:600"><span>${D.f>=1?'Objectif atteint, bravo !':'Rempli à '+pc1(D.f)}</span><span style="color:#ffd88f">${eur(D.g)}</span></div><u class="b9"><i style="width:${Math.max(D.f>0?1.5:0,D.f*100).toFixed(1)}%"></i></u>${D.f<1?`<span class="st" style="margin-top:10px">Encore ${eur(r2(D.g-Math.max(0,D.v)))}.${t?'<br>'+t:''}</span>`:'<span class="st" style="margin-top:10px">Tu peux viser plus haut.</span>'}`:'<span class="st">Combien tu veux gagner en tout ? 1 000 €, 100 000 €, c’est toi qui choisis. Le coffre se remplit jusqu’à ce que tu y arrives.</span>'}<div class="ro" style="margin-top:14px"><input id="buI" inputmode="decimal" autocomplete="off" placeholder="Exemple : 100000" aria-label="Mon objectif" value="${D.g?String(D.g).replace('.',','):''}"><button class="main" id="buS" style="width:auto;margin:0;padding:0 20px;white-space:nowrap">Valider</button></div><span class="st" id="buM" role="status">Ton bénéfice depuis le début, moins les paies et tes dépenses${depS(0)?' ('+eur(depS(0))+' dépensés)':''}.</span><button class="link md" id="buJ">Voir mes journées</button></div>`,
+  sheet(`<div class="su"><span class="st" style="text-align:left;margin:0">Mon coffre</span><div class="lg7">${D.v<0?'− ':''}${eur(Math.abs(D.v))}</div><img class="bi" src="${window.IM['n_coffre'+(D.g?D.n:0)]}" alt="" style="width:88%;margin:4px auto 10px">${D.g?`<div class="ro" style="justify-content:space-between;font-weight:600"><span>${D.f>=1?'Objectif atteint, bravo !':'Rempli à '+pc1(D.f)}</span><span style="color:#ffd88f">${eur(D.g)}</span></div><u class="b9"><i style="width:${Math.max(D.f>0?1.5:0,D.f*100).toFixed(1)}%"></i></u>${D.f<1?`<span class="st" style="margin-top:10px">Encore ${eur(r2(D.g-Math.max(0,D.v)))}.${t?'<br>'+t:''}</span>`:'<span class="st" style="margin-top:10px">Tu peux viser plus haut.</span>'}`:'<span class="st">Combien tu veux gagner en tout ? 1 000 €, 100 000 €, c’est toi qui choisis. Le coffre se remplit jusqu’à ce que tu y arrives.</span>'}<div class="ro" style="margin-top:14px"><input id="buI" inputmode="decimal" autocomplete="off" placeholder="Exemple : 100000" aria-label="Mon objectif" value="${D.g?String(D.g).replace('.',','):''}"><button class="main" id="buS" style="width:auto;margin:0;padding:0 20px;white-space:nowrap">Valider</button></div><span class="st" id="buM" role="status">Ton bénéfice depuis le début, moins les paies et tes dépenses${depS(0)?' ('+eur(depS(0))+' dépensés)':''}.</span><button class="link md" id="buJ">Voir mes journées</button></div>`,
   f=>{f.querySelector('#buS').onclick=()=>{const v=typed(f.querySelector('#buI').value);if(!(v>0))return f.querySelector('#buM').textContent='Écris un montant, par exemple 100000.';set('butm',String(v));ACT.cofO();keepIn(0)};f.querySelector('#buJ').onclick=()=>{shX();ACT.see({v:'jours'})}});
 };
 // ---- le podium des meilleurs clients, et la bouteille des clients à relancer
@@ -5514,14 +5540,20 @@ function pdVis(){const k=$('pdK'),z=$('top').closest('details');if(!k)return;con
 // Toujours ouvert, il compte toutes les ventes depuis le début. E.pot : {t: 1, g: objectif, o: 1 si le stockeur peut avoir son objectif}. Écrit par le patron seulement
 function cleanPot(o){o=plO(o);return okN(o.t)>0?{t:1,...(okN(o.g)>0&&{g:r2(o.g)}),...(o.o===1&&{o:1})}:null}
 // E.px : le reste du pot, envoyé seulement dans la paie du stockeur, donc jamais au livreur. X : ventes sans produit, jour par jour. w : ventes des stocks pas encore finis
-function cleanPx(o){o=plO(o);const X={};Object.entries(plO(o.X)).forEach(([d,v])=>{if(DAY.test(d)&&okN(v)>0)X[d]=r2(v)});const w=okN(o.w);return Object.keys(X).length||w>0?{...(Object.keys(X).length&&{X}),...(w>0&&{w:r2(w)})}:null}
+function cleanPx(o){o=plO(o);const X={};Object.entries(plO(o.X)).forEach(([d,v])=>{if(DAY.test(d)&&okN(v)>0)X[d]=r2(v)});const w=okN(o.w),a=cleanA9(o.a);return Object.keys(X).length||w>0||a?{...(a&&{a}),...(Object.keys(X).length&&{X}),...(w>0&&{w:r2(w)})}:null}
 const pxX=()=>E.px&&E.px.X||{};
+// E.px.a : le pot du patron tel quel. p dans le pot, v vendu, s sorti, g objectif, j dans combien de jours, b le total des ventes quand le patron l'a envoyé
+function cleanA9(o){o=plO(o);const N=x=>Number.isFinite(x)?r2(x):null;if(N(o.p)==null||N(o.v)==null)return null;return{p:N(o.p),v:N(o.v),s:N(o.s)||0,b:N(o.b)||0,...(okN(o.g)>0&&{g:r2(o.g)}),...(typeof o.j==='string'&&o.j&&{j:o.j.slice(0,90)}),...(L=>L.length&&{L})((Array.isArray(o.L)?o.L:[]).filter(x=>x&&okN(x.t)>0&&N(x.v)!=null&&typeof x.a==='string'&&/^[vyikd]$/.test(x.i)).slice(0,200).map(x=>({t:x.t,i:x.i,a:x.a.slice(0,60),s:okS(x.s,40),v:N(x.v)})))}}
+function potA3(){if(role){const a=E.px&&E.px.a;if(!a)return null;const d=Math.max(0,r2(potV()-a.b));return{p:r2(a.p+d),v:r2(a.v+d),s:a.s,g:a.g||0,j:a.j||'',L:[...(d>0?[{t:Date.now(),i:'v',a:'Dernières ventes',s:'Commandes livrées',v:d}]:[]),...(a.L||[])]}}try{const A=agV(),g=cp.g||0;return{p:A.pot,v:A.sold,s:A.out,g,j:g?agGo(A.pot,g,agL()):'',L:[]}}catch(e){return null}}
+// une paie encore cachée ne se voit pas dans ses chiffres non plus
+function potB3(){const a=potA3();if(!a)return E.px&&E.px.a||null;const H=E.led.filter(x=>x.k==='paid'&&!x.del&&x.st!=='no'&&hidL(x)),h=r2(tot(H.map(x=>x.v))),I=new Set(H.map(x=>x.id));return{...a,p:r2(a.p+h),s:r2(a.s-h),b:potV(),L:agL().filter(x=>!I.has(x.id)).slice(0,200)}}
+let pxS3=0;function pxSo(){clearTimeout(pxS3);pxS3=setTimeout(()=>{if(!LOCK()&&!role&&potS())saveE()},300)}
 // des « function » : la page se dessine dès l'ouverture, avant que tout le reste soit lu
 function potS(){return E.people.find(p=>p.job==='s'&&!p.off)||null}
 function potOn(){return role?me().job==='s'&&!!(E.pot&&E.pot.t):!!potS()}
 function potM(){return!!role&&potOn()}
 // tout ce que l'équipe a vendu. Le même calcul chez le patron et chez le stockeur
-const potL=()=>E.pot?(X9=>E.ev.filter(e=>e.k==='order'&&!e.del&&e.st==='ok'&&(e.va>0||X9.has(e.id))).map(e=>({date:atK(e),amount:e.va>0?e.va:X9.get(e.id),n9:nmC(e),l9:(e.lines||[]).filter(x=>!x.m)})).sort((a,b)=>a.date-b.date))(new Map(LOCK()&&isS()&&E.cx?cxNew().A.filter(o=>o.amount>0).map(o=>[o.e9,o.amount]):[])):[];
+const potL=()=>E.pot?(X9=>E.ev.filter(e=>e.k==='order'&&!e.del&&(e.st==='ok'||late9(e))&&(e.va>0||X9.has(e.id))).map(e=>({date:atK(e),amount:e.va>0?e.va:X9.get(e.id),n9:nmC(e),l9:(e.lines||[]).filter(x=>!x.m)})).sort((a,b)=>a.date-b.date))(new Map(LOCK()&&isS()&&E.cx?cxNew().A.filter(o=>o.amount>0).map(o=>[o.e9,o.amount]):[])):[];
 const potV=()=>r2(tot(potL().map(x=>x.amount))+tot(Object.values(pxX()))),potJ=()=>r2(tot(potL().filter(x=>dayOf(x.date)===dayOf(Date.now())).map(x=>x.amount))+(pxX()[dkey(Date.now())]||0)),potW=()=>Math.min(potV(),E.px&&E.px.w||0),potA9=()=>[...potL(),...Object.entries(pxX()).map(([d,v])=>({date:dtime(d)+432e5,amount:v,n9:'Autres ventes',l9:[]}))].sort((a,b)=>a.date-b.date);
 // le montant de chaque vente du pot, posé sur la commande par le patron
 let pxT=0;
@@ -5531,7 +5563,7 @@ function potFix(M){
   const S=new Set(E.ev.filter(e=>e.k==='order'&&!e.del&&e.st==='ok').map(e=>e.id)),X={};orders.forEach(o=>{if(!(o.pre&&S.has(o.pre))&&o.amount>0){const d=dkey(o.date);X[d]=r2((X[d]||0)+o.amount)}});// ce que le livreur a vendu sans commande : compté aussi, mais jamais deux fois si le patron a noté le client
   const MV=meme();E.ev.forEach(e=>{if(e.k!=='sale'||e.del)return;const v=r2(tot(seul(MV,e).filter(x=>!x.m).map(x=>x.v||0)));if(v>0){const d=dkey(e.t);X[d]=r2((X[d]||0)+v)}});
   let w=0;try{w=r2(tot(lots().L.flatMap(l=>Object.values(l.it||{})).filter(x=>x.n>0&&x.left>0).map(x=>x.rev||0)))}catch(e){}
-  const n=E.pot?cleanPx({X,w}):null;if(canon(n||0)!==canon(E.px||0)){if(n)E.px=n;else delete E.px;hit=true;/* une vente reçue du livreur : Yanis doit voir le pot bouger tout de suite */if(quiet){clearTimeout(pxT);pxT=setTimeout(()=>tr9(push),400)}}
+  if(E.pot){E.px={...(E.px||{}),X,w}}const n=E.pot?cleanPx({X,w,a:potB3()}):null;if(canon(n||0)!==canon(E.px||0)){if(n)E.px=n;else delete E.px;hit=true;/* une vente reçue du livreur : Yanis doit voir le pot bouger tout de suite */if(quiet){clearTimeout(pxT);pxT=setTimeout(()=>tr9(push),400)}}
   return hit;
 }
 // ---- payer librement : combien, sur quoi, et quand il le voit. Une paie cachée ne part pas sur son téléphone
@@ -5554,20 +5586,20 @@ const ldx1=ACT.ldx;ACT.ldx=d=>{if(!isFr(d.id))return ldx1(d);const p=V.id,L=['fa
 setInterval(()=>{if(NET&&NET.kind==='b'&&live&&!role&&E.led.some(x=>x.vt&&x.vt<=Date.now())){E.led.forEach(x=>{if(x.vt<=Date.now())delete x.vt});saveE()}},20000);
 // ---- la page : deux panneaux, le coffre à gauche, le pot à droite. On ouvre sur le pot
 let arP='p',potA=0;
-const cofR=()=>{const v=payR(role),g=E.pot&&E.pot.o?butG():0,f=g?Math.max(0,Math.min(1,v/g)):0;return{v,g,f,n:lvN(g,f)}},lvN=(g,f)=>!g?4:f>=1?5:f>=.65?4:f>=.4?3:f>=.15?2:f>0?1:0,potD=()=>{const v=potV(),g=E.pot&&E.pot.g||0,f=g?Math.max(0,Math.min(1,v/g)):0;return{v,g,f,n:lvN(g,f),j:enJ(v,g,potA9())}};
+const cofR=()=>{const v=payR(role),g=E.pot&&E.pot.o?butG():0,f=g?Math.max(0,Math.min(1,v/g)):0;return{v,g,f,n:lvN(g,f)}},lvN=(g,f)=>!g?4:f>=1?5:f>=.65?4:f>=.4?3:f>=.15?2:f>0?1:0,potD=()=>{const a=potA3(),v=a?a.p:potV(),g=a?a.g:E.pot&&E.pot.g||0,f=g?Math.max(0,Math.min(1,v/g)):0;return{v,g,f,a,n:lvN(g,f),j:a?a.j:enJ(v,g,potA9())}};
 const l9=(a,b,c)=>`<div class="r9"><span>${a}</span><b class="${c||''}">${b}</b></div>`;
-function arPan(k,D,lab,rows,edit,ph){return`<section class="pn9" data-pn="${k}"><span class="st lf">${lab}</span><div class="lg7">${eur(D.v)}</div><img class="bi" src="${window.IM['n_coffre'+(D.g?D.n:D.v>0?3:0)]}" alt="" style="width:86%;margin:2px auto 6px">${D.g?`<div class="ro" style="justify-content:space-between;font-weight:600"><span>${D.f>=1?'Objectif atteint, bravo !':'Objectif '+eur(D.g)}</span><span class="gd">${pc1(D.f)}</span></div><u class="b9"><i style="width:${Math.max(D.f>0?1.5:0,D.f*100).toFixed(1)}%"></i></u>`:''}${D.j&&D.g&&D.f<1?`<span class="st lf jr7">${D.j}</span>`:''}${rows}${edit?`<details class="ob9"${D.g?'':' open'}><summary>${D.g?'Changer l’objectif':'Choisir un objectif'}</summary><div class="ro"><input data-g="${k}" inputmode="decimal" autocomplete="off" placeholder="Exemple : ${ph}" aria-label="Objectif" value="${D.g?String(D.g).replace('.',','):''}"><button class="main" data-gs="${k}">Valider</button></div><span class="st wt" role="status" data-gm="${k}"></span></details>`:''}</section>`}
+function arPan(k,D,lab,rows,edit,ph){return`<section class="pn9" data-pn="${k}"><span class="st lf">${lab}</span><div class="lg7">${D.v<0?'− ':''}${eur(Math.abs(D.v))}</div><img class="bi" src="${window.IM['n_coffre'+(D.g?D.n:D.v>0?3:0)]}" alt="" style="width:86%;margin:2px auto 6px">${D.g?`<div class="ro" style="justify-content:space-between;font-weight:600"><span>${D.f>=1?'Objectif atteint, bravo !':'Objectif '+eur(D.g)}</span><span class="gd">${pc1(D.f)}</span></div><u class="b9"><i style="width:${Math.max(D.f>0?1.5:0,D.f*100).toFixed(1)}%"></i></u>`:''}${D.j&&D.g&&D.f<1?`<span class="st lf jr7">${D.j}</span>`:''}${rows}${edit?`<details class="ob9"${D.g?'':' open'}><summary>${D.g?'Changer l’objectif':'Choisir un objectif'}</summary><div class="ro"><input data-g="${k}" inputmode="decimal" autocomplete="off" placeholder="Exemple : ${ph}" aria-label="Objectif" value="${D.g?String(D.g).replace('.',','):''}"><button class="main" data-gs="${k}">Valider</button></div><span class="st wt" role="status" data-gm="${k}"></span></details>`:''}</section>`}
 ACT.cofO=(d,keep)=>{
   const P=potOn(),s=potS();if(!keep)potA=0;if(!keep)arP=P?'p':'c';if(!P)arP='c';let A,B='';
   if(role){const L=E.led.filter(x=>x.p===role&&x.k==='paid'&&!x.del&&!hidL(x)).sort((a,b)=>b.t-a.t)[0];A=arPan('c',cofR(),'Ce que j’ai reçu',(L?l9('Dernière paie, '+dayW(L.t),eur(L.v),'gd'):'')+(L&&L.st==='wait'?`<button class="main" data-cp>Confirmer cette paie</button>`:''),!!(E.pot&&E.pot.o),'1000')+''}
   else{const D=cofD();D.j=cofT(D);const w=r2(tot(orders.filter(o=>o.due).map(o=>o.amount)));A=arPan('c',D,'Ce que j’ai gagné',l9('Aujourd’hui',euro(sum(orders.filter(o=>dayOf(o.date)===dayOf(Date.now())))))+(w?l9('On me doit',eur(w),'gd'):''),1,'100000')}
-  if(P){const y=role?payR(role):payR(s.id);B=arPan('p',potD(),'Toutes les ventes, depuis le début',l9('Sur les stocks en cours',eur(potW()),'gd')+l9('Stocks finis et autres ventes',eur(r2(potV()-potW())))+l9('Aujourd’hui',eur(potJ()))+(role?'':l9('Déjà payé à '+esc(s.name),eur(y))+`<button class="main" data-py>Payer ${esc(s.name)}</button><label class="sw"><span>${esc(s.name)} peut avoir son objectif</span><input type="checkbox" role="switch" data-ob${E.pot.o?' checked':''}></label>`),!role,'1000')}
-  const foot=role?payOn(role)?'<button class="link md" data-cp9>Mes paies et comment je suis payé</button>':'':`<div class="lk9"><button data-ga>Bénéfice par produit</button><button data-jo>Nos journées</button></div>`;
-  sheet(`<div class="su ar9">${P?`<div class="tb9">${[['c','Coffre'],['p',role?'Ensemble':'Pot']].map(([k,t])=>`<button data-pt="${k}" aria-pressed="${arP===k}">${t}</button>`).join('')}</div>`:''}<div class="tr9">${A}${B}</div>${foot}</div>`,f=>{
+  if(P){const y=role?payR(role):payR(s.id),wt3=role&&E.led.some(x=>x.p===role&&x.k==='paid'&&!x.del&&!hidL(x)&&x.st==='wait');const Q3=potD(),A3=Q3.a;B=arPan('p',Q3,A3?'Dans le pot':'Toutes les ventes, depuis le début',(A3?l9('Vendu depuis le début',eur(A3.v),'gd')+l9('Sorti',eur(A3.s)):l9('Sur les stocks en cours',eur(potW()),'gd')+l9('Stocks finis et autres ventes',eur(r2(potV()-potW()))))+l9('Aujourd’hui',eur(potJ()))+(role?(wt3?'<button class="main" data-cp>Confirmer ma paie</button>':'')+(A3&&A3.L.length?'<div class="ptM agM8"><h2>Mouvements</h2>'+agH(A3.L)+'</div>':''):l9('Déjà payé à '+esc(s.name),eur(y))+`<button class="main" data-py>Payer ${esc(s.name)}</button>`),!role,'1000')}
+  const foot=role?payOn(role)||payR(role)>0?'<button class="link md" data-cp9>Mes paies et comment je suis payé</button>':'':`<div class="lk9"><button data-ga>Bénéfice par produit</button><button data-jo>Nos journées</button></div>`;
+  sheet(`<div class="su ar9">${P&&role?'<h2 class="ptH">Pot</h2>':P?`<div class="tb9">${[['c','Coffre'],['p','Pot']].map(([k,t])=>`<button data-pt="${k}" aria-pressed="${arP===k}">${t}</button>`).join('')}</div>`:''}<div class="tr9">${P&&role?'':A}${B}</div>${foot}</div>`,f=>{
     const T=f.querySelector('.tr9'),go9=(k,s_)=>{arP=k;T.scrollTo({left:k==='p'?T.scrollWidth:0,behavior:s_?'smooth':'auto'});mk()},mk=()=>f.querySelectorAll('[data-pt]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.pt===arP));
     if(P){go9(arP);T.onscroll=()=>{const k=T.scrollLeft>T.clientWidth/2?'p':'c';if(k!==arP){arP=k;mk()}};f.querySelectorAll('[data-pt]').forEach(b=>b.onclick=()=>go9(b.dataset.pt,1))}
     const q=(s_,g)=>{const b=f.querySelector(s_);if(b)b.onclick=g},re=()=>{const y=f.scrollTop;ACT.cofO(0,1);const n=document.querySelector('#SHT .fe');if(n)n.scrollTop=y};
-    f.querySelectorAll('[data-gs]').forEach(b=>b.onclick=()=>{const k=b.dataset.gs,v=typed(f.querySelector(`[data-g="${k}"]`).value);if(!(v>0))return f.querySelector(`[data-gm="${k}"]`).textContent='Écris un montant, par exemple 1000.';if(k==='p'){E.pot.g=r2(v);saveE()}else set('butm',String(v));re();if(!$('crew').hidden)keepIn(0)});
+    f.querySelectorAll('[data-gs]').forEach(b=>b.onclick=()=>{const k=b.dataset.gs,v=typed(f.querySelector(`[data-g="${k}"]`).value);if(!(v>0))return f.querySelector(`[data-gm="${k}"]`).textContent='Écris un montant, par exemple 1000.';if(k==='p'){cp.g=r2(v);saveCp()}else set('butm',String(v));re();if(!$('crew').hidden)keepIn(0)});
     q('[data-py]',()=>payF(s.id));q('[data-ga]',()=>{shX();ACT.see({v:'gain'})});q('[data-cp9]',()=>{shX();ACT.see({v:'cpt'})});q('[data-jo]',()=>{shX();ACT.see({v:'jours'})});q('[data-cp]',()=>{shX();ACT.see({v:'cpt'})});
     const o=f.querySelector('[data-ob]');if(o)o.onchange=()=>{if(o.checked)E.pot.o=1;else delete E.pot.o;saveE()};
   });
@@ -5576,8 +5608,8 @@ ACT.cofO=(d,keep)=>{
 let stP='p';
 const crd=(cof,k,D,t,l)=>cof('coffre',t,eur(D.v),l,`data-a="cofO" data-k="${k}"`).replace(window.IM.o_coffre,window.IM['n_coffre'+(D.g?D.n:D.v>0?4:0)]).replace('vt cof coffre','vt cof coffre'+(D.g?' cf7':'')).replace('<span class="lk"',(D.g?`<span class="bu7">Objectif ${eur(D.g)} : ${pc1(D.f)}<u><i style="width:${Math.max(D.f>0?1.5:0,D.f*100).toFixed(1)}%"></i></u></span>`:'')+'<span class="lk"');
 function arCard(cof){
-  const A=role?crd(cof,'c',cofR(),'Mon coffre','Voir'):crd(cof,'c',cofD(),'Mon coffre','Voir');if(!potOn())return A;setTimeout(()=>{const t=$('st9');if(!t)return;t.scrollLeft=stP==='p'?t.scrollWidth:0;t.onscroll=()=>{stP=t.scrollLeft>t.clientWidth/2?'p':'c';const d=$('dt9');if(d)d.dataset.k=stP}},0);
-  return`<div id="st9">${A}${crd(cof,'p',potD(),role?'Vendu ensemble':'Pot commun','Voir').replace('</b></span>',`</b>${potW()>0?`<em class="pw7">dont ${eur(potW())} sur les stocks en cours</em>`:''}</span>`)}</div><div id="dt9" data-k="${stP}" aria-hidden="true"><i></i><i></i></div>`;
+  const A=role?crd(cof,'c',cofR(),'Mon coffre','Voir'):crd(cof,'c',cofD(),'Mon coffre','Voir');if(!potOn())return A;if(role)return crd(cof,'p',potD(),'Pot','Voir').replace('</b></span>',`</b>${potA3()?`<em class="pw7">Vendu ${eur(potA3().v)}, sorti ${eur(potA3().s)}</em>`:''}</span>`);setTimeout(()=>{const t=$('st9');if(!t)return;t.scrollLeft=stP==='p'?t.scrollWidth:0;t.onscroll=()=>{stP=t.scrollLeft>t.clientWidth/2?'p':'c';const d=$('dt9');if(d)d.dataset.k=stP}},0);
+  return`<div id="st9">${A}${crd(cof,'p',potD(),'Pot','Voir').replace('</b></span>',`</b>${potA3()?`<em class="pw7">Vendu ${eur(potA3().v)}, sorti ${eur(potA3().s)}</em>`:potW()>0?`<em class="pw7">dont ${eur(potW())} sur les stocks en cours</em>`:''}</span>`)}</div><div id="dt9" data-k="${stP}" aria-hidden="true"><i></i><i></i></div>`;
 }
 const cofO0=ACT.cofO;ACT.cofO=(d,k)=>{if(d&&d.k&&potOn()){arP=d.k;return cofO0(d,1)}return cofO0(d,k)};
 // ======== Version 47 : le stockeur gère avec le patron. Il voit les adresses et les remarques, note des commandes. Jamais un numéro ========
@@ -5605,23 +5637,23 @@ function geFix(){
 let fiT=0;const fiSync=()=>{if(fiT)return;fiT=setTimeout(()=>{fiT=0;
   if(!NET||NET.kind!=='b'||!live||!CLOUD||role)return;if(!E.ge){const L=[...Object.keys(FI),...Object.keys(TI)];if(L.length&&fiR){L.forEach(c=>CLOUD.del('fiches/'+c).catch(()=>{}));FI={};TI={};saveFI();saveTI()}return}if(!fiR||noGe)return;
   {const j=jrB();if(canon(cleanJ(FI[JK])||0)!==canon(j)){FI[JK]=j;CLOUD.set('fiches/'+JK,{...j,by:0},true).catch(()=>{delete FI[JK]})}}const seen=Date.now()-240*864e5;cl9().filter(c=>c.seen>seen||RM.k[c.k]||RM.i[c.k]).slice(0,400).forEach(c=>{const f=fiB(c.k,c);if(!f)return;const cid=cidOf(c.k,1),j=canon(f);if(FI[cid]&&canon(cleanFi(FI[cid]))===j)return;FI[cid]=f;CLOUD.set('fiches/'+cid,{...f,by:0},true).catch(e=>{delete FI[cid];if(e&&e.code==='permission-denied')noGe=true})});saveFI();saveRM();tiSync(cl9());
-},1600)};
+},450)};
 const mrg=(A,B)=>{const M=new Map();[...cleanM9(A),...cleanM9(B)].forEach(m=>{const o=M.get(m.i);if(!o||m.d)M.set(m.i,m)});return[...M.values()].sort((a,b)=>a.t-b.t).slice(-30)};
 function fiHear(){
   fiR=false;noGe=false;if(!NET||NET.kind==='m'&&NET.job!=='s')return;if(NET.kind==='m'&&!E.ge)return;
-  subs.push(CLOUD.col('fiches',null,(L,cache)=>{let h=false,t9=false;L.forEach(c=>{if(!ID.test(c.id)||c.id.startsWith('ztest'))return;if(isTi(c.id)){const o=c.gone?null:cleanTi(c.data);if(LOCK()||!fiR){if(o)TI[c.id]=o;else delete TI[c.id];t9=true}return}if(c.id===JK){const j=c.gone?null:cleanJ(c.data);if(canon(cleanJ(FI[JK])||0)!==canon(j||0)&&(LOCK()||!fiR)){if(j)FI[JK]=j;else delete FI[JK];h=true}return}const f=c.gone?null:cleanFi(c.data);if(!f){if(FI[c.id]&&!cache){delete FI[c.id];h=true}return}
+  subR(h5=>CLOUD.col('fiches',null,(L,cache)=>{let h=false,t9=false;L.forEach(c=>{if(!ID.test(c.id)||c.id.startsWith('ztest'))return;if(isTi(c.id)){const o=c.gone?null:cleanTi(c.data);if(LOCK()||!fiR){if(o)TI[c.id]=o;else delete TI[c.id];t9=true}return}if(c.id===JK){const j=c.gone?null:cleanJ(c.data);if(canon(cleanJ(FI[JK])||0)!==canon(j||0)&&(LOCK()||!fiR)){if(j)FI[JK]=j;else delete FI[JK];h=true}return}const f=c.gone?null:cleanFi(c.data);if(!f){if(FI[c.id]&&!cache){delete FI[c.id];h=true}return}
       const was=FI[c.id];if(was&&canon(cleanFi(was))===canon(f))return;h=true;const nw=cleanM9(f.M).filter(m=>!m.d&&m.b!==(LOCK()?NET.pid:0)&&!cleanM9(was&&was.M).some(x=>x.i===m.i));
       if(!cache&&(fiR||was)&&nw.length)notify('💬','Remarque sur '+f.nm,nw[nw.length-1].x.slice(0,80),()=>fiO(c.id));FI[c.id]=f;if(LOCK())return;
       if(!okN(c.data.by)&&c.data.by===0)return;let k=keyOf(c.id);if(!k){const s=clients().filter(x=>plain(x.name)===plain(f.nm));k=s.length===1?s[0].k:'n:'+plain(f.nm);if(!s.length){contacts.push({tel:'',name:f.nm,date:Date.now()});saveContacts()}if(RM.i[k]&&RM.i[k]!==c.id){const old=RM.i[k];RM.m[c.id]=mrg(RM.m[old],f.M);delete RM.m[old]}RM.i[k]=c.id}
       const n=clnN(f);if(n)RM.k[k]=n;else delete RM.k[k];RM.m[c.id]=mrg(RM.m[c.id],f.M)});
-    if(!cache){if(!fiR)fiRe();fiR=true}if(t9)saveTI();if(h){saveFI();if(!LOCK()){saveRM();noteSync()}geUp()}if(!LOCK()&&!cache){ingest();fiSync()}},e=>{if(e&&e.code==='permission-denied'){noGe=true;geUp()}}));
+    if(!cache){if(!fiR)fiRe();fiR=true}if(t9)saveTI();if(h){saveFI();if(!LOCK()){saveRM();noteSync()}geUp()}if(!LOCK()&&!cache){ingest();fiSync()}},h5),e=>{if(e&&e.code==='permission-denied'){noGe=true;geUp()}});
 }
 const geUp=()=>{if(!$('crew').hidden&&(!$('SHT')||$('SHT').hidden))show();vlDraw()};
 // une commande notée par le stockeur devient une vraie commande chez le patron, une seule fois
 let inT=0;
 function ingest(){
   if(LOCK()||role||!E.ge)return;loadW();let hit=false;const has=new Set([...waitL.map(o=>o.id),...orders.map(o=>o.pre)]);
-  E.ev.forEach(e=>{if(e.k!=='order'||e.del||!e.by||has.has(e.id)||RM.g[e.id])return;if(e.ci&&!keyOf(e.ci)&&Date.now()-e.t<2e4&&!noGe){clearTimeout(inT);inT=setTimeout(ingest,4000);return}RM.g[e.id]=Date.now();hit=true;const k=keyOf(e.ci),c=k&&clients().find(x=>x.k===k),nm=e.cl||'Client de '+pname(e.by),L=e.lines.map(x=>{const i=item(x.p),y={p:x.p,n:x.n,l:i.name,...(x.q&&{q:x.q}),...(i.u==='kg'&&{w:1})};if(x.x){const fx=x.x.map(z=>{const g=(i.f||[]).find(q=>q.n===z[2]&&(q.t||'')===z[1])||(i.f||[]).find(q=>q.n===z[2]);return g?{k:z[0],n:g.n,v:g.v,...(g.t&&{t:g.t})}:null});if(fx.every(z=>z))y.fx=fx}y.v=auto(y);return y});
+  E.ev.forEach(e=>{if(e.k!=='order'||e.del||!e.by||has.has(e.id)||RM.g[e.id])return;if(e.ci&&!keyOf(e.ci)&&Date.now()-e.t<2e4&&!noGe){clearTimeout(inT);inT=setTimeout(ingest,4000);return}RM.g[e.id]=Date.now();hit=true;const k=keyOf(e.ci),c=k&&clients().find(x=>x.k===k),nm=e.cl||(cleanFi(FI[e.ci])||{}).nm||'Client de '+pname(e.by),L=e.lines.map(x=>{const i=item(x.p),y={p:x.p,n:x.n,l:i.name,...(x.q&&{q:x.q}),...(i.u==='kg'&&{w:1})};if(x.x){const fx=x.x.map(z=>{const g=(i.f||[]).find(q=>q.n===z[2]&&(q.t||'')===z[1])||(i.f||[]).find(q=>q.n===z[2]);return g?{k:z[0],n:g.n,v:g.v,...(g.t&&{t:g.t})}:null});if(fx.every(z=>z))y.fx=fx}y.v=auto(y);return y});
     waitL.push({id:e.id,t:e.t,no:[...waitL,...orders].some(o=>o.no===e.no)?nextNo():e.no||nextNo(),tel:c?c.tel:'',name:c?c.name:nm,amount:r2(e.am>0?e.am:tot(L.map(x=>x.v||0))),lines:L,by:e.by});if(!k&&e.ci)RM.i[key(waitL[waitL.length-1])]=e.ci;
     const o=waitL[waitL.length-1];const d=dbF(o);if(d)RM.u.push([o.id,d]);if(Date.now()-e.t<6*36e5)notify('🛒',pname(e.by)+' a noté une commande'+(isLate(e)&&dayOf(e.t)<dayOf(Date.now())?' d’un jour passé':''),who(o)+', '+eur(o.amount),null)});
   // il a annulé la sienne avant qu'elle parte : elle quitte aussi la liste du patron
@@ -5679,7 +5711,7 @@ let SC=null;const scO=()=>items().flatMap(i=>i.f&&i.f.length?i.f.map((f,j)=>({id
 const scL=()=>{const M=new Map();scO().forEach(o=>{const k=SC.c[o.id];if(!(k>0))return;const x=M.get(o.i.id)||{p:o.i.id,n:0};x.n=r3(x.n+k*o.n);if(o.q)x.q=k;if(o.f)(x.x=x.x||[]).push([k,o.f.t||'',o.f.n]);M.set(o.i.id,x)});return[...M.values()]},scV=()=>r2(scO().reduce((a,o)=>a+(SC.c[o.id]||0)*(o.v||0),0));
 // ce qui attend encore de partir
 const un9=()=>LOCK()?E.ev.filter(e=>e.by===role&&!e.del&&E.un&&E.un[evPath(e)]&&Date.now()-e.t>15e3).length:0;
-const geB=()=>geS()?(n=>n?`<div class="k"><p class="hint wt" style="margin:0">${n>1?n+' notes ne sont pas encore parties':'Une note n’est pas encore partie'}. Rien n’est perdu : garde l’application ouverte avec internet.</p></div>`:'')(un9())+`<div class="ge9" style="grid-template-columns:1fr"><button class="vt" data-a="fiL"><b>Clients</b><small>Adresses, remarques</small></button></div>`:'';
+const geB=()=>geS()?(n=>n?`<div class="k"><p class="hint wt" style="margin:0">${n>1?n+' notes ne sont pas encore parties':'Une note n’est pas encore partie'}. Rien n’est perdu : garde l’application ouverte avec internet.</p></div>`:'')(un9()):'';
 // ---- chez le patron : l'interrupteur, et les alertes
 const geA=()=>(E.ge&&NET&&noGe?'<div class="k"><p class="hint wt" style="margin:0">Ton stockeur ne peut pas encore noter de commandes : il faut publier les nouvelles règles dans Firebase, puis rouvrir l’application.</p></div>':'')+(dbL().length?`<div class="vd n2 o" style="--d:var(--to)"><b>Même commande notée deux fois ?</b><button class="rgB" data-a="dbO"><span>${esc(who(oAny(dbL()[0][0])))}</span><b>Regarder</b></button></div>`:'');
 function geInit(){geRdy=true;const z=$('clZ');if(!z)return;const l=el('label','');l.className='sw';l.style.marginTop='14px';l.innerHTML='<span>Mon stockeur gère avec moi<small style="display:block;font-weight:400">Il voit les prénoms, les adresses, les remarques, le prix des commandes et le total du jour. Il peut noter une commande et l’envoyer en ville. Jamais les numéros, ni ton bénéfice.</small></span><input type="checkbox" role="switch" id="geI" aria-label="Mon stockeur gère avec moi">';z.append(l);const i=$('geI'),f=()=>{i.checked=E.ge===1};f();$('opt').addEventListener('pointerenter',f);i.onchange=()=>{if(LOCK())return f();if(i.checked){E.ge=1;set('clnom','1');$('clS').checked=true}else delete E.ge;geFix();clFix();saveE();if(E.ge&&!fiR&&live)fiHear();fiSync();offer(i.checked?'C’est allumé pour ton stockeur.':'C’est éteint. Ses fiches s’effacent.',()=>{},'OK')}}
@@ -6161,7 +6193,7 @@ function cxO(){
 let acZ=null;function acOO(){if(!acZ){acZ=acO().map((o,i)=>({id:'a'+i,date:o.date,amount:o.amount,n9:o.n9,x9:o.x9,l9:o.l9,name:o.n9,product:o.n9,lines:(o.l9||[]).map(x=>({...x,v:x.v>0?x.v:x.n}))}));Promise.resolve().then(()=>{acZ=null})}return acZ}
 const mO=()=>!role?orders:isS()?cxO():acOO(),pO=()=>role?cxO():orders,nL=L=>L.reduce((a,o)=>a+(o.z9||1),0),kO=o=>o.k9||key(o);
 // une vente notée, corrigée ou payée : la copie part toute seule, une seule fois
-const rendX=render;render=function(){rendX();if(!NET||NET.kind!=='b'||!live)return;clearTimeout(cxT);cxT=setTimeout(()=>tr9(()=>{const s=cxMk('s')+cxMk('l');if(s!==cxS){cxS=s;push()}}),900)};
+const rendX=render;render=function(){rendX();if(!NET||NET.kind!=='b'||!live)return;clearTimeout(cxT);cxT=setTimeout(()=>tr9(()=>{const s=cxMk('s')+cxMk('l');if(s!==cxS){cxS=s;push()}}),300)};
 // ======== MA MER (patron) : le livre, les 3 infos, et le calendrier en cases jaunes ========
 const mr={g:false,v:0,t:'s',k:0,p:[],y:0},D1=864e5,mE=n=>get('hide')==='1'?'•••':eur(Math.round(n)),mE2=n=>get('hide')==='1'?'•••':eur(n),mDay=(t,n)=>{const d=new Date(t);return dU(d.getFullYear(),d.getMonth(),d.getDate()+n)},mX='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>',
   mK=t=>{const s=cap(new Date(t).toLocaleDateString('fr-FR',{weekday:'short'}).replace('.',''));return s+'. '+new Date(t).getDate()},mJ=t=>{const d=new Date(t);return{k:'d',a:t,b:mDay(t,1),t:cap(d.toLocaleDateString('fr-FR',{weekday:'long'}))+' '+nth(d),s:cap(moN(d))+year(d)}},mIn=(a,b)=>mO().filter(o=>o.date>=a&&o.date<b),
@@ -6418,12 +6450,12 @@ function tqGo(w){
   if(!L.length)return no('Choisis un produit.');if(/\d{3}/.test(SC.nm))return no('Juste le nom du client, sans numéro.','[data-nm]');if(/(?:\+?\d[\s.\-]?){9,}/.test(SC.ad+' | '+SC.co))return no('Pas de numéro de téléphone ici.');if(SC.o&&!SC.d)return no('Choisis le jour.');if(w==='v'&&!SC.ad.trim())return no('Il manque l’adresse.','[data-ad]');
   const Dr=drivers();if(w==='v'&&Dr.length>1&&!Dr.some(p=>p.id===SC.to))return no('to');if(SC.ok!==tqK()&&tqDup())return tqUp();
   let t=SC.d?daT(SC.d):Date.now();if(w==='l'&&!SC.d){t=Math.floor(t/6e4)*6e4+30777;if(t>Date.now())t-=6e4}else if(!SC.d&&t%6e4===30777)t--;
-  const id=uid(),nm=SC.nm?clT({name:SC.nm}):'',ci=SC.cid||(SC.nm?'c'+uid():''),old=ci&&fiG(ci),n=SC.pk||tqN(SC.ad,SC.co),am=scV(),D0=new Date();D0.setHours(0,0,0,0);const no9=Math.max(0,...E.ev.filter(x=>x.t>=D0.getTime()).map(x=>x.no||0))+1;
+  adC4();const id=uid(),nm=SC.nm?clT({name:SC.nm}):'',ci=SC.cid||(SC.nm?'c'+uid():''),old=ci&&fiG(ci),n=SC.pk||tqN(SC.ad,SC.co),am=scV(),D0=new Date();D0.setHours(0,0,0,0);const no9=Math.max(0,...E.ev.filter(x=>x.t>=D0.getTime()).map(x=>x.no||0))+1;
   E.ev.push({id,t,by:role,k:'order',no:no9,st:'wait',lines:L,...(nm&&{cl:nm}),...(ci&&{ci}),...(am>0&&{am})});if(!saveE()){E.ev.pop();return no('Impossible d’enregistrer sur cet appareil.')}
   // la fiche garde son adresse. Une autre adresse sert pour cette commande, et reste proposée la prochaine fois
   if(ci&&(!old||n&&!(clnN(old)||{}).a&&!(clnN(old)||{}).r))fiSave(ci,{nm:old?old.nm:SC.nm.slice(0,24),...(n||{}),M:old&&old.M||[]});if(ci&&n&&(n.a||n.r))tqAS(ci,n);if(SC.ad.trim())adHS(id,SC.ad.trim());
   const to=w==='v'?(Dr.length===1?Dr[0].id:SC.to):'';if(w==='v'){if(n){if(LOCK()){const q=ntL();q[id]=n;set('nt9',JSON.stringify(q))}else{RM.o[id]=n;saveRM()}}if(to){window.tqF=1;stepTo(id,'go',to);window.tqF=0}}
-  const dy=SC.d;SC=null;tqShut();show(1);vlDraw();[900,2500].forEach(k=>setTimeout(()=>tr9(ntGo),k));
+  const dy=SC.d;SC=null;tqShut();show(1);vlDraw();[60,900,2500].forEach(k=>setTimeout(()=>tr9(ntGo),k));
   offer(w==='v'?to?'Commande envoyée à '+pname(to)+'.':'Commande envoyée en ville.':'Commande comptée'+(dy?' pour '+daN(dy):'')+'.',()=>{const x=evOf(id);if(!x||x.del)return;if(x.st==='ok')return offer('Trop tard : elle est déjà livrée.',()=>{},'OK');if(x.st==='road'){toPrep(x);saveE()}x.del=Date.now();saveE();show(1);vlDraw()});
   if(!dy&&w==='v')enSoon(id,am,()=>$('undoB').click());
 }
@@ -6465,22 +6497,26 @@ function tqOk(id){
 }
 const boO=(c,h,f)=>{let b=$('BO8');if(!b){b=el('div','');b.id='BO8';b.setAttribute('role','dialog');document.body.append(b)}b.className='bo8 '+c;b.innerHTML=`<div>${h}</div>`;b.hidden=false;b.onclick=e=>{if(e.target===b)return boX();const t=e.target.closest('button');if(t)f(t.dataset)}},boX=()=>{const b=$('BO8');if(b){b.hidden=true;b.innerHTML=''}};
 function tqSo(e){
-  boO('',`<h2>Un souci avec ${esc(tqWho(e))} ?</h2><p>${esc(chefN())} décide, toi tu continues.</p><button data-m="1">Pas là</button><button data-m="2">Commande annulée</button><button class="n8" data-m="0">Fermer</button>`,d=>{boX();const m=+d.m;if(!m)return;const x=evOf(e.id);if(!x||x.del||x.st!=='road')return tqLd();
+  boO('',`<h2>Un souci avec ${esc(tqWho(e))} ?</h2><p>${esc(chefN())}${E.ge===1&&potS()?' ou '+esc(potS().name):''} décide, toi tu continues.</p><button data-m="1">Pas là</button><button data-m="2">Commande annulée</button><button class="n8" data-m="0">Fermer</button>`,d=>{boX();const m=+d.m;if(!m)return;const x=evOf(e.id);if(!x||x.del||x.st!=='road')return tqLd();
     const H=scH();Object.keys(H).forEach(i=>{const o=evOf(i);if(!o||o.del||o.st==='ok')delete H[i]});H[x.id]=x.out||1;set('souc9',JSON.stringify(H));const t=Date.now();if(LOCK()&&CLOUD&&live)CLOUD.set('direct/'+me().id,{id:x.id,f:'souci',t,m},true).catch(()=>{});else if(!LOCK())soS(x.id,m,t);
-    if(!x.got)stepTo(x.id,'no');show(1);if(tq)tqLd();offer('C’est dit à '+chefN()+'.',()=>{},'OK')});
+    if(!x.got)stepTo(x.id,'no');show(1);if(tq)tqLd();offer('C’est dit à '+chefN()+(E.ge===1&&potS()?' et à '+potS().name:'')+'.',()=>{},'OK')});
 }
 // ======== chez le patron : une commande qui revient ========
 const soG=()=>{try{const o=JSON.parse(get('so9'));return o&&typeof o==='object'?o:{}}catch(e){return{}}},soS=(id,m,t)=>{const o=soG();if(o[id]&&o[id].t>=t)return;o[id]={m,t};set('so9',JSON.stringify(o))},soD=id=>{const o=soG();delete o[id];set('so9',JSON.stringify(o))},soL=new Set();
-function soHear(){if(LOCK()||!DR||!DR.r)return;Object.values(DR.r).forEach(r=>{if(r&&r.f==='souci'&&evOf(r.id)&&!((evOf(r.id).out||0)>r.t))soS(r.id,r.m===1||r.m===2?r.m:0,r.t)})}
+var soO='';function soY(){return LOCK()&&isS()&&E.ge===1}
+function soHear(){if(LOCK()&&!soY()||!DR||!DR.r)return;Object.values(DR.r).forEach(r=>{if(r&&r.f==='souci'&&evOf(r.id)&&!((evOf(r.id).out||0)>r.t))soS(r.id,r.m===1||r.m===2?r.m:0,r.t)})}
 function soUI(){
-  if(LOCK()||role||$('home').hidden||tq||shO8()||$('BO8')&&!$('BO8').hidden||$('RMK')&&!$('RMK').hidden||$('tel').value||cart.length||document.body.classList.contains('shut')||document.querySelector('.mn9:not([hidden])'))return;tr9(soHear);
-  loadW();const S=soG(),e=E.ev.find(x=>x.k==='order'&&waitL.some(o=>o.id===x.id)&&!x.del&&!soL.has(x.id)&&(x.st==='wait'&&x.nr||x.st==='road'&&S[x.id]&&S[x.id].t>(x.out||0)));if(!e)return;const o=waitL.find(x=>x.id===e.id);if(!o)return;
-  const s=S[e.id]||{},w=who(o),nm=/\d{5}/.test(w.replace(/\D/g,''))?'ton client':w,by=e.nr||e.to,a=tqA(rmOf(e.id));
-  boO('pa8',`<h2>${s.m===1?esc(nm[0].toUpperCase()+nm.slice(1))+' n’est pas là':s.m===2?esc(nm[0].toUpperCase()+nm.slice(1))+' annule':'Un souci avec '+esc(nm)}</h2><p>${esc([a,eur(o.amount)].filter(x=>x).join('. '))}<br>Dit par ${esc(pname(by))}${s.t?' à '+hour(s.t):''}</p><button class="g8" data-k="r">Renvoyer à ${esc(pname(by))}</button><button data-k="x">Annuler la commande</button><button class="n8" data-k="">Plus tard</button>`,d=>{boX();if(!d.k){soL.add(e.id);return}soD(e.id);
+  const Y=soY(),no5=x=>!x||x.del||x.st==='ok'||x.st==='wait'&&!x.nr||x.st==='road'&&!((soG()[x.id]||{}).t>(x.out||0));if(soO&&$('BO8')&&!$('BO8').hidden&&no5(evOf(soO))){boX();offer('C’est déjà réglé.',()=>{},'OK')}if(!$('BO8')||$('BO8').hidden)soO='';
+  if((LOCK()||role)&&!Y||(Y?$('home').hidden&&$('crew').hidden:$('home').hidden)||tq||shO8()||$('BO8')&&!$('BO8').hidden||$('RMK')&&!$('RMK').hidden||$('tel').value||cart.length||document.body.classList.contains('shut')||document.querySelector('.mn9:not([hidden])'))return;tr9(soHear);
+  if(!Y)loadW();const S=soG(),e=E.ev.find(x=>x.k==='order'&&(Y||waitL.some(o=>o.id===x.id))&&!x.del&&!soL.has(x.id)&&(x.st==='wait'&&x.nr||x.st==='road'&&S[x.id]&&S[x.id].t>(x.out||0)));if(!e)return;const o=Y?{amount:e.am||0}:waitL.find(x=>x.id===e.id);if(!o)return;soO=e.id;
+  const s=S[e.id]||{},my=!Y||e.by===role,w=Y?nmC(e):who(o),nm=/\d{5}/.test(w.replace(/\D/g,''))?'ton client':w,by=e.nr||e.to,a=tqA(rmOf(e.id)||Y&&ntL()[e.id]);
+  boO('pa8',`<h2>${s.m===1?esc(nm[0].toUpperCase()+nm.slice(1))+' n’est pas là':s.m===2?esc(nm[0].toUpperCase()+nm.slice(1))+' annule':'Un souci avec '+esc(nm)}</h2><p>${esc([a,o.amount>0?eur(o.amount):''].filter(x=>x).join('. '))}<br>Dit par ${esc(pname(by))}${s.t?' à '+hour(s.t):''}</p><button class="g8" data-k="r">Renvoyer à ${esc(pname(by))}</button><button data-k="x">${my?'Annuler la commande':'La garder au magasin'}</button><button class="n8" data-k="">Plus tard</button>`,d=>{boX();soO='';if(!d.k){soL.add(e.id);return}if(no5(evOf(e.id)))return offer('C’est déjà réglé.',()=>{},'OK');soD(e.id);
     if(evOf(e.id)&&evOf(e.id).st==='road'){stepTo(e.id,'back')}
     if(d.k==='r'){window.tqF=1;const no=stepTo(e.id,'go',by);window.tqF=0;render();offer(no||'Renvoyée à '+pname(by)+'.',()=>{},'OK')}
+    else if(Y){const x=evOf(e.id);if(my&&x){x.del=Date.now();saveE();show(1);vlDraw();offer('Commande annulée.',()=>{delete x.del;saveE();show(1);vlDraw()})}else{show(1);vlDraw();offer('Elle revient au magasin. '+chefN()+' pourra l’annuler.',()=>{},'OK')}}
     else{const g=dropWait(e.id);render();offer('Commande annulée.',()=>{if(g)backWait(g)})}setTimeout(soUI,700)});
 }
+setInterval(()=>tr9(soUI),2500);
 const rend51=render;render=function(){rend51();clearTimeout(tq51);tq51=setTimeout(()=>tr9(soUI),500)};let tq51=0;
 // la page ouverte suit ce qui arrive : un ticket changé, annulé ou repris
 const draw51=draw;draw=function(t){draw51(t);if(!tq)return;if(!role)return tqShut();if(tq.k==='v')return;if(tq.dn||$('BO8')&&!$('BO8').hidden)return;const L=tqR(),e=L.find(x=>x.id===tq.id);if(!e||canon([e,tqNt(e),L.length])!==tq.sg)tqLd()};
@@ -6556,6 +6592,11 @@ if(!LOCK()&&!role&&E.led.some(x=>x.k==='paid'&&!x.del&&x.st==='wait')){E.led.for
 {const h=$('home').querySelector('h1');if(h&&!h.querySelector('.agG')){const b=el('button','');b.className='agG';b.setAttribute('aria-label','Réglages');b.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.200"/><path d="M19.400 15a1.650 1.650 0 0 0 .330 1.820l.060.060a2 2 0 1 1-2.830 2.830l-.060-.060a1.650 1.650 0 0 0-2.800 1.170V21a2 2 0 1 1-4 0v-.090a1.650 1.650 0 0 0-2.900-1.150l-.060.060a2 2 0 1 1-2.830-2.830l.060-.060A1.650 1.650 0 0 0 3.090 14H3a2 2 0 1 1 0-4h.090a1.650 1.650 0 0 0 1.170-2.800l-.060-.060a2 2 0 1 1 2.830-2.830l.060.060A1.650 1.650 0 0 0 10 3.090V3a2 2 0 1 1 4 0v.090a1.650 1.650 0 0 0 2.800 1.170l.060-.060a2 2 0 1 1 2.830 2.830l-.060.060A1.650 1.650 0 0 0 20.910 10H21a2 2 0 1 1 0 4h-.090a1.650 1.650 0 0 0-1.510 1z"/></svg>';b.onclick=()=>go('opt');h.append(b)}}
 // envoyée en ville sans adresse : on prévient une fois
 function agAd(b,id){const e=evOf(id);if(!e||e.st!=='road'||b.dataset.w8===id||b.querySelector('[data-k=a]').value.trim())return true;b.dataset.w8=id;const i=b.querySelector('[data-k=a]');(i.closest('label')||i).style.outline='2px solid #ff9c8a';const p=el('p','Il manque l’adresse : '+(pname(e.to)||'le livreur')+' ne saura pas où aller.');p.style.cssText='margin:10px 2px;color:#ffb4a6;font-weight:700';$('rmS').before(p);$('rmX').textContent='Envoyer sans adresse';return false}
+// un nom qui est en fait une adresse : « 44 avenue Foch », « rue de Charenton »
+function isA4(n){return!/\d{3}/.test(n)&&/^(\d{1,2} ?(bis|ter|quater|[a-d])?,? )?(rue|r\.|avenue|av\.?|boulevard|bd|bld|place|pl\.?|quai|impasse|all[ée]e|passage|chemin|cours|square|villa|cit[ée]|r[ée]sidence|route|faubourg|fbg|esplanade|sentier|hameau|ruelle|porte|galerie|rond-point)(?![a-zà-ÿ])/i.test(n)||/^\d{1,2} ?(bis|ter)?,? [a-zà-ÿ]{2,}/i.test(n)&&!/\d{3}/.test(n)}
+// pas de nom : on retrouve le client à cette adresse, sinon on en crée un qui porte l'adresse
+function adC4(){const ad=SC.ad.trim();if(SC.cid||SC.nm.trim()||!ad)return;const k=plain(ad),N=tqN(ad,'')||{},k2=plain(N.a||ad),F=Object.entries(FI).map(([c,o])=>[c,cleanFi(o)]).filter(x=>x[1]),h=F.find(([,f])=>{const n=clnN(f);return n&&(plain(tqA(n))===k||!!n.a&&plain(n.a)===k2&&(!n.r||!N.r||plain(n.r)===plain(N.r)))});
+  if(h){SC.cid=h[0];SC.nm=h[1].nm;return}let n=String(N.a||ad).replace(/\d{3,}/g,'').replace(/\s+/g,' ').replace(/^[ ,]+|[ ,]+$/g,'');if(!/[a-zà-ÿ]/i.test(n))return;n=isA4(n)?n:'Rue '+n;n=n.slice(0,22).trim();let m=n,i=2;const U=new Set(F.map(x=>plain(x[1].nm)));while(U.has(plain(m))&&i<10)m=n.slice(0,20).trim()+' '+i++;SC.nm=m}
 function nm8(e){try{return LOCK()&&geS()&&e.ci?(cleanFi(FI[e.ci])||{}).nm||'':''}catch(x){return''}}
 tr9(agDt);
 
